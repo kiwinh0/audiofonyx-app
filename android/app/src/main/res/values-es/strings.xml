@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">AudioFonyx</string>
+    <string name="car_remove_queue_item">Quitar de la cola</string>
+    <string name="car_remove_current_queue_item">Quitar pista actual</string>
+    <string name="car_queue_current_position">Ahora suena · %1$d</string>
+    <string name="car_queue_next_position">A continuación · %1$d</string>
+    <string name="car_queue_range">Pistas %1$d – %2$d</string>
+    <string name="car_add_favorite">Añadir a favoritos</string>
+    <string name="car_remove_favorite">Quitar de favoritos</string>
+    <string name="car_recent">Recientes</string>
+    <string name="car_favorites">Favoritos</string>
+    <string name="car_downloads">Descargas</string>
+    <string name="car_library">Biblioteca</string>
+    <string name="car_albums">Álbumes</string>
+    <string name="car_songs">Canciones</string>
+    <string name="car_all_songs">Todas las canciones</string>
+    <string name="car_unknown_track">Canción sin título</string>
+    <string name="car_shuffle_off">Aleatorio desactivado</string>
+    <string name="car_shuffle_on">Aleatorio activado</string>
+    <string name="car_repeat_off">Sin repetir</string>
+    <string name="car_repeat_all">Repetir cola</string>
+    <string name="car_repeat_one">Repetir canción</string>
+    <string name="car_local_count">%1$d · Sin conexión</string>
+</resources>

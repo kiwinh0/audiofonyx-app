@@ -1,0 +1,17 @@
+[package]
+name = "audiofonyx-core"
+version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+unicode-normalization = "0.1"
+serde = { version = "1", features = ["derive"] }
+audiofonyx-models = { path = "../audiofonyx-models" }
+thiserror = "2"
+
+[lints]
+workspace = true

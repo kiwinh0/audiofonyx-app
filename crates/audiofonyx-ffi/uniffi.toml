@@ -1,0 +1,5 @@
+[bindings.kotlin]
+package_name = "org.audiofonyx.core"
+cdylib_name = "audiofonyx_ffi"
+android = true
+java_8_compatible = true

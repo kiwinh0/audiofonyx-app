@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_save_open">Save this queue for other devices</string>
+    <string name="device_save_confirm">Save this queue?</string>
+    <string name="device_save_explain">Save the current queue and position so you can continue on another device. This does not start, pause or change playback.</string>
+    <string name="device_save_changed">The queue or selected track changed. Close this dialog and review it again.</string>
+    <string name="device_save_action">Save queue</string>
+    <string name="device_save_failed">The save was not confirmed. Review the current queue before trying again.</string>
+    <string name="device_save_done">Queue saved: track %1$d of %2$d, position %3$s.</string>
+</resources>

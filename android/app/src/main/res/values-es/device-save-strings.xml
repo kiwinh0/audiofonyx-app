@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_save_open">Guardar esta cola para otros dispositivos</string>
+    <string name="device_save_confirm">¿Guardar esta cola?</string>
+    <string name="device_save_explain">Guarda la cola y la posición actuales para continuar en otro dispositivo. La reproducción seguirá tal como está.</string>
+    <string name="device_save_changed">Ha cambiado la cola o la pista seleccionada. Cierra esta ventana y revísala de nuevo.</string>
+    <string name="device_save_action">Guardar cola</string>
+    <string name="device_save_failed">No se confirmó el guardado. Revisa la cola actual antes de volver a intentarlo.</string>
+    <string name="device_save_done">Cola guardada: pista %1$d de %2$d, posición %3$s.</string>
+</resources>

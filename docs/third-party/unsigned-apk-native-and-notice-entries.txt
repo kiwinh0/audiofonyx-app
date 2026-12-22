@@ -1,0 +1,18 @@
+# APK SHA-256 c5564b2d4dab8de929ebb1961b056c20c6aad888ecf4cab8b97e049648c806d4
+META-INF/androidx/annotation/annotation/LICENSE.txt
+META-INF/androidx/collection/collection-ktx/LICENSE.txt
+META-INF/androidx/collection/collection/LICENSE.txt
+META-INF/androidx/lifecycle/lifecycle-common-java8/LICENSE.txt
+META-INF/androidx/lifecycle/lifecycle-common/LICENSE.txt
+lib/arm64-v8a/libandroidx.graphics.path.so
+lib/arm64-v8a/libaudiofonyx_ffi.so
+lib/arm64-v8a/libjnidispatch.so
+lib/armeabi-v7a/libandroidx.graphics.path.so
+lib/armeabi-v7a/libaudiofonyx_ffi.so
+lib/armeabi-v7a/libjnidispatch.so
+lib/x86/libandroidx.graphics.path.so
+lib/x86/libaudiofonyx_ffi.so
+lib/x86/libjnidispatch.so
+lib/x86_64/libandroidx.graphics.path.so
+lib/x86_64/libaudiofonyx_ffi.so
+lib/x86_64/libjnidispatch.so

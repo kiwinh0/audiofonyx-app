@@ -1,0 +1,23 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/audiofonyx-models",
+    "crates/audiofonyx-auth",
+    "crates/audiofonyx-core",
+    "crates/audiofonyx-ffi",
+    "crates/adapter-audiofonyx",
+]
+
+[workspace.package]
+version = "0.1.0"
+authors = ["kiwinho"]
+license = "MIT"
+repository = "https://github.com/kiwinh0/audiofonyx-app"
+edition = "2024"
+rust-version = "1.85"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = "warn"

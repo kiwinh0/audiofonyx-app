@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_discover">Descubrir</string>
+    <string name="community_requests">Peticiones</string>
+    <string name="community_notifications">Notificaciones</string>
+    <string name="community_artists">Artistas</string>
+    <string name="community_back">Volver a Inicio</string>
+    <string name="community_catalog_explain">Explora el catálogo externo. Esta pantalla no reproduce canciones.</string>
+    <string name="community_catalog_search">Buscar en el catálogo externo</string>
+    <string name="community_search_action">Buscar</string>
+    <string name="community_back_trending">Ver tendencias</string>
+    <string name="community_trending">Tendencias</string>
+    <string name="community_results">Resultados de %1$s</string>
+    <string name="community_catalog_partial">Ahora mismo faltan algunos resultados.</string>
+    <string name="community_catalog_stale">Se muestran resultados guardados anteriormente.</string>
+    <string name="community_catalog_empty">No hay resultados que mostrar.</string>
+    <string name="community_in_library">En tu biblioteca</string>
+    <string name="community_request_track">Pedir esta canción</string>
+    <string name="community_find_songs">Buscar canciones</string>
+    <string name="community_find_albums">Buscar álbumes</string>
+    <string name="community_requests_explain">Envía una petición de música al administrador del servidor y consulta aquí su estado.</string>
+    <string name="community_new_request">Nueva petición</string>
+    <string name="community_request_sent">Petición enviada. Todavía no está en tu biblioteca.</string>
+    <string name="community_song_title">Título de la canción</string>
+    <string name="community_song_artist">Artista</string>
+    <string name="community_song_album">Álbum</string>
+    <string name="community_sending">Enviando…</string>
+    <string name="community_send_request">Enviar petición</string>
+    <string name="community_cancel">Cancelar</string>
+    <string name="community_requests_empty">Todavía no tienes peticiones de música.</string>
+    <string name="community_request_fallback">Petición de música</string>
+    <string name="community_request_pending">Pendiente de revisión</string>
+    <string name="community_request_approved">Aprobada, pendiente de incorporarse</string>
+    <string name="community_request_rejected">Rechazada</string>
+    <string name="community_request_unknown">Estado no disponible</string>
+    <string name="community_request_available">Disponible en tu biblioteca</string>
+    <string name="community_notice_failed">No se pudo completar la descarga</string>
+    <string name="community_notification">Notificación</string>
+    <string name="community_notifications_empty">No tienes notificaciones.</string>
+    <string name="community_mark_read">Marcar como leída</string>
+    <string name="community_open_album">Abrir álbum</string>
+    <string name="community_more_notifications">Más notificaciones</string>
+    <string name="community_permission">Esta cuenta o credencial de dispositivo no tiene acceso a esta función.</string>
+    <string name="community_connection_lost">No se pudo conectar con tu servidor AudioFonyx.</string>
+    <string name="community_unavailable">Esta función no está disponible en tu servidor en este momento.</string>
+    <plurals name="community_unread">
+        <item quantity="one">%1$d notificación sin leer</item>
+        <item quantity="other">%1$d notificaciones sin leer</item>
+    </plurals>
+    <string name="community_back_notifications">Volver a notificaciones</string>
+</resources>

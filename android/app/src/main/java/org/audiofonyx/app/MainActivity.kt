@@ -1,0 +1,1077 @@
+package org.audiofonyx.app
+
+import android.app.SearchManager
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.net.Network
+import android.os.Bundle
+import androidx.media3.session.SessionCommand
+import androidx.media3.session.SessionResult
+import org.audiofonyx.app.playback.DeviceQueueCommands
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlin.coroutines.resume
+import android.os.Handler
+import android.os.Looper
+import android.provider.MediaStore
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.lifecycle.lifecycleScope
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.runtime.key
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedSecureTextField
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.clearText
+import androidx.compose.ui.unit.dp
+import androidx.media3.common.MediaItem
+import androidx.media3.common.Player
+import androidx.media3.common.Timeline
+import androidx.media3.session.MediaController
+import androidx.media3.session.SessionToken
+import com.google.common.util.concurrent.FutureCallback
+import com.google.common.util.concurrent.Futures
+import com.google.common.util.concurrent.ListenableFuture
+import com.google.common.util.concurrent.MoreExecutors
+import org.audiofonyx.app.playback.AudiofonyxPlaybackService
+import org.audiofonyx.app.playback.RESUME_MEDIA_ID
+import org.audiofonyx.app.playback.SavedPlayback
+import org.audiofonyx.app.playback.SmartList
+import org.audiofonyx.app.playback.owns
+import org.audiofonyx.app.playback.removeQueueItem
+import org.audiofonyx.app.playback.cycleQueueRepeat
+import org.audiofonyx.app.playback.toggleQueueShuffle
+import org.audiofonyx.core.CoreException
+import org.audiofonyx.core.FfiTrack
+import org.audiofonyx.core.FfiMusicEntry
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+internal data class PlaybackUiState(
+    val title: String = uiText(R.string.ui_browse_no_playback),
+    val artist: String = uiText(R.string.ui_browse_add_track_from_library),
+    val album: String? = null,
+    val artworkId: String? = null,
+    val track: FfiTrack? = null,
+    val positionMs: Long = 0,
+    val sampledAtMs: Long = 0,
+    val clockRunning: Boolean = false,
+    val speed: Float = 1f,
+    val durationMs: Long = 0,
+    val canSeek: Boolean = false,
+    val isPlaying: Boolean = false,
+    val buffering: Boolean = false,
+    val ended: Boolean = false,
+    val mediaId: String? = null,
+    val connected: Boolean = false,
+    val hasItem: Boolean = false,
+    val canResume: Boolean = false,
+    val resumeDetail: String? = null,
+    val repeatMode: Int = Player.REPEAT_MODE_OFF,
+    val shuffle: Boolean = false,
+    val hasPrevious: Boolean = false,
+    val hasNext: Boolean = false,
+    val canEditQueue: Boolean = false,
+    val currentIndex: Int? = null,
+    val queue: List<QueueRow> = emptyList(),
+    val queueRevision: Int = 0,
+    val error: String? = null,
+)
+
+internal fun PlaybackUiState.upcomingIndex(next: AudiofonyxApplication.Upcoming?): Int? {
+    if (next == null || next.current != currentIndex || next.currentId != mediaId) return null
+    return next.index.takeIf { queue.getOrNull(it)?.mediaId == next.mediaId }
+}
+
+internal data class QueueRow(
+    val mediaId: String, val title: String, val details: String, val durationMs: Long?, val episode: Boolean,
+)
+
+internal sealed interface QueueAction {
+    data class Play(val index: Int) : QueueAction
+    data class Move(val from: Int, val to: Int) : QueueAction
+    data class Remove(val index: Int) : QueueAction
+    data object Clear : QueueAction
+    data object KeepCurrent : QueueAction
+}
+
+class MainActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLanguage.activityContext(newBase))
+    }
+
+    private var controllerFuture: ListenableFuture<MediaController>? = null
+    private var controller by mutableStateOf<MediaController?>(null)
+    private var pendingVoiceRequest: MediaItem.RequestMetadata? = null
+    private var playbackState by mutableStateOf(PlaybackUiState())
+    private var restoring by mutableStateOf(true)
+    private var restoreStarted = false
+    private var accountState by mutableStateOf(AudioConnectionState())
+    private data class PrivateConsent(val account: SavedAudioAccount, val network: Network)
+    private var privateConsent by mutableStateOf<PrivateConsent?>(null)
+    private data class ResumeKey(val account: SavedAudioAccount, val offline: Boolean, val revision: Int)
+    private var resumeKey: ResumeKey? = null
+    private var resumeJob: Job? = null
+    private var resumeState: SavedPlayback? = null
+    private var queueRevision = 0
+    private val mainHandler = Handler(Looper.getMainLooper())
+
+    private val playerListener = object : Player.Listener {
+        private var playlistChanged = false
+
+        override fun onTimelineChanged(timeline: Timeline, reason: Int) {
+            if (reason == Player.TIMELINE_CHANGE_REASON_PLAYLIST_CHANGED) playlistChanged = true
+        }
+
+        override fun onEvents(player: Player, events: Player.Events) {
+            if (player !== controller) return
+            val refresh = playlistChanged || playbackState.queue.size != player.mediaItemCount
+            playlistChanged = false
+            updatePlaybackState(refreshQueue = refresh)
+        }
+    }
+
+    private val progressTicker = object : Runnable {
+        override fun run() {
+            updatePlaybackState(refreshQueue = false)
+            mainHandler.postDelayed(this, PROGRESS_REFRESH_MS)
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) receiveVoiceSearch(intent)
+        enableEdgeToEdge()
+        setContent {
+            val app = application as AudiofonyxApplication
+            val appearance by app.appearance.state.collectAsState()
+            AudiofonyxTheme(appearance) {
+                val latest by app.connection.collectAsState()
+                LaunchedEffect(latest, accountState, restoring) {
+                    if (!restoring && !accountState.busy && latest.account != null &&
+                        latest.account == accountState.account &&
+                        latest.selectedLibraryId == accountState.selectedLibraryId &&
+                        latest.offlineOnly == accountState.offlineOnly &&
+                        latest.refreshRevision > accountState.refreshRevision
+                    ) accountState = latest
+                }
+                if (restoring) OpeningLibrary() else AudiofonyxHome(
+                    state = playbackState,
+                    accountState = accountState,
+                    app = app,
+                    onProbeServer = app::probeAudioFonyx,
+                    onConnect = ::connectAudioFonyx,
+                    onSelectLibrary = ::loadLibrary,
+                    onSelectAccount = { selectAccount(it) },
+                    onRenameAccount = { id, name -> manageAccount { renameSavedAccount(id, name) } },
+                    onRemoveAccount = { id -> manageAccount { removeSavedAccount(id) } },
+                    onRefresh = ::refreshLibrary,
+                    onReconnect = { restoreSavedAccount(force = true) },
+                    onPlayTrack = ::playTrack,
+                    onPlayEpisode = { track, ms -> startCollection(listOf(track), 0, ms) },
+                    onPlayCollection = ::playCollection,
+                    onQueueTrack = ::queueTrack,
+                    onQueueAction = ::manageQueue,
+                    deviceQueueAvailable = controller?.let { active ->
+                        active.availableSessionCommands.contains(DeviceQueueCommands.Preview) &&
+                            active.availableSessionCommands.contains(DeviceQueueCommands.Copy)
+                    } == true,
+                    deviceQueueCanPublish = controller?.availableSessionCommands?.contains(DeviceQueueCommands.Save) == true,
+                    deviceQueuePaused = controller?.playWhenReady == false && !playbackState.buffering && !playbackState.isPlaying,
+                    sendDeviceQueueCommand = ::sendDeviceQueueCommand,
+                    onPrevious = { controller?.seekToPreviousMediaItem() },
+                    onPlayPause = ::togglePlayback,
+                    onRepeat = ::cycleRepeat,
+                    onShuffle = ::toggleShuffle,
+                    onNext = { controller?.seekToNextMediaItem() },
+                    onSeek = { position -> controller?.seekTo(position) },
+                    onSpeed = { speed -> controller?.setPlaybackSpeed(speed) },
+                )
+                privateConsent?.let { consent ->
+                    AlertDialog(
+                        onDismissRequest = { privateConsent = null },
+                        title = { Text(stringResource(R.string.connect_confirm_private)) },
+                        text = { Text(uiText(R.string.ui_browse_private_consent_detail, consent.account.displayName, consent.account.endpoint)) },
+                        confirmButton = {
+                            TextButton(onClick = {
+                                privateConsent = null
+                                selectAccount(consent.account.accountId, consent.network)
+                            }) { Text(uiText(R.string.ui_browse_trust_and_connect)) }
+                        },
+                        dismissButton = {
+                            TextButton(onClick = { privateConsent = null }) { Text(uiText(R.string.ui_cancel)) }
+                        },
+                    )
+                }
+            }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        receiveVoiceSearch(intent)
+    }
+
+    private fun receiveVoiceSearch(intent: Intent?) {
+        if (intent?.action != MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH) return
+        pendingVoiceRequest = MediaItem.RequestMetadata.Builder()
+            .setSearchQuery(intent.getStringExtra(SearchManager.QUERY).orEmpty())
+            .setExtras(intent.extras)
+            .build()
+        dispatchVoiceSearch()
+    }
+
+    private fun dispatchVoiceSearch() {
+        val player = controller ?: return
+        val request = pendingVoiceRequest ?: return
+        pendingVoiceRequest = null
+        player.setMediaItem(MediaItem.Builder().setRequestMetadata(request).build())
+        player.prepare()
+        player.play()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        connectController()
+        if (restoreStarted && !restoring && !accountState.busy) {
+            val app = application as AudiofonyxApplication
+            val current = app.state()
+            if (current.account != null && current.account != accountState.account) accountState = current
+        }
+        if (!restoreStarted) {
+            restoreStarted = true
+            restoreSavedAccount()
+        }
+        mainHandler.post(progressTicker)
+    }
+
+    override fun onStop() {
+        mainHandler.removeCallbacks(progressTicker)
+        controller?.removeListener(playerListener)
+        controller = null
+        controllerFuture?.let { MediaController.releaseFuture(it) }
+        controllerFuture = null
+        playbackState = PlaybackUiState()
+        resumeJob?.cancel()
+        resumeJob = null
+        resumeKey = null
+        resumeState = null
+        super.onStop()
+    }
+
+    private fun connectController() {
+        val token = SessionToken(this, ComponentName(this, AudiofonyxPlaybackService::class.java))
+        val future = MediaController.Builder(this, token).buildAsync()
+        controllerFuture = future
+        Futures.addCallback(future, object : FutureCallback<MediaController> {
+            override fun onSuccess(value: MediaController?) {
+                if (controllerFuture !== future) return
+                if (value == null) {
+                    playbackState = PlaybackUiState(error = uiText(R.string.ui_browse_player_connect_failed))
+                    return
+                }
+                if (isFinishing) {
+                    return
+                }
+                controller = value
+                value.addListener(playerListener)
+                updatePlaybackState()
+                dispatchVoiceSearch()
+            }
+
+            override fun onFailure(error: Throwable) {
+                if (controllerFuture === future && !isFinishing) {
+                    playbackState = PlaybackUiState(error = uiText(R.string.ui_browse_player_connect_failed))
+                }
+            }
+        }, MoreExecutors.directExecutor())
+    }
+
+    private fun connectAudioFonyx(endpoint: String, alias: String, token: String, saved: SavedAudioAccount?, privateHttpConfirmed: Boolean, changeAddress: Boolean) {
+        val app = application as AudiofonyxApplication
+        accountState = accountState.copy(busy = true, message = getString(R.string.connect_app))
+        lifecycleScope.launch {
+            accountState = try {
+                app.signInAudioFonyx(endpoint, alias, token, saved, privateHttpConfirmed, changeAddress)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: AccountIdentityMismatch) {
+                app.state().copy(busy = false, message = getString(R.string.connection_wrong_account))
+            } catch (_: ServerIdentityMismatch) {
+                app.state().copy(busy = false, message = getString(R.string.alias_identity_mismatch))
+            } catch (_: UnverifiedServerAlias) {
+                app.state().copy(busy = false, message = getString(R.string.alias_missing_identity))
+            } catch (_: DuplicateServerAlias) {
+                app.state().copy(busy = false, message = getString(R.string.alias_duplicate))
+            } catch (_: Exception) {
+                app.state().copy(busy = false, message = getString(R.string.connect_failed))
+            }
+        }
+    }
+
+    private fun loadLibrary(libraryId: String) {
+        lifecycleScope.launch {
+            accountState = accountState.copy(busy = true, message = uiText(R.string.ui_browse_loading_library))
+            accountState = try {
+                (application as AudiofonyxApplication).selectLibrary(libraryId)
+            } catch (_: Exception) {
+                accountState.copy(busy = false, message = uiText(R.string.ui_browse_library_load_failed))
+            }
+        }
+    }
+
+    private fun promptPrivateNetwork(
+        app: AudiofonyxApplication, required: PrivateNetworkConsentRequired, accountId: String? = null,
+    ) {
+        val account = if (accountId == null) app.lastSavedAccount()
+            else app.savedAccounts().firstOrNull { it.accountId == accountId }
+        val network = required.network
+        if (account?.endpoint == required.endpoint && network != null) {
+            privateConsent = PrivateConsent(account, network)
+        }
+    }
+
+    private fun restoreSavedAccount(force: Boolean = false) {
+        lifecycleScope.launch {
+            val app = application as AudiofonyxApplication
+            accountState = try {
+                app.reconnectSavedAccount(force)
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (required: PrivateNetworkConsentRequired) {
+                promptPrivateNetwork(app, required)
+                app.state().copy(busy = false)
+            } catch (_: Exception) {
+                AudioConnectionState(
+                    availableAccounts = runCatching { app.savedAccounts() }.getOrDefault(emptyList()),
+                    message = app.state().message ?: uiText(R.string.ui_browse_saved_account_restore_failed),
+                )
+            } finally {
+                restoring = false
+            }
+        }
+    }
+
+    private fun selectAccount(accountId: String, confirmedNetwork: Network? = null) {
+        lifecycleScope.launch {
+            val app = application as AudiofonyxApplication
+            accountState = accountState.copy(busy = true, message = uiText(R.string.ui_browse_switching_account))
+            accountState = try {
+                app.selectSavedAccount(accountId, confirmedNetwork)
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (required: PrivateNetworkConsentRequired) {
+                promptPrivateNetwork(app, required, accountId)
+                app.state().copy(busy = false)
+            } catch (_: Exception) {
+                app.state().copy(availableAccounts = app.savedAccounts(), busy = false, message = app.state().message ?: uiText(R.string.ui_browse_saved_account_open_failed))
+            }
+        }
+    }
+
+    private fun manageAccount(change: suspend AudiofonyxApplication.() -> AudioConnectionState) {
+        lifecycleScope.launch {
+            val app = application as AudiofonyxApplication
+            accountState = accountState.copy(busy = true)
+            accountState = try {
+                app.change()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                app.state().copy(busy = false, message = uiText(R.string.ui_browse_changes_save_failed))
+            }
+        }
+    }
+
+    private fun refreshLibrary() {
+        lifecycleScope.launch {
+            accountState = accountState.copy(busy = true, message = uiText(R.string.ui_browse_syncing_library))
+            accountState = try {
+                (application as AudiofonyxApplication).refreshLibrary()
+            } catch (_: Exception) {
+                accountState.copy(busy = false, message = uiText(R.string.ui_browse_sync_library_failed))
+            }
+        }
+    }
+
+    private fun togglePlayback() {
+        val player = controller ?: return
+        if (playbackState.canResume && player.currentMediaItem == null) {
+            val item = MediaItem.Builder().setMediaId(RESUME_MEDIA_ID).build()
+            player.setMediaItem(item)
+            player.prepare()
+            player.play()
+        } else if (player.playbackState == Player.STATE_ENDED && player.mediaItemCount > 0) {
+            player.seekToDefaultPosition(0)
+            player.play()
+        } else if (player.playWhenReady) {
+            player.pause()
+        } else {
+            if (player.playbackState == Player.STATE_IDLE) player.prepare()
+            player.play()
+        }
+    }
+
+    private fun cycleRepeat() {
+        controller?.cycleQueueRepeat()
+    }
+
+    private fun toggleShuffle() {
+        controller?.toggleQueueShuffle()
+    }
+
+    private fun playTrack(track: FfiTrack) = playCollection(listOf(track), 0)
+
+    private fun playCollection(tracks: List<FfiTrack>, position: Int) {
+        val app = application as AudiofonyxApplication
+        val account = app.state().account ?: return
+        val track = tracks.getOrNull(position) ?: return
+        val positionMs = app.savedPlayback(account)?.takeIf {
+            track.releaseKind == "podcast" && it.currentTrack.id == track.id
+        }?.positionMs ?: 0L
+        startCollection(tracks, position, positionMs)
+    }
+
+    private fun startCollection(tracks: List<FfiTrack>, position: Int, positionMs: Long) {
+        val player = controller ?: return
+        val app = application as AudiofonyxApplication
+        val account = app.state().account ?: return
+        if (position !in tracks.indices || tracks.any { !account.owns(it) }) return
+        player.setMediaItems(tracks.map(app::mediaItemFor), position, positionMs)
+        player.prepare()
+        player.play()
+    }
+
+    private suspend fun sendDeviceQueueCommand(command: SessionCommand, arguments: Bundle): SessionResult? {
+        val active = controller ?: return null
+        if (!active.availableSessionCommands.contains(command)) return null
+        val future = active.sendCustomCommand(command, arguments)
+        return suspendCancellableCoroutine { continuation ->
+            future.addListener({
+                if (continuation.isActive) continuation.resume(runCatching { future.get() }.getOrNull())
+            }, androidx.core.content.ContextCompat.getMainExecutor(this))
+        }
+    }
+
+    private fun queueTrack(track: FfiTrack, playNext: Boolean) {
+        val player = controller ?: return
+        if (!player.isCommandAvailable(Player.COMMAND_CHANGE_MEDIA_ITEMS)) return
+        val app = application as AudiofonyxApplication
+        val account = app.state().account ?: return
+        if (!account.owns(track)) return
+        val item = app.mediaItemFor(track)
+        if (playNext && player.mediaItemCount > 0) {
+            player.addMediaItem(player.currentMediaItemIndex + 1, item)
+        } else {
+            player.addMediaItem(item)
+        }
+    }
+
+    private fun manageQueue(revision: Int, action: QueueAction) {
+        val player = controller ?: return
+        if (revision != playbackState.queueRevision) return
+        val indices = 0 until player.mediaItemCount
+        if (action is QueueAction.Play) {
+            if (action.index in indices && player.isCommandAvailable(Player.COMMAND_SEEK_TO_MEDIA_ITEM)) {
+                player.seekToDefaultPosition(action.index)
+                if (player.playbackState == Player.STATE_IDLE) player.prepare()
+                player.play()
+            }
+            return
+        }
+        if (!player.isCommandAvailable(Player.COMMAND_CHANGE_MEDIA_ITEMS)) return
+        when (action) {
+            is QueueAction.Move -> if (action.from in indices && action.to in indices) {
+                player.moveMediaItem(action.from, action.to)
+            }
+            is QueueAction.Remove -> player.removeQueueItem(action.index)
+            QueueAction.Clear -> {
+                player.pause()
+                player.clearMediaItems()
+            }
+            QueueAction.KeepCurrent -> {
+                val current = player.currentMediaItemIndex
+                if (current !in indices) return
+                if (current < indices.last) player.removeMediaItems(current + 1, player.mediaItemCount)
+                if (current > 0) player.removeMediaItems(0, current)
+            }
+            is QueueAction.Play -> Unit
+        }
+    }
+
+    private fun updatePlaybackState(refreshQueue: Boolean = true) {
+        val player = controller ?: return
+        val item: MediaItem? = player.currentMediaItem
+        val app = application as AudiofonyxApplication
+        val state = app.state()
+        val account = state.account
+        val key = if (item == null && account != null && !state.busy) {
+            val offline = state.offlineOnly || !app.hasPlaybackNetwork()
+            ResumeKey(account, offline, if (offline) app.downloads.storageRevision.value else 0)
+        } else null
+        if (resumeKey != key) {
+            resumeJob?.cancel()
+            resumeKey = key
+            resumeState = null
+            if (key != null) {
+                resumeJob = lifecycleScope.launch {
+                    val preview = withContext(Dispatchers.IO) {
+                        runCatching { app.savedPlayback(key.account, downloadedOnly = key.offline) }.getOrNull()
+                    }
+                    if (resumeKey == key && controller === player) {
+                        resumeState = preview
+                        updatePlaybackState(refreshQueue = false)
+                    }
+                }
+            }
+        }
+        val saved = resumeState
+        val savedTrack = saved?.currentTrack
+        val duration = player.duration.takeIf { it > 0 } ?: 0L
+        val selectedTrack = item?.mediaId?.let(app::trackForMediaId) ?: savedTrack
+        playbackState = PlaybackUiState(
+            title = item?.mediaMetadata?.title?.toString()?.takeIf(String::isNotBlank) ?: savedTrack?.title ?: uiText(R.string.ui_browse_no_playback),
+            artist = item?.mediaMetadata?.artist?.toString()?.takeIf(String::isNotBlank) ?: savedTrack?.artist ?: "AudioFonyx",
+            album = item?.mediaMetadata?.albumTitle?.toString() ?: savedTrack?.album,
+            artworkId = selectedTrack?.let(app::artworkAlbumId),
+            track = selectedTrack,
+            positionMs = saved?.positionMs ?: player.currentPosition.coerceAtLeast(0L),
+            sampledAtMs = android.os.SystemClock.elapsedRealtime(),
+            clockRunning = player.isPlaying,
+            speed = player.playbackParameters.speed,
+            durationMs = savedTrack?.durationSeconds?.times(1_000)?.toLong() ?: duration,
+            canSeek = player.isCurrentMediaItemSeekable && player.isCommandAvailable(Player.COMMAND_SEEK_IN_CURRENT_MEDIA_ITEM),
+            isPlaying = player.playWhenReady && player.playbackState != Player.STATE_ENDED,
+            buffering = player.playbackState == Player.STATE_BUFFERING,
+            ended = player.playbackState == Player.STATE_ENDED,
+            mediaId = item?.mediaId,
+            connected = true,
+            hasItem = item != null,
+            canResume = saved != null,
+            resumeDetail = saved?.detail(),
+            repeatMode = saved?.repeatMode ?: player.repeatMode,
+            shuffle = saved?.shuffle ?: player.shuffleModeEnabled,
+            hasPrevious = player.mediaItemCount > 0 && player.isCommandAvailable(Player.COMMAND_SEEK_TO_PREVIOUS_MEDIA_ITEM),
+            hasNext = player.hasNextMediaItem(),
+            canEditQueue = player.isCommandAvailable(Player.COMMAND_CHANGE_MEDIA_ITEMS),
+            error = player.playerError?.let { error ->
+                val unavailable = generateSequence<Throwable>(error) { it.cause }
+                    .any { it is org.audiofonyx.app.playback.SeekableMp3Unavailable }
+                uiText(if (unavailable) R.string.ui_seekable_mp3_failed else R.string.ui_browse_track_play_failed)
+            },
+            currentIndex = player.currentMediaItemIndex.takeIf { it in 0 until player.mediaItemCount },
+            queueRevision = if (refreshQueue) ++queueRevision else queueRevision,
+            queue = if (!refreshQueue) playbackState.queue else List(player.mediaItemCount) { index ->
+                val queued = player.getMediaItemAt(index)
+                val metadata = queued.mediaMetadata
+                QueueRow(
+                    mediaId = queued.mediaId,
+                    title = metadata.title?.toString()?.takeIf(String::isNotBlank) ?: uiText(R.string.ui_browse_track_index, index + 1),
+                    details = listOfNotNull(metadata.artist, metadata.albumTitle)
+                        .map { it.toString().trim() }.filter(String::isNotBlank).distinct().joinToString(" · "),
+                    durationMs = metadata.durationMs?.takeIf { it > 0 },
+                    episode = metadata.mediaType == androidx.media3.common.MediaMetadata.MEDIA_TYPE_PODCAST_EPISODE,
+                )
+            },
+        )
+    }
+
+    private companion object {
+        const val PROGRESS_REFRESH_MS = 500L
+    }
+}
+
+@Composable
+private fun AudiofonyxHome(
+    state: PlaybackUiState,
+    accountState: AudioConnectionState,
+    app: AudiofonyxApplication,
+    onProbeServer: suspend (String) -> String,
+    onConnect: (String, String, String, SavedAudioAccount?, Boolean, Boolean) -> Unit,
+    onSelectLibrary: (String) -> Unit,
+    onSelectAccount: (String) -> Unit,
+    onRenameAccount: (String, String) -> Unit,
+    onRemoveAccount: (String) -> Unit,
+    onRefresh: () -> Unit,
+    onReconnect: () -> Unit,
+    onPlayTrack: (FfiTrack) -> Unit,
+    onPlayEpisode: (FfiTrack, Long) -> Unit,
+    onPlayCollection: (List<FfiTrack>, Int) -> Unit,
+    onQueueTrack: (FfiTrack, Boolean) -> Unit,
+    onQueueAction: (Int, QueueAction) -> Unit,
+    deviceQueueAvailable: Boolean,
+    deviceQueueCanPublish: Boolean,
+    deviceQueuePaused: Boolean,
+    sendDeviceQueueCommand: suspend (SessionCommand, Bundle) -> SessionResult?,
+    onPrevious: () -> Unit,
+    onPlayPause: () -> Unit,
+    onRepeat: () -> Unit,
+    onShuffle: () -> Unit,
+    onNext: () -> Unit,
+    onSeek: (Long) -> Unit,
+    onSpeed: (Float) -> Unit,
+) {
+    var showPlayer by rememberSaveable(accountState.account?.credentialReference) { mutableStateOf(false) }
+    var endpoint by rememberSaveable { mutableStateOf("") }
+    val privateHttp = remember(endpoint) {
+        runCatching { app.core.validateServerEndpoint(endpoint).startsWith("http://") }
+            .getOrDefault(endpoint.trim().startsWith("http:", ignoreCase = true))
+    }
+    var privateHttpConfirmed by remember(endpoint) { mutableStateOf(false) }
+    var probeFailed by remember { mutableStateOf(false) }
+    var connectionFeedback by remember { mutableStateOf<String?>(null) }
+    var checkRequested by remember { mutableStateOf(false) }
+    var serverName by rememberSaveable { mutableStateOf("") }
+    val password = remember(accountState.account?.accountId) { TextFieldState() }
+    var showAddAccount by remember { mutableStateOf(false) }
+    var destination by rememberSaveable(accountState.account?.credentialReference) { mutableStateOf(HomeDestination.Home) }
+    var selectedAlbum by remember(accountState.account?.credentialReference, accountState.selectedLibraryId, accountState.offlineOnly) {
+        mutableStateOf<FfiMusicEntry?>(null)
+    }
+    var collection by remember(accountState.account?.accountId, accountState.offlineOnly) {
+        mutableStateOf(if (accountState.offlineOnly) LibrarySection.Downloads else LibrarySection.Albums)
+    }
+    var selectedMix by remember(accountState.account, accountState.offlineOnly) { mutableStateOf<SmartList?>(null) }
+    var selectedArtist by remember(accountState.account) { mutableStateOf<FfiMusicEntry?>(null) }
+    var favoriteView by remember(accountState.account) { mutableStateOf(FavoriteView.Tracks) }
+
+    fun openSection(section: LibrarySection, album: FfiMusicEntry? = null, mix: SmartList? = null) {
+        selectedMix = mix
+        selectedAlbum = album
+        selectedArtist = null
+        collection = section
+        destination = HomeDestination.Library
+    }
+    var communityPage by remember(accountState.account, accountState.offlineOnly) { mutableStateOf<CommunityPage?>(null) }
+    var communityDraft by remember(accountState.account, accountState.offlineOnly) { mutableStateOf<MusicRequestDraft?>(null) }
+    var notificationAlbum by remember(accountState.account, accountState.offlineOnly) { mutableStateOf(false) }
+    fun closeCommunity() {
+        communityPage = if (communityPage == CommunityPage.Requests && communityDraft != null) CommunityPage.Discover else null
+        communityDraft = null
+    }
+    val searchSession = remember(accountState.account, accountState.selectedLibraryId, accountState.offlineOnly) { SearchSession() }
+    var showServerHelp by remember { mutableStateOf(false) }
+    LaunchedEffect(accountState.account?.credentialReference) {
+        if (accountState.account != null) showAddAccount = false
+    }
+    val hasAccounts = accountState.account != null || accountState.availableAccounts.isNotEmpty()
+    val showConnection = !hasAccounts || showAddAccount
+    var target by remember { mutableStateOf<SavedAudioAccount?>(null) }
+    val savedTarget = target
+    var editingAddress by remember { mutableStateOf(false) }
+    var confirmAddressChange by remember { mutableStateOf(false) }
+    LaunchedEffect(accountState.availableAccounts, savedTarget) {
+        if (savedTarget != null && accountState.availableAccounts.none { it.credentialReference == savedTarget.credentialReference }) {
+            showAddAccount = false
+            target = null
+        }
+    }
+    val addAccount: () -> Unit = {
+        target = null
+        editingAddress = false
+        confirmAddressChange = false
+        connectionFeedback = null
+        checkRequested = false
+        endpoint = ""
+        serverName = ""
+        showServerHelp = false
+        password.clearText()
+        showAddAccount = true
+    }
+    val reconnect: (SavedAudioAccount, Boolean) -> Unit = { saved, changeAddress ->
+        target = saved
+        editingAddress = changeAddress
+        confirmAddressChange = false
+        endpoint = saved.endpoint
+        serverName = saved.displayName
+        password.clearText()
+        checkRequested = false
+        connectionFeedback = null
+        showServerHelp = false
+        showAddAccount = true
+    }
+    val checkingMessage = stringResource(R.string.connect_checking)
+    val invalidAddressHint = stringResource(R.string.connect_invalid_address)
+    val unexpectedServerHint = stringResource(R.string.connect_unexpected_server)
+    val unreachableServerHint = stringResource(R.string.connect_unreachable)
+    val serverFoundPattern = stringResource(R.string.connect_found)
+    LaunchedEffect(checkRequested, endpoint, showConnection) {
+        if (!checkRequested || !showConnection) return@LaunchedEffect
+        probeFailed = true
+        connectionFeedback = try {
+            val name = onProbeServer(endpoint)
+            probeFailed = false
+            serverFoundPattern.replace("{name}", name)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: CoreException.InvalidEndpoint) {
+            invalidAddressHint
+        } catch (_: CoreException.UnexpectedServer) {
+            unexpectedServerHint
+        } catch (_: Exception) {
+            unreachableServerHint
+        }
+        checkRequested = false
+    }
+    fun leaveConnection() {
+        if (accountState.busy) return
+        target = null
+        editingAddress = false
+        confirmAddressChange = false
+        password.clearText()
+        showAddAccount = false
+        checkRequested = false
+        connectionFeedback = null
+        showServerHelp = false
+    }
+    if (confirmAddressChange && editingAddress && savedTarget != null) {
+        AlertDialog(
+            onDismissRequest = { confirmAddressChange = false },
+            title = { Text(stringResource(R.string.alias_change)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(stringResource(R.string.alias_review, savedTarget.endpoint, endpoint.trim()))
+                    Text(stringResource(R.string.alias_clone_warning))
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmAddressChange = false
+                    onConnect(endpoint, serverName, password.text.toString(), savedTarget, privateHttpConfirmed, true)
+                    password.clearText()
+                }) { Text(stringResource(R.string.alias_confirm)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmAddressChange = false }) { Text(stringResource(R.string.connection_cancel)) }
+            },
+        )
+    }
+
+    BackHandler(showAddAccount && hasAccounts, onBack = ::leaveConnection)
+    BackHandler(!showConnection && !showPlayer && destination != HomeDestination.Home) {
+        destination = HomeDestination.Home
+    }
+    BackHandler(!showConnection && !showPlayer && destination == HomeDestination.Home && communityPage != null, onBack = ::closeCommunity)
+    val screenScroll = rememberScrollState()
+    LaunchedEffect(destination, showConnection, collection, selectedAlbum, communityPage) { screenScroll.scrollTo(0) }
+    val thumbnails = remember(accountState.account) { android.util.LruCache<String, androidx.compose.ui.graphics.ImageBitmap>(20) }
+    val accountForArt = accountState.account
+    val coverCache = remember(accountForArt) { android.util.LruCache<String, androidx.compose.ui.graphics.ImageBitmap>(4) }
+    val artworkTrack = state.track
+    val picture = if (accountForArt != null && artworkTrack != null && accountForArt.owns(artworkTrack)) {
+        rememberArtwork(app, accountForArt, state.artworkId ?: artworkTrack.id.takeIf { artworkTrack.hasCover },
+            coverCache, if (state.artworkId == null) org.audiofonyx.app.playback.CarArtKind.Track
+            else org.audiofonyx.app.playback.CarArtKind.Album)
+    } else null
+    ListeningAtmosphere(picture) {
+        CompositionLocalProvider(
+            LocalListeningAccount provides accountState.account?.let { app to it },
+            LocalTrackCovers provides thumbnails,
+        ) {
+            Column(Modifier.fillMaxSize().libraryLight().safeDrawingPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .widthIn(max = if (accountState.account == null || showConnection || destination == HomeDestination.Accounts) 560.dp else 1040.dp)
+                        .fillMaxWidth()
+                        .pageEntrance(if (showConnection) "connect" else destination.name,
+                            if (destination == HomeDestination.Library) selectedAlbum?.id ?: collection.name else null)
+                        .verticalScroll(screenScroll)
+                        .padding(horizontal = 16.dp, vertical = 20.dp),
+                    verticalArrangement = Arrangement.Top,
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    if (showConnection) {
+                        val focus = LocalFocusManager.current
+                        if (!hasAccounts) WelcomeHeader()
+                        else if (savedTarget != null) SavedServerHeader(savedTarget, editingAddress)
+                        else ScreenHeading(stringResource(R.string.connect_server_heading), null)
+                        SectionHeading(stringResource(R.string.connect_server_step))
+                        OutlinedTextField(
+                            value = endpoint,
+                            readOnly = savedTarget != null && !editingAddress,
+                            enabled = !accountState.busy,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Next),
+                            onValueChange = {
+                                if (endpoint != it) password.clearText()
+                                endpoint = it
+                                checkRequested = false
+                                connectionFeedback = null
+                            },
+                            label = { Text(stringResource(R.string.connect_address)) },
+                            placeholder = { Text("http://192.168.1.10:8080") },
+                            supportingText = {
+                                Text(stringResource(R.string.connect_address_help))
+                            },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                        TextButton(onClick = { showServerHelp = !showServerHelp }) {
+                            Text(if (showServerHelp) stringResource(R.string.connect_hide_help) else stringResource(R.string.connect_find_server))
+                        }
+                        if (showServerHelp) Notice(stringResource(R.string.connect_server_help))
+                        OutlinedButton(
+                            modifier = Modifier.fillMaxWidth(),
+                            onClick = {
+                                focus.clearFocus()
+                                checkRequested = !checkRequested
+                                connectionFeedback = if (checkRequested) checkingMessage else null
+                            },
+                            enabled = endpoint.isNotBlank() && !accountState.busy,
+                        ) { Text(if (checkRequested) stringResource(R.string.connect_cancel_check) else stringResource(R.string.connect_check)) }
+                        connectionFeedback?.let { Notice(it, busy = checkRequested, error = probeFailed && !checkRequested) }
+                        if (savedTarget == null) OutlinedTextField(serverName, { serverName = it }, label = { Text(stringResource(R.string.connect_server_name)) },
+                            enabled = !accountState.busy, singleLine = true, modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
+                        SectionHeading(stringResource(R.string.connect_access_step))
+                        OutlinedSecureTextField(
+                            state = password, enabled = !accountState.busy,
+                            label = { Text(stringResource(R.string.connect_api_token)) },
+                            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                        )
+                        Notice(stringResource(R.string.connect_token_help))
+                        if (privateHttp) {
+                            Notice(stringResource(R.string.connect_http_notice))
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Checkbox(
+                                    checked = privateHttpConfirmed,
+                                    onCheckedChange = { privateHttpConfirmed = it },
+                                    enabled = !accountState.busy,
+                                )
+                                Text(stringResource(R.string.connect_trust))
+                            }
+                        }
+                        Button(
+                            onClick = {
+                                focus.clearFocus()
+                                if (editingAddress) confirmAddressChange = true
+                                else {
+                                    onConnect(endpoint, serverName, password.text.toString(), savedTarget, privateHttpConfirmed, false)
+                                    password.clearText()
+                                }
+                            },
+                            enabled = !accountState.busy && !checkRequested && endpoint.isNotBlank() &&
+                                password.text.isNotBlank() && (!privateHttp || privateHttpConfirmed) &&
+                                (!editingAddress || runCatching { app.core.validateServerEndpoint(endpoint) }.getOrNull()
+                                    ?.let { it != savedTarget?.endpoint } == true),
+                            modifier = Modifier.fillMaxWidth().padding(top = 16.dp).heightIn(min = 52.dp),
+                        ) {
+                            Text(when {
+                                accountState.busy -> stringResource(R.string.connection_connecting)
+                                editingAddress -> stringResource(R.string.alias_change)
+                                else -> stringResource(R.string.connection_connect)
+                            })
+                        }
+                        if (hasAccounts) TextButton(onClick = ::leaveConnection, enabled = !accountState.busy) {
+                            Text(uiText(R.string.ui_cancel))
+                        }
+                    }
+                    val account = accountState.account
+                    if (account != null && !showAddAccount) {
+                        if (destination != HomeDestination.Home) ScreenHeading(stringResource(destination.label), if (destination == HomeDestination.Accounts) null else account.displayName)
+                        if (accountState.offlineOnly) {
+                            OutlinedButton(onClick = onReconnect, enabled = !accountState.busy, modifier = Modifier.fillMaxWidth()) {
+                                Text(if (accountState.busy) uiText(R.string.ui_browse_offline_wait) else uiText(R.string.ui_browse_offline_reconnect))
+                            }
+                        }
+                        when (destination) {
+                            HomeDestination.Home -> key(account) {
+                                val page = communityPage
+                                if (page != null && !accountState.offlineOnly) {
+                                    NativeCommunity(
+                                        app, account, page, communityDraft, ::closeCommunity,
+                                        request = { draft -> communityDraft = draft; communityPage = CommunityPage.Requests },
+                                        openAlbum = { album ->
+                                            openSection(LibrarySection.Albums, album)
+                                            notificationAlbum = true
+                                        },
+                                    )
+                                } else {
+                                    if (!accountState.offlineOnly) {
+                                        CommunityNavigation { communityPage = it }
+                                        if (deviceQueueAvailable || deviceQueueCanPublish) DeviceQueueResume(
+                                            app, account, deviceQueuePaused, sendDeviceQueueCommand,
+                                            canImport = deviceQueueAvailable, canPublish = deviceQueueCanPublish,
+                                            share = QueueShareView(state.queueRevision, state.mediaId, state.currentIndex, state.title, state.queue.size),
+                                        )
+                                    }
+                                    ListeningHome(app, account, accountState, state.canEditQueue, onPlayCollection,
+                                        open = { openSection(it) }, openMix = { openSection(LibrarySection.Mixes, mix = it) },
+                                        openAlbum = { openSection(LibrarySection.Albums, it) })
+                                }
+                            }
+                            HomeDestination.Accounts -> {
+                                AccountRows(accountState, onSelectAccount, reconnect, onRenameAccount, onRemoveAccount, addAccount)
+                                var settingsOpen by rememberSaveable(account.credentialReference) { mutableStateOf(false) }
+                                OutlinedButton(onClick = { settingsOpen = true }, modifier = Modifier.fillMaxWidth()) {
+                                    Text(stringResource(R.string.app_settings_open))
+                                }
+                                if (settingsOpen) AppSettings(app, account) { settingsOpen = false }
+                                if (!accountState.offlineOnly && accountState.selectedLibraryId != null) {
+                                    TextButton(onClick = onRefresh, enabled = !accountState.busy) { Text(uiText(R.string.ui_browse_sync_library)) }
+                                }
+                            }
+                            HomeDestination.Search -> LibrarySearch(
+                                app, account, accountState, searchSession, state.canEditQueue,
+                                onPlayTrack, onPlayCollection, onQueueTrack,
+                            )
+                            HomeDestination.Library -> {
+                                LibraryFilters(collection, !accountState.busy, accountState.offlineOnly, !accountState.offlineOnly) {
+                                    notificationAlbum = false
+                                    openSection(it)
+                                }
+                                when (collection) {
+                                    LibrarySection.Podcasts -> key(account, accountState.offlineOnly) {
+                                        NativePodcastBrowser(app, account, state.canEditQueue, onPlayEpisode)
+                                    }
+                                    LibrarySection.Mixes -> key(account) {
+                                        SmartLibrary(app, account, accountState.offlineOnly, state.canEditQueue, onPlayCollection, onQueueTrack, selectedMix) { selectedMix = it }
+                                    }
+                                    LibrarySection.History -> key(account, accountState.offlineOnly) {
+                                        ListeningHistory(app, account, accountState.offlineOnly, state.canEditQueue,
+                                            onPlayTrack, onPlayCollection)
+                                    }
+                                    LibrarySection.Downloads -> key(account) { DownloadsLibrary(app, account, accountState.offlineOnly, onPlayCollection) }
+                                    LibrarySection.Albums, LibrarySection.Artists, LibrarySection.Songs -> if (accountState.offlineOnly) {
+                                        DownloadedBrowser(app, account, collection, "", state.canEditQueue, onPlayCollection, onQueueTrack)
+                                    } else {
+                                        LibraryPicker(accountState, onSelectLibrary)
+                                        if (accountState.libraryLoadFailed) {
+                                            TextButton(
+                                                onClick = onRefresh,
+                                                enabled = !accountState.busy,
+                                            ) { Text(uiText(R.string.ui_browse_retry_load)) }
+                                        }
+                                        when (collection) {
+                                            LibrarySection.Albums -> key(accountState.libraryRevision) {
+                                                val backLabel = if (notificationAlbum) stringResource(R.string.community_back_notifications)
+                                                    else stringResource(R.string.browse_back_albums)
+                                                AlbumBrowser(app, account, accountState.selectedLibraryId, state.canEditQueue,
+                                                    onPlayCollection, onQueueTrack, selectedAlbum, backLabel) { entry ->
+                                                    selectedAlbum = entry
+                                                    if (entry == null && notificationAlbum) {
+                                                        notificationAlbum = false
+                                                        destination = HomeDestination.Home
+                                                        communityPage = CommunityPage.Notifications
+                                                    }
+                                                }
+                                            }
+                                            LibrarySection.Artists -> key(selectedArtist?.id) {
+                                                val fromFavorite = selectedArtist
+                                                ArtistBrowser(app, account, accountState.selectedLibraryId,
+                                                    state.canEditQueue, onPlayCollection, onQueueTrack, accountState.libraryRevision,
+                                                    initialArtist = fromFavorite, exitLabel = uiText(R.string.ui_browse_back_favorites),
+                                                    onExit = if (fromFavorite != null) ({ openSection(LibrarySection.Favorites) }) else null)
+                                            }
+                                            else -> {
+                                                val libraryId = accountState.selectedLibraryId
+                                                if (libraryId != null) key(account, libraryId, accountState.libraryRevision) {
+                                                    NativeSongs(app, account, libraryId, state.canEditQueue, onPlayTrack, onQueueTrack)
+                                                } else Text(stringResource(R.string.browse_select_library))
+                                            }
+                                        }
+                                    }
+                                    LibrarySection.Favorites -> {
+                                        val revision by app.favoriteRevision.collectAsState()
+                                        val storage by app.downloads.storageRevision.collectAsState()
+                                        val view = if (accountState.offlineOnly) FavoriteView.Tracks else favoriteView
+                                        if (!accountState.offlineOnly) FavoriteViewPicker(view) { favoriteView = it }
+                                        if (view == FavoriteView.Tracks) {
+                                            key(account, revision, accountState.offlineOnly, if (accountState.offlineOnly) storage else 0) {
+                                                PagedCatalog(
+                                                    load = { app.favoritePage(account, it, 100u) },
+                                                    emptyMessage = if (accountState.offlineOnly) uiText(R.string.ui_browse_no_saved_favorites)
+                                                        else uiText(R.string.ui_browse_track_favorite_hint),
+                                                ) { tracks, more ->
+                                                    FavoritesLibrary(app, account, tracks, more, state.canEditQueue,
+                                                        onPlayCollection, onPlayTrack, onQueueTrack)
+                                                }
+                                            }
+                                        } else FavoriteCollectionsList(app, account, view) { item ->
+                                            if (view == FavoriteView.Albums) openSection(LibrarySection.Albums, item)
+                                            else {
+                                                openSection(LibrarySection.Artists)
+                                                selectedArtist = item
+                                            }
+                                        }
+                                    }
+                                    LibrarySection.Playlists -> PlaylistLibrary(app, account, state.canEditQueue, onPlayCollection, onQueueTrack)
+                                }
+                            }
+                        }
+                    } else if (account == null && !showConnection) {
+                        SectionHeading(uiText(R.string.ui_browse_saved_accounts))
+                        AccountRows(accountState, onSelectAccount, reconnect, onRenameAccount, onRemoveAccount, addAccount)
+                    }
+                    if (accountState.busy) {
+                        LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 12.dp))
+                    }
+                    accountState.message?.let { message ->
+                        if (message.isNotBlank()) Notice(message)
+                    }
+                }
+                state.error?.takeIf { !showPlayer }?.let {
+                    Text(it, Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.error)
+                }
+                if (state.hasItem || state.canResume) {
+                    MiniPlayer(state, picture, { showPlayer = true }, onPlayPause, onPrevious, onNext)
+                }
+                if (!showConnection && accountState.account != null) {
+                    HomeNavigation(destination) {
+                        if (it == HomeDestination.Home) {
+                            communityPage = null
+                            communityDraft = null
+                            notificationAlbum = false
+                        }
+                        destination = it
+                    }
+                }
+            }
+        }
+        if (showPlayer) {
+            NowPlayingDialog(
+                state, app, accountState.account, picture, { showPlayer = false }, onPrevious, onPlayPause, onNext,
+                onSeek, onSpeed, onQueueAction, onRepeat, onShuffle,
+            )
+        }
+    }
+}

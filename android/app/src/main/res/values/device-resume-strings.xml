@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_resume_open">Continue from another device</string>
+    <string name="device_resume_confirm">Copy this saved queue?</string>
+    <string name="device_resume_saved">Saved queue</string>
+    <string name="device_resume_replace">This replaces the queue here and leaves it paused. It will not stop or change the source device.</string>
+    <string name="device_resume_pause">Pause playback here before copying a queue.</string>
+    <string name="device_resume_copy">Copy and leave paused</string>
+    <string name="device_resume_copied">Queue copied and left paused.</string>
+    <string name="device_resume_changed">The queue could not be copied. If it changed or is no longer available, review it again before copying.</string>
+    <string name="device_resume_empty">No other device has a compatible saved queue.</string>
+    <string name="device_resume_occurrence">Track %1$d of %2$d</string>
+    <string name="device_resume_position">Position: %1$s.%2$03d</string>
+</resources>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_discover">Discover</string>
+    <string name="community_requests">Requests</string>
+    <string name="community_notifications">Notifications</string>
+    <string name="community_artists">Artists</string>
+    <string name="community_back">Back to Home</string>
+    <string name="community_catalog_explain">Explore the external catalog. This screen does not play tracks.</string>
+    <string name="community_catalog_search">Search the external catalog</string>
+    <string name="community_search_action">Search</string>
+    <string name="community_back_trending">Show trending</string>
+    <string name="community_trending">Trending</string>
+    <string name="community_results">Results for %1$s</string>
+    <string name="community_catalog_partial">Some results are unavailable right now.</string>
+    <string name="community_catalog_stale">Showing previously saved results.</string>
+    <string name="community_catalog_empty">No results to show.</string>
+    <string name="community_in_library">In your library</string>
+    <string name="community_request_track">Request this song</string>
+    <string name="community_find_songs">Search for songs</string>
+    <string name="community_find_albums">Search for albums</string>
+    <string name="community_requests_explain">Send a music request to your server administrator and see its status here.</string>
+    <string name="community_new_request">New request</string>
+    <string name="community_request_sent">Request sent. It is not in your library yet.</string>
+    <string name="community_song_title">Song title</string>
+    <string name="community_song_artist">Artist</string>
+    <string name="community_song_album">Album</string>
+    <string name="community_sending">Sending…</string>
+    <string name="community_send_request">Send request</string>
+    <string name="community_cancel">Cancel</string>
+    <string name="community_requests_empty">You have no music requests yet.</string>
+    <string name="community_request_fallback">Music request</string>
+    <string name="community_request_pending">Awaiting review</string>
+    <string name="community_request_approved">Approved, awaiting availability</string>
+    <string name="community_request_rejected">Declined</string>
+    <string name="community_request_unknown">Status unavailable</string>
+    <string name="community_request_available">Available in your library</string>
+    <string name="community_notice_failed">Could not complete the download</string>
+    <string name="community_notification">Notification</string>
+    <string name="community_notifications_empty">You have no notifications.</string>
+    <string name="community_mark_read">Mark as read</string>
+    <string name="community_open_album">Open album</string>
+    <string name="community_more_notifications">More notifications</string>
+    <string name="community_permission">This account or device credential cannot access this feature.</string>
+    <string name="community_connection_lost">Could not reach your AudioFonyx server.</string>
+    <string name="community_unavailable">This feature is unavailable on your server right now.</string>
+    <plurals name="community_unread">
+        <item quantity="one">%1$d unread notification</item>
+        <item quantity="other">%1$d unread notifications</item>
+    </plurals>
+    <string name="community_back_notifications">Back to notifications</string>
+</resources>

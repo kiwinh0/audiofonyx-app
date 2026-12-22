@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_seekable_mp3_hint">El MP3 con búsqueda se aplica a canciones compatibles de hasta 8 minutos. Las descargas, los podcasts y el fundido usan el original.</string>
+    <string name="ui_seekable_mp3_failed">El audio convertido no está disponible. Selecciona Original en los ajustes de audio y vuelve a intentarlo.</string>
+    <string name="ui_seekable_mp3_label">MP3 con búsqueda · 96 kb/s</string>
+    <string name="ui_seekable_mp3_unsupported">Este servidor no ofrece MP3 con búsqueda en este momento.</string>
+</resources>

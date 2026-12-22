@@ -1,0 +1,68 @@
+GAP Rust uniffi-0.33.0: no matching cached license/notice files
+GAP Rust uniffi_core-0.33.0: no matching cached license/notice files
+GAP Rust uniffi_internal_macros-0.33.0: no matching cached license/notice files
+GAP Rust uniffi_macros-0.33.0: no matching cached license/notice files
+GAP Rust uniffi_meta-0.33.0: no matching cached license/notice files
+GAP Rust uniffi_pipeline-0.33.0: no matching cached license/notice files
+GAP Maven androidx.annotation:annotation-experimental:1.4.1@aar: cached binary has no matching ZIP entries
+GAP Maven androidx.arch.core:core-common:2.2.0@jar: cached binary has no matching ZIP entries
+GAP Maven androidx.arch.core:core-runtime:2.2.0@aar: cached binary has no matching ZIP entries
+GAP Maven androidx.autofill:autofill:1.0.0@aar: cached binary has no matching ZIP entries
+GAP Maven androidx.compose.animation:animation-android:1.13.1@aar: exact artifact missing in cache
+GAP Maven androidx.compose.animation:animation-core-android:1.13.1@aar: exact artifact missing in cache
+GAP Maven androidx.compose.foundation:foundation-android:1.13.1@aar: exact artifact missing in cache
+GAP Maven androidx.compose.foundation:foundation-layout-android:1.13.1@aar: exact artifact missing in cache
+GAP Maven androidx.compose.material3:material3-android:1.5.0@aar: exact artifact missing in cache
+GAP Maven androidx.compose.material3:material3-ripple-android:1.5.0@aar: exact artifact missing in cache
+GAP Maven androidx.compose.material:material-ripple-android:1.13.1@aar: exact artifact missing in cache
+GAP Maven androidx.compose.runtime:runtime-android:1.13.1@aar: exact artifact missing in cache
+GAP Maven androidx.compose.runtime:runtime-annotation-android:1.13.1@aar: exact artifact missing in cache
+GAP Maven androidx.compose.runtime:runtime-retain-android:1.13.1@aar: exact artifact missing in cache
+GAP Maven androidx.compose.runtime:runtime-saveable-android:1.13.1@aar: exact artifact missing in cache
+GAP Maven androidx.compose.ui:ui-android:1.13.1@aar: exact artifact missing in cache
+GAP Maven androidx.compose.ui:ui-geometry-android:1.13.1@aar: exact artifact missing in cache
+GAP Maven androidx.compose.ui:ui-graphics-android:1.13.1@aar: exact artifact missing in cache
+GAP Maven androidx.compose.ui:ui-text-android:1.13.1@aar: exact artifact missing in cache
+GAP Maven androidx.compose.ui:ui-tooling-preview-android:1.13.1@aar: exact artifact missing in cache
+GAP Maven androidx.compose.ui:ui-unit-android:1.13.1@aar: exact artifact missing in cache
+GAP Maven androidx.compose.ui:ui-util-android:1.13.1@aar: exact artifact missing in cache
+GAP Maven androidx.concurrent:concurrent-futures:1.2.0@jar: cached binary has no matching ZIP entries
+GAP Maven androidx.customview:customview-poolingcontainer:1.0.0@aar: cached binary has no matching ZIP entries
+GAP Maven androidx.exifinterface:exifinterface:1.3.6@aar: cached binary has no matching ZIP entries
+GAP Maven androidx.graphics:graphics-shapes-android:1.0.1@aar: exact artifact missing in cache
+GAP Maven androidx.interpolator:interpolator:1.0.0@aar: cached binary has no matching ZIP entries
+GAP Maven androidx.lifecycle:lifecycle-runtime-android:2.10.0@aar: exact artifact missing in cache
+GAP Maven androidx.lifecycle:lifecycle-runtime-compose-android:2.10.0@aar: exact artifact missing in cache
+GAP Maven androidx.lifecycle:lifecycle-runtime-ktx-android:2.10.0@aar: exact artifact missing in cache
+GAP Maven androidx.lifecycle:lifecycle-viewmodel-android:2.10.0@aar: exact artifact missing in cache
+GAP Maven androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.10.0@aar: exact artifact missing in cache
+GAP Maven androidx.media3:media3-common:1.11.1@aar: cached binary has no matching ZIP entries
+GAP Maven androidx.media3:media3-container:1.11.1@aar: cached binary has no matching ZIP entries
+GAP Maven androidx.media3:media3-database:1.11.1@aar: cached binary has no matching ZIP entries
+GAP Maven androidx.media3:media3-datasource:1.11.1@aar: cached binary has no matching ZIP entries
+GAP Maven androidx.media3:media3-decoder:1.11.1@aar: cached binary has no matching ZIP entries
+GAP Maven androidx.media3:media3-exoplayer:1.11.1@aar: cached binary has no matching ZIP entries
+GAP Maven androidx.media3:media3-extractor:1.11.1@aar: cached binary has no matching ZIP entries
+GAP Maven androidx.media3:media3-session:1.11.1@aar: cached binary has no matching ZIP entries
+GAP Maven androidx.media:media:1.7.0@aar: cached binary has no matching ZIP entries
+GAP Maven androidx.navigationevent:navigationevent-android:1.1.0@aar: exact artifact missing in cache
+GAP Maven androidx.navigationevent:navigationevent-compose-android:1.1.0@aar: exact artifact missing in cache
+GAP Maven androidx.savedstate:savedstate-android:1.5.0@aar: exact artifact missing in cache
+GAP Maven androidx.savedstate:savedstate-compose-android:1.5.0@aar: exact artifact missing in cache
+GAP Maven androidx.startup:startup-runtime:1.1.1@aar: cached binary has no matching ZIP entries
+GAP Maven androidx.tracing:tracing:1.2.0@aar: cached binary has no matching ZIP entries
+GAP Maven androidx.versionedparcelable:versionedparcelable:1.1.1@aar: cached binary has no matching ZIP entries
+GAP Maven androidx.window:window-core-android:1.5.0@aar: exact artifact missing in cache
+GAP Maven com.google.code.findbugs:jsr305:3.0.2@jar: cached binary has no matching ZIP entries
+GAP Maven com.google.errorprone:error_prone_annotations:2.28.0@jar: cached binary has no matching ZIP entries
+GAP Maven com.google.guava:failureaccess:1.0.2@jar: cached binary has no matching ZIP entries
+GAP Maven com.google.guava:guava:33.3.1-android@jar: cached binary has no matching ZIP entries
+GAP Maven com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava@jar: cached binary has no matching ZIP entries
+GAP Maven com.google.j2objc:j2objc-annotations:3.0.0@jar: cached binary has no matching ZIP entries
+GAP Maven org.jetbrains.kotlin:kotlin-stdlib:2.4.10@jar: cached binary has no matching ZIP entries
+GAP Maven org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0@jar: cached binary has no matching ZIP entries
+GAP Maven org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.11.0@jar: cached binary has no matching ZIP entries
+GAP Maven org.jetbrains.kotlinx:kotlinx-coroutines-guava:1.11.0@jar: cached binary has no matching ZIP entries
+GAP Maven org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.7.3@jar: cached binary has no matching ZIP entries
+GAP Maven org.jetbrains:annotations:23.0.0@jar: cached binary has no matching ZIP entries
+GAP Maven org.jspecify:jspecify:1.0.0@jar: cached binary has no matching ZIP entries

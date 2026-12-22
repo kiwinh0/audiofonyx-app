@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_resume_open">Continuar desde otro dispositivo</string>
+    <string name="device_resume_confirm">¿Copiar esta cola guardada?</string>
+    <string name="device_resume_saved">Cola guardada</string>
+    <string name="device_resume_replace">Esto sustituye la cola de aquí y la deja en pausa. No detiene ni modifica el dispositivo de origen.</string>
+    <string name="device_resume_pause">Pausa la reproducción aquí antes de copiar una cola.</string>
+    <string name="device_resume_copy">Copiar y dejar en pausa</string>
+    <string name="device_resume_copied">Cola copiada y en pausa.</string>
+    <string name="device_resume_changed">No se pudo copiar la cola. Si ha cambiado o ya no está disponible, revísala antes de volver a copiarla.</string>
+    <string name="device_resume_empty">No hay una cola guardada compatible en otro dispositivo.</string>
+    <string name="device_resume_occurrence">Pista %1$d de %2$d</string>
+    <string name="device_resume_position">Posición: %1$s,%2$03d</string>
+</resources>

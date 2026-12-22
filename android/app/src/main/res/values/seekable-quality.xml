@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_seekable_mp3_hint">Seekable MP3 applies to eligible songs up to 8 minutes. Downloads, podcasts, and playback with crossfade use the original.</string>
+    <string name="ui_seekable_mp3_failed">Converted audio is unavailable. Select Original in audio settings and try again.</string>
+    <string name="ui_seekable_mp3_label">Seekable MP3 · 96 kb/s</string>
+    <string name="ui_seekable_mp3_unsupported">This server does not offer seekable MP3 right now.</string>
+</resources>

@@ -1,0 +1,20 @@
+/target/
+/dist/
+/android/.gradle/
+/android/.kotlin/
+/android/**/build/
+/android/local.properties
+/android/app/src/main/generated/
+/android/app/src/main/jniLibs/
+/.agents/
+/.aws/
+/.codex/
+
+# Local Android signing material
+*.jks
+*.keystore
+*.p12
+*.pfx
+/android/key.properties
+/android/app/key.properties
+/scripts/__pycache__/
