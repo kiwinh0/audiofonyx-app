@@ -45,6 +45,15 @@ jobs:
           }
       # No caches here: what gets published is built from the locked sources only.
       - run: scripts/setup-ci-toolchain.sh
+      # A plugin repository that fails to answer once must not fail the run.
+      - name: Fetch Gradle and its plugins
+        working-directory: android
+        run: |
+          for attempt in 1 2 3; do
+            ./gradlew --no-daemon help && exit 0
+            sleep 30
+          done
+          exit 1
       - name: Build the unsigned APK
         working-directory: android
         run: ./gradlew --no-daemon --no-build-cache :app:assembleRelease "-PreleaseVersion=${GITHUB_REF_NAME#v}"

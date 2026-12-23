@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: scripts/setup-ci-toolchain.sh
+      - run: scripts/setup-ci-toolchain.sh rust
       - run: python3 scripts/check.py rust
 
   android:
@@ -38,6 +38,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.android-tools
+          key: android-tools-${{ runner.os }}-${{ hashFiles('scripts/setup-ci-toolchain.sh') }}
       - run: scripts/setup-ci-toolchain.sh
+      # A plugin repository that fails to answer once must not fail the run.
+      - name: Fetch Gradle and its plugins
+        working-directory: android
+        run: |
+          for attempt in 1 2 3; do
+            ./gradlew --no-daemon help && exit 0
+            sleep 30
+          done
+          exit 1
       - run: python3 scripts/check.py android
       - run: python3 scripts/check-android-locales.py
