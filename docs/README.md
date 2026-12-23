@@ -9,3 +9,4 @@ AudioFonyx is the Android and Android Auto client for Audiofonyx Server.
 - [Roadmap and acceptance](ROADMAP.md)
 - [Test evidence and release gates](TESTING.md)
 - [Changelog](CHANGELOG.md)
+- [Releasing](RELEASING.md)

@@ -53,6 +53,25 @@ kotlin {
     }
 }
 
+// Release builds pass -PreleaseVersion=X.Y.Z or X.Y.Z-beta.N, which replaces the
+// development version above. The code grows with every beta and stable:
+// X * 10000000 + Y * 100000 + Z * 1000 + N, where a stable counts as N = 999.
+providers.gradleProperty("releaseVersion").orNull?.let { release ->
+    val match = requireNotNull(
+        Regex("""(0|[1-9]\d{0,2})\.(0|[1-9]\d?)\.(0|[1-9]\d?)(?:-beta\.([1-9]\d{0,2}))?""")
+            .matchEntire(release),
+    ) { "releaseVersion must be X.Y.Z or X.Y.Z-beta.N: $release" }
+    val (major, minor, patch, beta) = match.destructured
+    val number = if (beta.isEmpty()) 999 else beta.toInt()
+    require(major.toInt() <= 209 && (beta.isEmpty() || number < 999)) { "releaseVersion out of range: $release" }
+    val code = major.toInt() * 10_000_000 + minor.toInt() * 100_000 + patch.toInt() * 1000 + number
+    require(code > 44) { "releaseVersion must be newer than the development builds: $release" }
+    android.defaultConfig {
+        versionCode = code
+        versionName = release
+    }
+}
+
 dependencies {
     implementation(platform("androidx.compose:compose-bom:2026.12.00"))
     implementation("androidx.activity:activity-compose:1.13.0")

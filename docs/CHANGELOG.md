@@ -17,4 +17,4 @@
 - UI in 20 languages, explicit stream quality changes and guarded position-aware playback.
 - Android development version `0.1.0-dev.44`; see [test evidence](TESTING.md) for what has been verified and [the roadmap](ROADMAP.md) for outstanding acceptance.
 
-No APK or AAB has been published. The earlier desktop and multi-provider development history is archived separately.
+Signed APKs are published on the [releases page](https://github.com/kiwinh0/audiofonyx-app/releases), starting with `v0.1.0-beta.1`. No AAB has been published. The earlier desktop and multi-provider development history is archived separately.
