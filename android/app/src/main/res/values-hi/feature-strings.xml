@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browse_genre">जॉनर</string>
+    <string name="browse_year">साल</string>
+    <string name="browse_sort">इस क्रम में दिखाएँ</string>
+    <string name="browse_sort_library">लाइब्रेरी का क्रम</string>
+    <string name="browse_sort_title">नाम A–Z</string>
+    <string name="browse_sort_year">सबसे नया साल पहले</string>
+    <string name="browse_sort_track_count">सबसे ज़्यादा गाने</string>
+    <string name="browse_sort_recent">हाल में जोड़े गए</string>
+    <string name="browse_sort_duration">सबसे लंबे पहले</string>
+    <string name="browse_reset">फ़िल्टर साफ़ करें</string>
+    <string name="browse_any_genre">सभी जॉनर</string>
+    <string name="browse_any_year">सभी साल</string>
+    <string name="browse_close">बंद करें</string>
+    <string name="browse_find_filter">कोई विकल्प खोजें</string>
+    <string name="browse_no_filters">कोई विकल्प नहीं मिला।</string>
+    <string name="browse_no_songs">कोई गाना उपलब्ध नहीं है।</string>
+    <string name="browse_no_filtered_songs">इन फ़िल्टर से कोई गाना नहीं मिला।</string>
+    <string name="browse_detail_error">यह कॉन्टेंट लोड नहीं हो सका।</string>
+    <string name="browse_retry">फिर कोशिश करें</string>
+    <string name="browse_detail_loading">जानकारी लोड हो रही है…</string>
+    <string name="browse_track_count">गाने: %1$d</string>
+    <string name="browse_compilation">कंपाइलेशन</string>
+    <string name="browse_play_album">एल्बम चलाएँ</string>
+    <string name="browse_back_albums">एल्बम सूची पर वापस जाएँ</string>
+    <string name="browse_back_album">एल्बम पर वापस जाएँ</string>
+    <string name="browse_album_category">एल्बम</string>
+    <string name="browse_download_album">एल्बम डाउनलोड करें</string>
+    <string name="browse_no_albums">कोई एल्बम उपलब्ध नहीं है।</string>
+    <string name="browse_no_filtered_albums">इन फ़िल्टर से कोई एल्बम नहीं मिला।</string>
+    <string name="browse_albums">एल्बम</string>
+    <string name="browse_more_albums">और एल्बम</string>
+    <string name="browse_loading">लाइब्रेरी लोड हो रही है…</string>
+    <string name="browse_empty">अभी यहाँ कुछ नहीं है</string>
+    <string name="browse_more_songs">और गाने</string>
+    <string name="browse_select_library">गाने देखने के लिए कोई लाइब्रेरी चुनें।</string>
+    <string name="browse_back_results">नतीजों पर वापस जाएँ</string>
+    <string name="browse_no_artists">कोई कलाकार उपलब्ध नहीं है।</string>
+    <string name="browse_more_artists">और कलाकार</string>
+    <string name="browse_back_artist">कलाकार पर वापस जाएँ</string>
+    <string name="browse_back_named">%1$s पर वापस जाएँ</string>
+    <string name="browse_back_artists">कलाकारों पर वापस जाएँ</string>
+    <string name="browse_artist_category">कलाकार</string>
+    <string name="browse_songs">गाने</string>
+    <string name="browse_no_artist_albums">लाइब्रेरी में इस कलाकार का कोई एल्बम नहीं है।</string>
+    <string name="browse_no_artist_songs">लाइब्रेरी में इस कलाकार का कोई गाना नहीं है।</string>
+    <string name="browse_open_artist">कलाकार का पेज खोलें</string>
+    <plurals name="browse_loaded_albums">
+        <item quantity="one">%1$d एल्बम लोड हुआ</item>
+        <item quantity="other">%1$d एल्बम लोड हुए</item>
+    </plurals>
+    <plurals name="browse_album_count">
+        <item quantity="one">%1$d एल्बम</item>
+        <item quantity="other">%1$d एल्बम</item>
+    </plurals>
+    <plurals name="browse_song_count">
+        <item quantity="one">%1$d गाना</item>
+        <item quantity="other">%1$d गाने</item>
+    </plurals>
+    <plurals name="browse_item_count">
+        <item quantity="one">%1$d आइटम</item>
+        <item quantity="other">%1$d आइटम</item>
+    </plurals>
+</resources>

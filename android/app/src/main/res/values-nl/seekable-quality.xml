@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_seekable_mp3_hint">Doorspoelbare MP3 geldt voor geschikte nummers tot 8 minuten. Downloads, podcasts en afspelen met crossfade gebruiken het origineel.</string>
+    <string name="ui_seekable_mp3_failed">De omgezette audio is niet beschikbaar. Kies Origineel in de audio-instellingen en probeer het opnieuw.</string>
+    <string name="ui_seekable_mp3_label">Doorspoelbare MP3 · 96 kb/s</string>
+    <string name="ui_seekable_mp3_unsupported">Deze server biedt nu geen doorspoelbare MP3 aan.</string>
+</resources>

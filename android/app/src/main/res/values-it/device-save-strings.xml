@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_save_open">Salva questa coda per altri dispositivi</string>
+    <string name="device_save_confirm">Salvare questa coda?</string>
+    <string name="device_save_explain">Salva la coda e la posizione attuali per continuare su un altro dispositivo. La riproduzione in corso non cambia.</string>
+    <string name="device_save_changed">La coda o il brano selezionato è cambiato. Chiudi questa finestra e ricontrolla.</string>
+    <string name="device_save_action">Salva coda</string>
+    <string name="device_save_failed">Il salvataggio non è stato confermato. Controlla la coda attuale prima di riprovare.</string>
+    <string name="device_save_done">Coda salvata: brano %1$d di %2$d, posizione %3$s.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_seekable_mp3_hint">可拖动进度的 MP3 适用于不超过 8 分钟的歌曲。下载、播客和带淡入淡出的播放使用原始音质。</string>
+    <string name="ui_seekable_mp3_failed">转换后的音频不可用。请在音频设置中选择“原始音质”后重试。</string>
+    <string name="ui_seekable_mp3_label">可拖动进度的 MP3 · 96 kb/s</string>
+    <string name="ui_seekable_mp3_unsupported">此服务器暂时不提供可拖动进度的 MP3。</string>
+</resources>

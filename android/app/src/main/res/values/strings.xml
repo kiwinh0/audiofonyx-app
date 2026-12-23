@@ -13,7 +13,6 @@
     <string name="car_library">Library</string>
     <string name="car_albums">Albums</string>
     <string name="car_songs">Songs</string>
-    <string name="car_all_songs">All songs</string>
     <string name="car_unknown_track">Untitled track</string>
     <string name="car_shuffle_off">Shuffle off</string>
     <string name="car_shuffle_on">Shuffle on</string>

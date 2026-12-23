@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browse_genre">Genre</string>
+    <string name="browse_year">Jaar</string>
+    <string name="browse_sort">Sorteren op</string>
+    <string name="browse_sort_library">Volgorde van bibliotheek</string>
+    <string name="browse_sort_title">Titel A–Z</string>
+    <string name="browse_sort_year">Nieuwste jaar eerst</string>
+    <string name="browse_sort_track_count">Meeste nummers</string>
+    <string name="browse_sort_recent">Onlangs toegevoegd</string>
+    <string name="browse_sort_duration">Langste eerst</string>
+    <string name="browse_reset">Filters wissen</string>
+    <string name="browse_any_genre">Alle genres</string>
+    <string name="browse_any_year">Alle jaren</string>
+    <string name="browse_close">Sluiten</string>
+    <string name="browse_find_filter">Optie zoeken</string>
+    <string name="browse_no_filters">Geen opties gevonden.</string>
+    <string name="browse_no_songs">Geen nummers beschikbaar.</string>
+    <string name="browse_no_filtered_songs">Geen nummers gevonden met deze filters.</string>
+    <string name="browse_detail_error">Kan deze inhoud niet laden.</string>
+    <string name="browse_retry">Opnieuw proberen</string>
+    <string name="browse_detail_loading">Details laden…</string>
+    <string name="browse_track_count">Nummers: %1$d</string>
+    <string name="browse_compilation">Verzamelalbum</string>
+    <string name="browse_play_album">Album afspelen</string>
+    <string name="browse_back_albums">Terug naar albums</string>
+    <string name="browse_back_album">Terug naar album</string>
+    <string name="browse_album_category">ALBUM</string>
+    <string name="browse_download_album">Album downloaden</string>
+    <string name="browse_no_albums">Geen albums beschikbaar.</string>
+    <string name="browse_no_filtered_albums">Geen albums gevonden met deze filters.</string>
+    <string name="browse_albums">Albums</string>
+    <string name="browse_more_albums">Meer albums</string>
+    <string name="browse_loading">Bibliotheek laden…</string>
+    <string name="browse_empty">Nog geen inhoud</string>
+    <string name="browse_more_songs">Meer nummers</string>
+    <string name="browse_select_library">Kies een bibliotheek om de nummers te zien.</string>
+    <string name="browse_back_results">Terug naar resultaten</string>
+    <string name="browse_no_artists">Geen artiesten beschikbaar.</string>
+    <string name="browse_more_artists">Meer artiesten</string>
+    <string name="browse_back_artist">Terug naar artiest</string>
+    <string name="browse_back_named">Terug naar %1$s</string>
+    <string name="browse_back_artists">Terug naar artiesten</string>
+    <string name="browse_artist_category">ARTIEST</string>
+    <string name="browse_songs">Nummers</string>
+    <string name="browse_no_artist_albums">Er staan geen albums van deze artiest in de bibliotheek.</string>
+    <string name="browse_no_artist_songs">Er staan geen nummers van deze artiest in de bibliotheek.</string>
+    <string name="browse_open_artist">Artiestpagina openen</string>
+    <plurals name="browse_loaded_albums">
+        <item quantity="one">%1$d album geladen</item>
+        <item quantity="other">%1$d albums geladen</item>
+    </plurals>
+    <plurals name="browse_album_count">
+        <item quantity="one">%1$d album</item>
+        <item quantity="other">%1$d albums</item>
+    </plurals>
+    <plurals name="browse_song_count">
+        <item quantity="one">%1$d nummer</item>
+        <item quantity="other">%1$d nummers</item>
+    </plurals>
+    <plurals name="browse_item_count">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+</resources>

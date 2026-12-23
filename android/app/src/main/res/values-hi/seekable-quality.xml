@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_seekable_mp3_hint">8 मिनट तक के कम्पैटिबल गाने आगे-पीछे करने वाले MP3 में चलते हैं। डाउनलोड, पॉडकास्ट और क्रॉसफ़ेड वाले प्लेबैक में ओरिजिनल चलता है।</string>
+    <string name="ui_seekable_mp3_failed">बदला हुआ ऑडियो उपलब्ध नहीं है। ऑडियो सेटिंग्स में “ओरिजिनल” चुनें और फिर कोशिश करें।</string>
+    <string name="ui_seekable_mp3_label">आगे-पीछे करने वाला MP3 · 96 kb/s</string>
+    <string name="ui_seekable_mp3_unsupported">इस सर्वर पर अभी आगे-पीछे करने वाला MP3 उपलब्ध नहीं है।</string>
+</resources>

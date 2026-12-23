@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AudioFonyx</string>
+    <string name="car_remove_queue_item">Hapus dari antrean</string>
+    <string name="car_remove_current_queue_item">Hapus lagu saat ini</string>
+    <string name="car_queue_current_position">Sedang diputar · %1$d</string>
+    <string name="car_queue_next_position">Berikutnya · %1$d</string>
+    <string name="car_queue_range">Lagu %1$d – %2$d</string>
+    <string name="car_add_favorite">Tambahkan ke favorit</string>
+    <string name="car_remove_favorite">Hapus dari favorit</string>
+    <string name="car_recent">Terbaru</string>
+    <string name="car_favorites">Favorit</string>
+    <string name="car_downloads">Unduhan</string>
+    <string name="car_library">Pustaka</string>
+    <string name="car_albums">Album</string>
+    <string name="car_songs">Lagu</string>
+    <string name="car_unknown_track">Lagu tanpa judul</string>
+    <string name="car_shuffle_off">Acak nonaktif</string>
+    <string name="car_shuffle_on">Acak aktif</string>
+    <string name="car_repeat_off">Pengulangan nonaktif</string>
+    <string name="car_repeat_all">Ulangi antrean</string>
+    <string name="car_repeat_one">Ulangi lagu</string>
+    <string name="car_local_count">%1$d · Tersedia offline</string>
+</resources>

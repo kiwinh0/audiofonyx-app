@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_save_open">Salvar esta fila para outros dispositivos</string>
+    <string name="device_save_confirm">Salvar esta fila?</string>
+    <string name="device_save_explain">Salve a fila e a posição atuais para continuar em outro dispositivo. Isso não inicia, pausa nem muda a reprodução.</string>
+    <string name="device_save_changed">A fila ou a faixa selecionada mudou. Feche esta janela e revise de novo.</string>
+    <string name="device_save_action">Salvar fila</string>
+    <string name="device_save_failed">Não foi possível confirmar que a fila foi salva. Revise a fila atual antes de tentar novamente.</string>
+    <string name="device_save_done">Fila salva: faixa %1$d de %2$d, posição %3$s.</string>
+</resources>

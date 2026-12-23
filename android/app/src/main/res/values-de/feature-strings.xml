@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browse_genre">Genre</string>
+    <string name="browse_year">Jahr</string>
+    <string name="browse_sort">Sortieren nach</string>
+    <string name="browse_sort_library">Reihenfolge der Bibliothek</string>
+    <string name="browse_sort_title">Titel A–Z</string>
+    <string name="browse_sort_year">Neuestes Jahr zuerst</string>
+    <string name="browse_sort_track_count">Meiste Songs</string>
+    <string name="browse_sort_recent">Zuletzt hinzugefügt</string>
+    <string name="browse_sort_duration">Längste zuerst</string>
+    <string name="browse_reset">Filter zurücksetzen</string>
+    <string name="browse_any_genre">Alle Genres</string>
+    <string name="browse_any_year">Alle Jahre</string>
+    <string name="browse_close">Schließen</string>
+    <string name="browse_find_filter">Option suchen</string>
+    <string name="browse_no_filters">Keine passenden Optionen.</string>
+    <string name="browse_no_songs">Keine Songs verfügbar.</string>
+    <string name="browse_no_filtered_songs">Kein Song passt zu diesen Filtern.</string>
+    <string name="browse_detail_error">Dieser Inhalt konnte nicht geladen werden.</string>
+    <string name="browse_retry">Erneut versuchen</string>
+    <string name="browse_detail_loading">Details werden geladen…</string>
+    <string name="browse_track_count">Songs: %1$d</string>
+    <string name="browse_compilation">Compilation</string>
+    <string name="browse_play_album">Album abspielen</string>
+    <string name="browse_back_albums">Zurück zu den Alben</string>
+    <string name="browse_back_album">Zurück zum Album</string>
+    <string name="browse_album_category">ALBUM</string>
+    <string name="browse_download_album">Album herunterladen</string>
+    <string name="browse_no_albums">Keine Alben verfügbar.</string>
+    <string name="browse_no_filtered_albums">Kein Album passt zu diesen Filtern.</string>
+    <string name="browse_albums">Alben</string>
+    <string name="browse_more_albums">Weitere Alben</string>
+    <string name="browse_loading">Bibliothek wird geladen…</string>
+    <string name="browse_empty">Noch kein Inhalt</string>
+    <string name="browse_more_songs">Weitere Songs</string>
+    <string name="browse_select_library">Wähle eine Bibliothek, um ihre Songs zu sehen.</string>
+    <string name="browse_back_results">Zurück zu den Treffern</string>
+    <string name="browse_no_artists">Keine Künstler verfügbar.</string>
+    <string name="browse_more_artists">Weitere Künstler</string>
+    <string name="browse_back_artist">Zurück zur Künstlerseite</string>
+    <string name="browse_back_named">Zurück zu %1$s</string>
+    <string name="browse_back_artists">Zurück zu den Künstlern</string>
+    <string name="browse_artist_category">KÜNSTLER</string>
+    <string name="browse_songs">Songs</string>
+    <string name="browse_no_artist_albums">In der Bibliothek gibt es keine Alben von diesem Künstler.</string>
+    <string name="browse_no_artist_songs">In der Bibliothek gibt es keine Songs von diesem Künstler.</string>
+    <string name="browse_open_artist">Künstlerseite öffnen</string>
+    <plurals name="browse_loaded_albums">
+        <item quantity="one">%1$d Album geladen</item>
+        <item quantity="other">%1$d Alben geladen</item>
+    </plurals>
+    <plurals name="browse_album_count">
+        <item quantity="one">%1$d Album</item>
+        <item quantity="other">%1$d Alben</item>
+    </plurals>
+    <plurals name="browse_song_count">
+        <item quantity="one">%1$d Song</item>
+        <item quantity="other">%1$d Songs</item>
+    </plurals>
+    <plurals name="browse_item_count">
+        <item quantity="one">%1$d Element</item>
+        <item quantity="other">%1$d Elemente</item>
+    </plurals>
+</resources>

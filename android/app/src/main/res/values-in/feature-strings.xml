@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browse_genre">Genre</string>
+    <string name="browse_year">Tahun</string>
+    <string name="browse_sort">Urutkan menurut</string>
+    <string name="browse_sort_library">Urutan pustaka</string>
+    <string name="browse_sort_title">Judul A–Z</string>
+    <string name="browse_sort_year">Tahun terbaru</string>
+    <string name="browse_sort_track_count">Lagu terbanyak</string>
+    <string name="browse_sort_recent">Baru ditambahkan</string>
+    <string name="browse_sort_duration">Durasi terpanjang</string>
+    <string name="browse_reset">Hapus filter</string>
+    <string name="browse_any_genre">Semua genre</string>
+    <string name="browse_any_year">Semua tahun</string>
+    <string name="browse_close">Tutup</string>
+    <string name="browse_find_filter">Cari opsi</string>
+    <string name="browse_no_filters">Tidak ada opsi yang cocok.</string>
+    <string name="browse_no_songs">Tidak ada lagu yang tersedia.</string>
+    <string name="browse_no_filtered_songs">Tidak ada lagu yang cocok dengan filter ini.</string>
+    <string name="browse_detail_error">Konten ini tidak dapat dimuat.</string>
+    <string name="browse_retry">Coba lagi</string>
+    <string name="browse_detail_loading">Memuat detail…</string>
+    <string name="browse_track_count">Lagu: %1$d</string>
+    <string name="browse_compilation">Kompilasi</string>
+    <string name="browse_play_album">Putar album</string>
+    <string name="browse_back_albums">Kembali ke daftar album</string>
+    <string name="browse_back_album">Kembali ke album</string>
+    <string name="browse_album_category">ALBUM</string>
+    <string name="browse_download_album">Unduh album</string>
+    <string name="browse_no_albums">Tidak ada album yang tersedia.</string>
+    <string name="browse_no_filtered_albums">Tidak ada album yang cocok dengan filter ini.</string>
+    <string name="browse_albums">Album</string>
+    <string name="browse_more_albums">Album lainnya</string>
+    <string name="browse_loading">Memuat pustaka…</string>
+    <string name="browse_empty">Belum ada konten</string>
+    <string name="browse_more_songs">Lagu lainnya</string>
+    <string name="browse_select_library">Pilih pustaka untuk melihat lagunya.</string>
+    <string name="browse_back_results">Kembali ke hasil</string>
+    <string name="browse_no_artists">Tidak ada artis yang tersedia.</string>
+    <string name="browse_more_artists">Artis lainnya</string>
+    <string name="browse_back_artist">Kembali ke artis</string>
+    <string name="browse_back_named">Kembali ke %1$s</string>
+    <string name="browse_back_artists">Kembali ke daftar artis</string>
+    <string name="browse_artist_category">ARTIS</string>
+    <string name="browse_songs">Lagu</string>
+    <string name="browse_no_artist_albums">Tidak ada album artis ini di pustaka.</string>
+    <string name="browse_no_artist_songs">Tidak ada lagu artis ini di pustaka.</string>
+    <string name="browse_open_artist">Buka detail artis</string>
+    <plurals name="browse_loaded_albums">
+        <item quantity="other">%1$d album dimuat</item>
+    </plurals>
+    <plurals name="browse_album_count">
+        <item quantity="other">%1$d album</item>
+    </plurals>
+    <plurals name="browse_song_count">
+        <item quantity="other">%1$d lagu</item>
+    </plurals>
+    <plurals name="browse_item_count">
+        <item quantity="other">%1$d item</item>
+    </plurals>
+</resources>

@@ -81,8 +81,7 @@ internal fun QueuePanel(
         val label = when {
             results != null -> uiText(R.string.ui_count_of, count, state.queue.size)
             !hasEpisodes -> songCount(count)
-            count == 1 -> "1 episodio"
-            else -> uiText(R.string.ui_track_count, count)
+            else -> AppUiText.count(R.plurals.browse_item_count, count)
         }
         var duration = 0L
         var partial = false

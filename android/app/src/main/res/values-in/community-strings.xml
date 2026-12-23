@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_discover">Temukan</string>
+    <string name="community_requests">Permintaan</string>
+    <string name="community_notifications">Notifikasi</string>
+    <string name="community_artists">Artis</string>
+    <string name="community_back">Kembali ke Beranda</string>
+    <string name="community_catalog_explain">Jelajahi katalog eksternal. Layar ini tidak memutar lagu.</string>
+    <string name="community_catalog_search">Cari di katalog eksternal</string>
+    <string name="community_search_action">Cari</string>
+    <string name="community_back_trending">Tampilkan yang tren</string>
+    <string name="community_trending">Sedang tren</string>
+    <string name="community_results">Hasil untuk %1$s</string>
+    <string name="community_catalog_partial">Beberapa hasil sedang tidak tersedia.</string>
+    <string name="community_catalog_stale">Menampilkan hasil yang disimpan sebelumnya.</string>
+    <string name="community_catalog_empty">Tidak ada hasil untuk ditampilkan.</string>
+    <string name="community_in_library">Ada di pustaka Anda</string>
+    <string name="community_request_track">Minta lagu ini</string>
+    <string name="community_find_songs">Cari lagu</string>
+    <string name="community_find_albums">Cari album</string>
+    <string name="community_requests_explain">Kirim permintaan musik ke administrator server Anda dan pantau statusnya di sini.</string>
+    <string name="community_new_request">Permintaan baru</string>
+    <string name="community_request_sent">Permintaan terkirim. Musiknya belum ada di pustaka Anda.</string>
+    <string name="community_song_title">Judul lagu</string>
+    <string name="community_song_artist">Artis</string>
+    <string name="community_song_album">Album</string>
+    <string name="community_sending">Mengirim…</string>
+    <string name="community_send_request">Kirim permintaan</string>
+    <string name="community_cancel">Batal</string>
+    <string name="community_requests_empty">Anda belum punya permintaan musik.</string>
+    <string name="community_request_fallback">Permintaan musik</string>
+    <string name="community_request_pending">Menunggu peninjauan</string>
+    <string name="community_request_approved">Disetujui, menunggu tersedia</string>
+    <string name="community_request_rejected">Ditolak</string>
+    <string name="community_request_unknown">Status tidak tersedia</string>
+    <string name="community_request_available">Tersedia di pustaka Anda</string>
+    <string name="community_notice_failed">Unduhan tidak dapat diselesaikan</string>
+    <string name="community_notification">Notifikasi</string>
+    <string name="community_notifications_empty">Anda tidak punya notifikasi.</string>
+    <string name="community_mark_read">Tandai sudah dibaca</string>
+    <string name="community_open_album">Buka album</string>
+    <string name="community_more_notifications">Notifikasi lainnya</string>
+    <string name="community_permission">Akun atau kredensial perangkat ini tidak dapat mengakses fitur ini.</string>
+    <string name="community_connection_lost">Tidak dapat menjangkau server AudioFonyx Anda.</string>
+    <string name="community_unavailable">Fitur ini sedang tidak tersedia di server Anda.</string>
+    <plurals name="community_unread">
+        <item quantity="other">%1$d notifikasi belum dibaca</item>
+    </plurals>
+    <string name="community_back_notifications">Kembali ke notifikasi</string>
+</resources>

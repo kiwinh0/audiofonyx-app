@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_seekable_mp3_hint">فرمت MP3 با امکان جلو و عقب بردن برای آهنگ‌های سازگار تا ۸ دقیقه به کار می‌رود. دانلودها، پادکست‌ها و پخش با کراس‌فید از صدای اصلی استفاده می‌کنند.</string>
+    <string name="ui_seekable_mp3_failed">صدای تبدیل‌شده در دسترس نیست. در تنظیمات صدا «اصلی» را انتخاب کنید و دوباره امتحان کنید.</string>
+    <string name="ui_seekable_mp3_label">فرمت MP3 با جلو و عقب بردن · 96 kb/s</string>
+    <string name="ui_seekable_mp3_unsupported">این سرور فعلاً MP3 با امکان جلو و عقب بردن ندارد.</string>
+</resources>

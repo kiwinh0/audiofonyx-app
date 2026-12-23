@@ -77,7 +77,7 @@ private fun CollectionText(
     }
 }
 
-internal fun songCount(size: Int) = if (size == 1) uiText(R.string.ui_one_song) else uiText(R.string.ui_song_count, size)
+internal fun songCount(size: Int) = AppUiText.count(R.plurals.browse_song_count, size)
 
 @Composable
 internal fun FavoritesLibrary(
@@ -88,7 +88,7 @@ internal fun FavoritesLibrary(
     if (tracks.isNotEmpty()) {
         val covers = remember(account) { LruCache<String, ImageBitmap>(4) }
         val artwork = remember(tracks) { tracks.asSequence().mapNotNull(app::artworkAlbumId).distinct().take(4).toList() }
-        CollectionHeader("FAVORITOS", if (more != null) "≥ ${songCount(tracks.size)}" else songCount(tracks.size),
+        CollectionHeader(uiText(R.string.ui_favorites).uppercase(AppUiText.locale()), if (more != null) "≥ ${songCount(tracks.size)}" else songCount(tracks.size),
             artwork = { modifier ->
                 Box(modifier.background(Color(0xFF235553)), contentAlignment = Alignment.Center) {
                     when {
@@ -116,7 +116,7 @@ internal fun FavoritesLibrary(
     TrackPage(tracks, more, canPlay, single, enqueue)
 }
 
-internal fun discCount(size: Int) = if (size == 1) "1 disco" else uiText(R.string.ui_disc_count, size)
+internal fun albumCount(size: Int) = AppUiText.count(R.plurals.browse_album_count, size)
 
 @Composable
 internal fun DiscNavigation(tracks: List<FfiTrack>, list: LazyListState, headerItems: Int = 0) {

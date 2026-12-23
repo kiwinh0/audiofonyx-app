@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_save_open">Simpan antrean ini untuk perangkat lain</string>
+    <string name="device_save_confirm">Simpan antrean ini?</string>
+    <string name="device_save_explain">Simpan antrean dan posisi saat ini agar bisa dilanjutkan di perangkat lain. Pemutaran tidak akan dimulai, dijeda, atau diubah.</string>
+    <string name="device_save_changed">Antrean atau lagu yang dipilih berubah. Tutup dialog ini dan tinjau lagi.</string>
+    <string name="device_save_action">Simpan antrean</string>
+    <string name="device_save_failed">Penyimpanan belum dikonfirmasi. Tinjau antrean saat ini sebelum mencoba lagi.</string>
+    <string name="device_save_done">Antrean disimpan: lagu %1$d dari %2$d, posisi %3$s.</string>
+</resources>

@@ -60,8 +60,6 @@
     <string name="connect_found">Server found · {name}</string>
     <string name="app_language">Language</string>
     <string name="app_language_system">System</string>
-    <string name="app_language_english">English</string>
-    <string name="app_language_spanish">Español</string>
     <string name="app_appearance">Appearance</string>
     <string name="app_theme">Theme</string>
     <string name="app_theme_light">Light</string>

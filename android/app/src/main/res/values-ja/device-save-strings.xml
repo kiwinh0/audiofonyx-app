@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_save_open">このキューをほかのデバイス用に保存</string>
+    <string name="device_save_confirm">このキューを保存しますか？</string>
+    <string name="device_save_explain">現在のキューと再生位置を保存して、別のデバイスで続きを聴けるようにします。今の再生には影響しません。</string>
+    <string name="device_save_changed">キューまたは選択中の曲が変わりました。この画面を閉じて、もう一度確認してください。</string>
+    <string name="device_save_action">キューを保存</string>
+    <string name="device_save_failed">保存を確認できませんでした。現在のキューを確認してから、もう一度お試しください。</string>
+    <string name="device_save_done">キューを保存しました：%2$d曲中%1$d曲目、位置%3$s。</string>
+</resources>

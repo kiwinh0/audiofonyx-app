@@ -4,7 +4,6 @@
     <string name="ui_add_to_playlist">Add to playlist</string>
     <string name="ui_add_to_queue">Add to end of queue</string>
     <string name="ui_album">Album</string>
-    <string name="ui_album_count">%1$d albums</string>
     <string name="ui_album_unit">albums</string>
     <string name="ui_albums">Albums</string>
     <string name="ui_all_albums">All albums</string>
@@ -47,7 +46,6 @@
     <string name="ui_delete_playlist_failed">Could not delete the playlist.</string>
     <string name="ui_destination">Destination</string>
     <string name="ui_disc_and_number">Disc %1$s · %2$s</string>
-    <string name="ui_disc_count">%1$d discs</string>
     <string name="ui_disc_number">Disc %1$d</string>
     <string name="ui_discography">Discography</string>
     <string name="ui_done_editing">Done editing</string>
@@ -143,7 +141,6 @@
     <string name="ui_now_playing_index">NOW PLAYING · %1$d</string>
     <string name="ui_off">Off</string>
     <string name="ui_ok">OK</string>
-    <string name="ui_one_song">1 song</string>
     <string name="ui_open_player">Open player</string>
     <string name="ui_open_queue">Open queue</string>
     <string name="ui_original">Original</string>
@@ -257,7 +254,6 @@
     <string name="ui_smart_overlooked_hint">Favorites you have not played lately.</string>
     <string name="ui_smart_recent">Recently played</string>
     <string name="ui_smart_recent_hint">One entry per song, newest first.</string>
-    <string name="ui_song_count">%1$d songs</string>
     <string name="ui_songs">Songs</string>
     <string name="ui_songs_empty">No songs yet</string>
     <string name="ui_songs_loading">Loading tracks…</string>
@@ -268,9 +264,7 @@
     <string name="ui_stereo">Stereo</string>
     <string name="ui_stream_quality">Streaming quality</string>
     <string name="ui_stream_quality_fallback">If the server does not offer a compatible lower bitrate, the original audio plays.</string>
-    <string name="ui_stream_quality_hint">The quality applies when preparing a queue or adding tracks. Downloads keep their quality.</string>
     <string name="ui_thumbnail">Thumbnail</string>
-    <string name="ui_track_count">%1$d tracks</string>
     <string name="ui_track_crossfade">Track crossfade</string>
     <string name="ui_track_number">No. %1$s</string>
     <string name="ui_track_number_named">Track %1$s</string>

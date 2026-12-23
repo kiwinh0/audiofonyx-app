@@ -88,7 +88,7 @@ internal class DownloadedLibrary(app: AudiofonyxApplication, val tracks: List<Ff
         if (artist) {
             val count = artistAlbums(id).size
             val songs = songCount(artistSongs(id).size)
-            return if (count == 0) songs else "$songs · ${discCount(count)}"
+            return if (count == 0) songs else "$songs · ${albumCount(count)}"
         }
         val songs = albumSongs(id)
         val credits = albumCredits[id].orEmpty()

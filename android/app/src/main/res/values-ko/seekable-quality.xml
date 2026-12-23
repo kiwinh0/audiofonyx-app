@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_seekable_mp3_hint">구간 이동 MP3는 8분 이하의 지원되는 곡에 적용됩니다. 다운로드, 팟캐스트, 크로스페이드 재생에는 원본을 사용합니다.</string>
+    <string name="ui_seekable_mp3_failed">변환된 오디오를 사용할 수 없습니다. 오디오 설정에서 “원본”을 선택하고 다시 시도하세요.</string>
+    <string name="ui_seekable_mp3_label">구간 이동 MP3 · 96 kb/s</string>
+    <string name="ui_seekable_mp3_unsupported">지금은 이 서버에서 구간 이동 MP3를 제공하지 않습니다.</string>
+</resources>

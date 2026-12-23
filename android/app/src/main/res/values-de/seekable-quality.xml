@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_seekable_mp3_hint">MP3 mit Spulfunktion gilt für geeignete Songs bis 8 Minuten. Downloads, Podcasts und Wiedergabe mit Überblendung nutzen das Original.</string>
+    <string name="ui_seekable_mp3_failed">Das umgewandelte Audio ist nicht verfügbar. Wähle in den Audioeinstellungen „Original“ und versuche es noch einmal.</string>
+    <string name="ui_seekable_mp3_label">MP3 mit Spulfunktion · 96 kb/s</string>
+    <string name="ui_seekable_mp3_unsupported">Dieser Server bietet MP3 mit Spulfunktion gerade nicht an.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_resume_open">Lanjutkan dari perangkat lain</string>
+    <string name="device_resume_confirm">Salin antrean tersimpan ini?</string>
+    <string name="device_resume_saved">Antrean tersimpan</string>
+    <string name="device_resume_replace">Antrean di sini akan diganti dan tetap dijeda. Perangkat asal tidak dihentikan atau diubah.</string>
+    <string name="device_resume_pause">Jeda pemutaran di sini sebelum menyalin antrean.</string>
+    <string name="device_resume_copy">Salin dan tetap jeda</string>
+    <string name="device_resume_copied">Antrean disalin dan tetap dijeda.</string>
+    <string name="device_resume_changed">Antrean tidak dapat disalin. Jika antrean berubah atau sudah tidak tersedia, tinjau lagi sebelum menyalin.</string>
+    <string name="device_resume_empty">Tidak ada perangkat lain dengan antrean tersimpan yang kompatibel.</string>
+    <string name="device_resume_occurrence">Lagu %1$d dari %2$d</string>
+    <string name="device_resume_position">Posisi: %1$s.%2$03d</string>
+</resources>

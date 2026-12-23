@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_seekable_mp3_hint">Sarılabilir MP3, 8 dakikaya kadar olan uygun şarkılarda kullanılır. İndirmeler, podcast’ler ve çapraz geçişli çalma orijinali kullanır.</string>
+    <string name="ui_seekable_mp3_failed">Dönüştürülen ses kullanılamıyor. Ses ayarlarında Orijinal seçeneğini belirleyip yeniden deneyin.</string>
+    <string name="ui_seekable_mp3_label">Sarılabilir MP3 · 96 kb/s</string>
+    <string name="ui_seekable_mp3_unsupported">Bu sunucu şu anda sarılabilir MP3 sunmuyor.</string>
+</resources>

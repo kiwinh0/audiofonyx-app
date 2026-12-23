@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browse_genre">Tür</string>
+    <string name="browse_year">Yıl</string>
+    <string name="browse_sort">Sıralama</string>
+    <string name="browse_sort_library">Kitaplık sırası</string>
+    <string name="browse_sort_title">Ad A–Z</string>
+    <string name="browse_sort_year">Önce en yeni yıl</string>
+    <string name="browse_sort_track_count">En çok şarkı</string>
+    <string name="browse_sort_recent">Son eklenenler</string>
+    <string name="browse_sort_duration">Önce en uzun</string>
+    <string name="browse_reset">Filtreleri temizle</string>
+    <string name="browse_any_genre">Tüm türler</string>
+    <string name="browse_any_year">Tüm yıllar</string>
+    <string name="browse_close">Kapat</string>
+    <string name="browse_find_filter">Seçenek bul</string>
+    <string name="browse_no_filters">Eşleşen seçenek yok.</string>
+    <string name="browse_no_songs">Kullanılabilir şarkı yok.</string>
+    <string name="browse_no_filtered_songs">Bu filtrelerle eşleşen şarkı yok.</string>
+    <string name="browse_detail_error">Bu içerik yüklenemedi.</string>
+    <string name="browse_retry">Yeniden dene</string>
+    <string name="browse_detail_loading">Ayrıntılar yükleniyor…</string>
+    <string name="browse_track_count">Şarkı: %1$d</string>
+    <string name="browse_compilation">Derleme</string>
+    <string name="browse_play_album">Albümü çal</string>
+    <string name="browse_back_albums">Albümlere dön</string>
+    <string name="browse_back_album">Albüme dön</string>
+    <string name="browse_album_category">ALBÜM</string>
+    <string name="browse_download_album">Albümü indir</string>
+    <string name="browse_no_albums">Kullanılabilir albüm yok.</string>
+    <string name="browse_no_filtered_albums">Bu filtrelerle eşleşen albüm yok.</string>
+    <string name="browse_albums">Albümler</string>
+    <string name="browse_more_albums">Diğer albümler</string>
+    <string name="browse_loading">Kitaplık yükleniyor…</string>
+    <string name="browse_empty">Henüz içerik yok</string>
+    <string name="browse_more_songs">Diğer şarkılar</string>
+    <string name="browse_select_library">Şarkılarını görmek için bir kitaplık seçin.</string>
+    <string name="browse_back_results">Sonuçlara dön</string>
+    <string name="browse_no_artists">Kullanılabilir sanatçı yok.</string>
+    <string name="browse_more_artists">Diğer sanatçılar</string>
+    <string name="browse_back_artist">Sanatçıya dön</string>
+    <string name="browse_back_named">Geri dön: %1$s</string>
+    <string name="browse_back_artists">Sanatçılara dön</string>
+    <string name="browse_artist_category">SANATÇI</string>
+    <string name="browse_songs">Şarkılar</string>
+    <string name="browse_no_artist_albums">Kitaplıkta bu sanatçının albümü yok.</string>
+    <string name="browse_no_artist_songs">Kitaplıkta bu sanatçının şarkısı yok.</string>
+    <string name="browse_open_artist">Sanatçı ayrıntılarını aç</string>
+    <plurals name="browse_loaded_albums">
+        <item quantity="one">%1$d albüm yüklendi</item>
+        <item quantity="other">%1$d albüm yüklendi</item>
+    </plurals>
+    <plurals name="browse_album_count">
+        <item quantity="one">%1$d albüm</item>
+        <item quantity="other">%1$d albüm</item>
+    </plurals>
+    <plurals name="browse_song_count">
+        <item quantity="one">%1$d şarkı</item>
+        <item quantity="other">%1$d şarkı</item>
+    </plurals>
+    <plurals name="browse_item_count">
+        <item quantity="one">%1$d öğe</item>
+        <item quantity="other">%1$d öğe</item>
+    </plurals>
+</resources>

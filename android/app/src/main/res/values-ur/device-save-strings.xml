@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_save_open">یہ قطار دوسرے آلات کے لیے محفوظ کریں</string>
+    <string name="device_save_confirm">یہ قطار محفوظ کریں؟</string>
+    <string name="device_save_explain">دوسرے آلے پر جاری رکھنے کے لیے موجودہ قطار اور پوزیشن محفوظ کریں۔ اس سے پلے بیک نہ شروع ہوتا ہے، نہ رکتا ہے، نہ بدلتا ہے۔</string>
+    <string name="device_save_changed">قطار یا منتخب گانا بدل گیا ہے۔ یہ ونڈو بند کریں اور دوبارہ دیکھیں۔</string>
+    <string name="device_save_action">قطار محفوظ کریں</string>
+    <string name="device_save_failed">محفوظ ہونے کی تصدیق نہیں ہوئی۔ دوبارہ کوشش سے پہلے موجودہ قطار دیکھ لیں۔</string>
+    <string name="device_save_done">قطار محفوظ ہو گئی: گانا %1$d، کل %2$d، پوزیشن %3$s۔</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_save_open">Bu sırayı diğer cihazlar için kaydet</string>
+    <string name="device_save_confirm">Bu sıra kaydedilsin mi?</string>
+    <string name="device_save_explain">Başka bir cihazda devam etmek için mevcut sırayı ve konumu kaydedin. Çalma başlamaz, duraklamaz ve değişmez.</string>
+    <string name="device_save_changed">Sıra veya seçili şarkı değişti. Bu pencereyi kapatıp yeniden inceleyin.</string>
+    <string name="device_save_action">Sırayı kaydet</string>
+    <string name="device_save_failed">Kayıt doğrulanmadı. Yeniden denemeden önce mevcut sırayı inceleyin.</string>
+    <string name="device_save_done">Sıra kaydedildi: şarkı %1$d / %2$d, konum %3$s.</string>
+</resources>

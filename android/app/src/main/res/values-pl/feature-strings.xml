@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browse_genre">Gatunek</string>
+    <string name="browse_year">Rok</string>
+    <string name="browse_sort">Sortuj według</string>
+    <string name="browse_sort_library">Kolejność biblioteki</string>
+    <string name="browse_sort_title">Tytuł A–Z</string>
+    <string name="browse_sort_year">Rok: od najnowszych</string>
+    <string name="browse_sort_track_count">Najwięcej utworów</string>
+    <string name="browse_sort_recent">Ostatnio dodane</string>
+    <string name="browse_sort_duration">Od najdłuższych</string>
+    <string name="browse_reset">Wyczyść filtry</string>
+    <string name="browse_any_genre">Wszystkie gatunki</string>
+    <string name="browse_any_year">Wszystkie lata</string>
+    <string name="browse_close">Zamknij</string>
+    <string name="browse_find_filter">Znajdź opcję</string>
+    <string name="browse_no_filters">Brak pasujących opcji.</string>
+    <string name="browse_no_songs">Brak dostępnych utworów.</string>
+    <string name="browse_no_filtered_songs">Żaden utwór nie pasuje do filtrów.</string>
+    <string name="browse_detail_error">Nie udało się wczytać tej zawartości.</string>
+    <string name="browse_retry">Spróbuj ponownie</string>
+    <string name="browse_detail_loading">Wczytywanie szczegółów…</string>
+    <string name="browse_track_count">Utwory: %1$d</string>
+    <string name="browse_compilation">Składanka</string>
+    <string name="browse_play_album">Odtwórz album</string>
+    <string name="browse_back_albums">Wróć do albumów</string>
+    <string name="browse_back_album">Wróć do albumu</string>
+    <string name="browse_album_category">ALBUM</string>
+    <string name="browse_download_album">Pobierz album</string>
+    <string name="browse_no_albums">Brak dostępnych albumów.</string>
+    <string name="browse_no_filtered_albums">Żaden album nie pasuje do filtrów.</string>
+    <string name="browse_albums">Albumy</string>
+    <string name="browse_more_albums">Więcej albumów</string>
+    <string name="browse_loading">Wczytywanie biblioteki…</string>
+    <string name="browse_empty">Nic tu jeszcze nie ma</string>
+    <string name="browse_more_songs">Więcej utworów</string>
+    <string name="browse_select_library">Wybierz bibliotekę, aby zobaczyć jej utwory.</string>
+    <string name="browse_back_results">Wróć do wyników</string>
+    <string name="browse_no_artists">Brak dostępnych wykonawców.</string>
+    <string name="browse_more_artists">Więcej wykonawców</string>
+    <string name="browse_back_artist">Wróć do wykonawcy</string>
+    <string name="browse_back_named">Wstecz: %1$s</string>
+    <string name="browse_back_artists">Wróć do wykonawców</string>
+    <string name="browse_artist_category">WYKONAWCA</string>
+    <string name="browse_songs">Utwory</string>
+    <string name="browse_no_artist_albums">W bibliotece nie ma albumów tego wykonawcy.</string>
+    <string name="browse_no_artist_songs">W bibliotece nie ma utworów tego wykonawcy.</string>
+    <string name="browse_open_artist">Otwórz stronę wykonawcy</string>
+    <plurals name="browse_loaded_albums">
+        <item quantity="one">Wczytano %1$d album</item>
+        <item quantity="few">Wczytano %1$d albumy</item>
+        <item quantity="many">Wczytano %1$d albumów</item>
+        <item quantity="other">Wczytano %1$d albumów</item>
+    </plurals>
+    <plurals name="browse_album_count">
+        <item quantity="one">%1$d album</item>
+        <item quantity="few">%1$d albumy</item>
+        <item quantity="many">%1$d albumów</item>
+        <item quantity="other">%1$d albumów</item>
+    </plurals>
+    <plurals name="browse_song_count">
+        <item quantity="one">%1$d utwór</item>
+        <item quantity="few">%1$d utwory</item>
+        <item quantity="many">%1$d utworów</item>
+        <item quantity="other">%1$d utworów</item>
+    </plurals>
+    <plurals name="browse_item_count">
+        <item quantity="one">%1$d element</item>
+        <item quantity="few">%1$d elementy</item>
+        <item quantity="many">%1$d elementów</item>
+        <item quantity="other">%1$d elementów</item>
+    </plurals>
+</resources>

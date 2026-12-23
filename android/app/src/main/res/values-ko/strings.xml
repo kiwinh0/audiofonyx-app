@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AudioFonyx</string>
+    <string name="car_remove_queue_item">대기열에서 삭제</string>
+    <string name="car_remove_current_queue_item">현재 곡 삭제</string>
+    <string name="car_queue_current_position">지금 재생 중 · %1$d</string>
+    <string name="car_queue_next_position">다음 곡 · %1$d</string>
+    <string name="car_queue_range">%1$d – %2$d번 곡</string>
+    <string name="car_add_favorite">즐겨찾기에 추가</string>
+    <string name="car_remove_favorite">즐겨찾기에서 삭제</string>
+    <string name="car_recent">최근</string>
+    <string name="car_favorites">즐겨찾기</string>
+    <string name="car_downloads">다운로드</string>
+    <string name="car_library">라이브러리</string>
+    <string name="car_albums">앨범</string>
+    <string name="car_songs">곡</string>
+    <string name="car_unknown_track">제목 없는 곡</string>
+    <string name="car_shuffle_off">셔플 끔</string>
+    <string name="car_shuffle_on">셔플 켬</string>
+    <string name="car_repeat_off">반복 끔</string>
+    <string name="car_repeat_all">대기열 반복</string>
+    <string name="car_repeat_one">한 곡 반복</string>
+    <string name="car_local_count">%1$d · 오프라인</string>
+</resources>

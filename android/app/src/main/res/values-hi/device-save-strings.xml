@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_save_open">यह क्यू दूसरे डिवाइस के लिए सेव करें</string>
+    <string name="device_save_confirm">यह क्यू सेव करें?</string>
+    <string name="device_save_explain">मौजूदा क्यू और पोज़ीशन सेव करें और दूसरे डिवाइस पर वहीं से सुनें। इससे प्लेबैक पर कोई असर नहीं पड़ता।</string>
+    <string name="device_save_changed">क्यू या चुना हुआ ट्रैक बदल गया है। यह विंडो बंद करके फिर से देखें।</string>
+    <string name="device_save_action">क्यू सेव करें</string>
+    <string name="device_save_failed">सेव होने की पुष्टि नहीं हुई। फिर कोशिश करने से पहले मौजूदा क्यू देखें।</string>
+    <string name="device_save_done">क्यू सेव हो गई: %2$d में से ट्रैक %1$d, पोज़ीशन %3$s।</string>
+</resources>

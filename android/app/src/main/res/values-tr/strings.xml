@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AudioFonyx</string>
+    <string name="car_remove_queue_item">Sıradan kaldır</string>
+    <string name="car_remove_current_queue_item">Çalan şarkıyı kaldır</string>
+    <string name="car_queue_current_position">Şimdi çalıyor · %1$d</string>
+    <string name="car_queue_next_position">Sıradaki · %1$d</string>
+    <string name="car_queue_range">Şarkılar %1$d – %2$d</string>
+    <string name="car_add_favorite">Favorilere ekle</string>
+    <string name="car_remove_favorite">Favorilerden kaldır</string>
+    <string name="car_recent">Son çalınanlar</string>
+    <string name="car_favorites">Favoriler</string>
+    <string name="car_downloads">İndirilenler</string>
+    <string name="car_library">Kitaplık</string>
+    <string name="car_albums">Albümler</string>
+    <string name="car_songs">Şarkılar</string>
+    <string name="car_unknown_track">Adsız şarkı</string>
+    <string name="car_shuffle_off">Karışık çalma kapalı</string>
+    <string name="car_shuffle_on">Karışık çalma açık</string>
+    <string name="car_repeat_off">Tekrarlama kapalı</string>
+    <string name="car_repeat_all">Sırayı tekrarla</string>
+    <string name="car_repeat_one">Şarkıyı tekrarla</string>
+    <string name="car_local_count">%1$d · Çevrimdışı</string>
+</resources>

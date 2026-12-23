@@ -14,7 +14,7 @@
 - Streaming keeps the network awake with the screen off, and seeking during a crossfade cancels it.
 - A media button no longer starts the app when there is nothing to play.
 - Playlists of up to 10,000 songs, podcasts with many episodes and titles with control characters work. An unknown server name is reported as unreachable.
-- English and Spanish UI, explicit stream quality changes and guarded position-aware playback.
+- UI in 20 languages, explicit stream quality changes and guarded position-aware playback.
 - Android development version `0.1.0-dev.44`; see [test evidence](TESTING.md) for what has been verified and [the roadmap](ROADMAP.md) for outstanding acceptance.
 
 No APK or AAB has been published. The earlier desktop and multi-provider development history is archived separately.

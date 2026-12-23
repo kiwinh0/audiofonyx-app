@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_save_open">Αποθήκευση αυτής της ουράς για άλλες συσκευές</string>
+    <string name="device_save_confirm">Αποθήκευση αυτής της ουράς;</string>
+    <string name="device_save_explain">Αποθηκεύστε την τρέχουσα ουρά και θέση για να συνεχίσετε σε άλλη συσκευή. Η αναπαραγωγή δεν ξεκινά, δεν σταματά και δεν αλλάζει.</string>
+    <string name="device_save_changed">Άλλαξε η ουρά ή το επιλεγμένο κομμάτι. Κλείστε αυτό το παράθυρο και δείτε την ξανά.</string>
+    <string name="device_save_action">Αποθήκευση ουράς</string>
+    <string name="device_save_failed">Η αποθήκευση δεν επιβεβαιώθηκε. Ελέγξτε την τρέχουσα ουρά πριν δοκιμάσετε ξανά.</string>
+    <string name="device_save_done">Η ουρά αποθηκεύτηκε: κομμάτι %1$d από %2$d, θέση %3$s.</string>
+</resources>

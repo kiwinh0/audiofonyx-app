@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_discover">ডিসকভার</string>
+    <string name="community_requests">অনুরোধ</string>
+    <string name="community_notifications">নোটিফিকেশন</string>
+    <string name="community_artists">শিল্পী</string>
+    <string name="community_back">হোমে ফিরে যান</string>
+    <string name="community_catalog_explain">বাইরের ক্যাটালগ এক্সপ্লোর করুন। এই স্ক্রিনে ট্র্যাক চলে না।</string>
+    <string name="community_catalog_search">বাইরের ক্যাটালগে খুঁজুন</string>
+    <string name="community_search_action">খুঁজুন</string>
+    <string name="community_back_trending">ট্রেন্ডিং দেখান</string>
+    <string name="community_trending">ট্রেন্ডিং</string>
+    <string name="community_results">%1$s: ফলাফল</string>
+    <string name="community_catalog_partial">কিছু ফলাফল এখন পাওয়া যাচ্ছে না।</string>
+    <string name="community_catalog_stale">আগে সেভ করা ফলাফল দেখানো হচ্ছে।</string>
+    <string name="community_catalog_empty">দেখানোর মতো কোনো ফলাফল নেই।</string>
+    <string name="community_in_library">আপনার লাইব্রেরিতে আছে</string>
+    <string name="community_request_track">এই গানের অনুরোধ করুন</string>
+    <string name="community_find_songs">গান খুঁজুন</string>
+    <string name="community_find_albums">অ্যালবাম খুঁজুন</string>
+    <string name="community_requests_explain">সার্ভারের অ্যাডমিনকে গানের অনুরোধ পাঠান আর তার অবস্থা এখানে দেখুন।</string>
+    <string name="community_new_request">নতুন অনুরোধ</string>
+    <string name="community_request_sent">অনুরোধ পাঠানো হয়েছে। গানটি এখনও আপনার লাইব্রেরিতে নেই।</string>
+    <string name="community_song_title">গানের নাম</string>
+    <string name="community_song_artist">শিল্পী</string>
+    <string name="community_song_album">অ্যালবাম</string>
+    <string name="community_sending">পাঠানো হচ্ছে…</string>
+    <string name="community_send_request">অনুরোধ পাঠান</string>
+    <string name="community_cancel">বাতিল করুন</string>
+    <string name="community_requests_empty">এখনও আপনার কোনো গানের অনুরোধ নেই।</string>
+    <string name="community_request_fallback">গানের অনুরোধ</string>
+    <string name="community_request_pending">অনুমোদনের অপেক্ষায়</string>
+    <string name="community_request_approved">অনুমোদিত, লাইব্রেরিতে আসা বাকি</string>
+    <string name="community_request_rejected">নাকচ</string>
+    <string name="community_request_unknown">অবস্থা জানা যাচ্ছে না</string>
+    <string name="community_request_available">আপনার লাইব্রেরিতে আছে</string>
+    <string name="community_notice_failed">ডাউনলোড শেষ করা যায়নি</string>
+    <string name="community_notification">নোটিফিকেশন</string>
+    <string name="community_notifications_empty">আপনার কোনো নোটিফিকেশন নেই।</string>
+    <string name="community_mark_read">পঠিত হিসেবে চিহ্নিত করুন</string>
+    <string name="community_open_album">অ্যালবাম খুলুন</string>
+    <string name="community_more_notifications">আরও নোটিফিকেশন</string>
+    <string name="community_permission">এই অ্যাকাউন্ট বা ডিভাইস ক্রেডেনশিয়াল দিয়ে এই ফিচার ব্যবহার করা যায় না।</string>
+    <string name="community_connection_lost">আপনার AudioFonyx সার্ভারে পৌঁছানো যায়নি।</string>
+    <string name="community_unavailable">এই ফিচার এখন আপনার সার্ভারে পাওয়া যাচ্ছে না।</string>
+    <plurals name="community_unread">
+        <item quantity="one">%1$dটি না-পড়া নোটিফিকেশন</item>
+        <item quantity="other">%1$dটি না-পড়া নোটিফিকেশন</item>
+    </plurals>
+    <string name="community_back_notifications">নোটিফিকেশনে ফিরে যান</string>
+</resources>

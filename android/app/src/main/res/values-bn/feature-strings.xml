@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browse_genre">জনরা</string>
+    <string name="browse_year">বছর</string>
+    <string name="browse_sort">যেভাবে সাজাবেন</string>
+    <string name="browse_sort_library">লাইব্রেরির ক্রম</string>
+    <string name="browse_sort_title">নাম A–Z</string>
+    <string name="browse_sort_year">নতুন বছর আগে</string>
+    <string name="browse_sort_track_count">সবচেয়ে বেশি গান</string>
+    <string name="browse_sort_recent">সম্প্রতি যোগ করা</string>
+    <string name="browse_sort_duration">সবচেয়ে লম্বা আগে</string>
+    <string name="browse_reset">ফিল্টার মুছুন</string>
+    <string name="browse_any_genre">সব জনরা</string>
+    <string name="browse_any_year">সব বছর</string>
+    <string name="browse_close">বন্ধ করুন</string>
+    <string name="browse_find_filter">অপশন খুঁজুন</string>
+    <string name="browse_no_filters">কোনো অপশন মেলেনি।</string>
+    <string name="browse_no_songs">কোনো গান নেই।</string>
+    <string name="browse_no_filtered_songs">এই ফিল্টারে কোনো গান মেলেনি।</string>
+    <string name="browse_detail_error">কনটেন্টটি লোড করা যায়নি।</string>
+    <string name="browse_retry">আবার চেষ্টা করুন</string>
+    <string name="browse_detail_loading">বিস্তারিত লোড হচ্ছে…</string>
+    <string name="browse_track_count">গান: %1$d</string>
+    <string name="browse_compilation">কম্পাইলেশন</string>
+    <string name="browse_play_album">অ্যালবাম চালান</string>
+    <string name="browse_back_albums">অ্যালবামের তালিকায় ফিরে যান</string>
+    <string name="browse_back_album">অ্যালবামে ফিরে যান</string>
+    <string name="browse_album_category">অ্যালবাম</string>
+    <string name="browse_download_album">অ্যালবাম ডাউনলোড করুন</string>
+    <string name="browse_no_albums">কোনো অ্যালবাম নেই।</string>
+    <string name="browse_no_filtered_albums">এই ফিল্টারে কোনো অ্যালবাম মেলেনি।</string>
+    <string name="browse_albums">অ্যালবাম</string>
+    <string name="browse_more_albums">আরও অ্যালবাম</string>
+    <string name="browse_loading">লাইব্রেরি লোড হচ্ছে…</string>
+    <string name="browse_empty">এখানে এখনও কিছু নেই</string>
+    <string name="browse_more_songs">আরও গান</string>
+    <string name="browse_select_library">গান দেখতে একটি লাইব্রেরি বেছে নিন।</string>
+    <string name="browse_back_results">ফলাফলে ফিরে যান</string>
+    <string name="browse_no_artists">কোনো শিল্পী নেই।</string>
+    <string name="browse_more_artists">আরও শিল্পী</string>
+    <string name="browse_back_artist">শিল্পীর পেজে ফিরে যান</string>
+    <string name="browse_back_named">ফিরে যান: %1$s</string>
+    <string name="browse_back_artists">শিল্পীদের তালিকায় ফিরে যান</string>
+    <string name="browse_artist_category">শিল্পী</string>
+    <string name="browse_songs">গান</string>
+    <string name="browse_no_artist_albums">লাইব্রেরিতে এই শিল্পীর কোনো অ্যালবাম নেই।</string>
+    <string name="browse_no_artist_songs">লাইব্রেরিতে এই শিল্পীর কোনো গান নেই।</string>
+    <string name="browse_open_artist">শিল্পীর পেজ খুলুন</string>
+    <plurals name="browse_loaded_albums">
+        <item quantity="one">%1$dটি অ্যালবাম লোড হয়েছে</item>
+        <item quantity="other">%1$dটি অ্যালবাম লোড হয়েছে</item>
+    </plurals>
+    <plurals name="browse_album_count">
+        <item quantity="one">%1$dটি অ্যালবাম</item>
+        <item quantity="other">%1$dটি অ্যালবাম</item>
+    </plurals>
+    <plurals name="browse_song_count">
+        <item quantity="one">%1$dটি গান</item>
+        <item quantity="other">%1$dটি গান</item>
+    </plurals>
+    <plurals name="browse_item_count">
+        <item quantity="one">%1$dটি আইটেম</item>
+        <item quantity="other">%1$dটি আইটেম</item>
+    </plurals>
+</resources>

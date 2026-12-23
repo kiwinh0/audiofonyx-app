@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_save_open">Zapisz kolejkę dla innych urządzeń</string>
+    <string name="device_save_confirm">Zapisać tę kolejkę?</string>
+    <string name="device_save_explain">Zapisz bieżącą kolejkę i pozycję, aby kontynuować na innym urządzeniu. Nie wpłynie to na odtwarzanie.</string>
+    <string name="device_save_changed">Kolejka lub wybrany utwór się zmieniły. Zamknij to okno i sprawdź ponownie.</string>
+    <string name="device_save_action">Zapisz kolejkę</string>
+    <string name="device_save_failed">Zapis nie został potwierdzony. Sprawdź bieżącą kolejkę, zanim spróbujesz ponownie.</string>
+    <string name="device_save_done">Zapisano kolejkę: utwór %1$d z %2$d, pozycja %3$s.</string>
+</resources>

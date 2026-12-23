@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_seekable_mp3_hint">Το MP3 με μετακίνηση ισχύει για συμβατά τραγούδια έως 8 λεπτά. Οι λήψεις, τα podcast και η αναπαραγωγή με crossfade χρησιμοποιούν τον αρχικό ήχο.</string>
+    <string name="ui_seekable_mp3_failed">Η μετατροπή ήχου δεν είναι διαθέσιμη. Επιλέξτε «Αρχική» στις ρυθμίσεις ήχου και δοκιμάστε ξανά.</string>
+    <string name="ui_seekable_mp3_label">MP3 με μετακίνηση · 96 kb/s</string>
+    <string name="ui_seekable_mp3_unsupported">Αυτός ο διακομιστής δεν προσφέρει MP3 με μετακίνηση αυτή τη στιγμή.</string>
+</resources>

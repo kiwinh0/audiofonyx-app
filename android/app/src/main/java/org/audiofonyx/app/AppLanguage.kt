@@ -8,10 +8,29 @@ import android.os.Build
 import android.os.LocaleList
 import java.util.Locale
 
-internal enum class AppLanguage(val tag: String, val label: Int) {
-    System("", R.string.app_language_system),
-    English("en", R.string.app_language_english),
-    Spanish("es", R.string.app_language_spanish),
+/** Each language carries its own name, so it can be found whatever the current one is. */
+internal enum class AppLanguage(val tag: String, val ownName: String?) {
+    System("", null),
+    English("en", "English"),
+    Chinese("zh", "简体中文"),
+    Hindi("hi", "हिन्दी"),
+    Spanish("es", "Español"),
+    Arabic("ar", "العربية"),
+    French("fr", "Français"),
+    Bengali("bn", "বাংলা"),
+    Portuguese("pt", "Português"),
+    Russian("ru", "Русский"),
+    German("de", "Deutsch"),
+    Japanese("ja", "日本語"),
+    Italian("it", "Italiano"),
+    Turkish("tr", "Türkçe"),
+    Korean("ko", "한국어"),
+    Indonesian("id", "Bahasa Indonesia"),
+    Polish("pl", "Polski"),
+    Urdu("ur", "اردو"),
+    Dutch("nl", "Nederlands"),
+    Persian("fa", "فارسی"),
+    Greek("el", "Ελληνικά"),
     ;
 
     companion object {
@@ -19,14 +38,16 @@ internal enum class AppLanguage(val tag: String, val label: Int) {
         private const val LANGUAGE = "language"
 
         fun current(context: Context): AppLanguage {
-            val tag = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val saved = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 context.getSystemService(LocaleManager::class.java)?.applicationLocales
                     ?.get(0)?.language
             } else {
                 context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
                     .getString(LANGUAGE, null)
             }
-            return entries.firstOrNull { it.tag == tag } ?: System
+            val tag = saved?.takeIf(String::isNotEmpty)?.let { Locale.forLanguageTag(it).language }
+            // Android still calls Indonesian "in" in some versions.
+            return entries.firstOrNull { it != System && Locale.forLanguageTag(it.tag).language == tag } ?: System
         }
 
         fun activityContext(context: Context): Context {

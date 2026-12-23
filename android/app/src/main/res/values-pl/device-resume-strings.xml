@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_resume_open">Kontynuuj z innego urządzenia</string>
+    <string name="device_resume_confirm">Skopiować tę zapisaną kolejkę?</string>
+    <string name="device_resume_saved">Zapisana kolejka</string>
+    <string name="device_resume_replace">Zastąpi to kolejkę na tym urządzeniu i zostawi ją wstrzymaną. Na urządzeniu źródłowym nic się nie zmieni.</string>
+    <string name="device_resume_pause">Zanim skopiujesz kolejkę, wstrzymaj tu odtwarzanie.</string>
+    <string name="device_resume_copy">Skopiuj i zostaw wstrzymaną</string>
+    <string name="device_resume_copied">Skopiowano kolejkę. Jest wstrzymana.</string>
+    <string name="device_resume_changed">Nie udało się skopiować kolejki. Jeśli się zmieniła lub nie jest już dostępna, sprawdź ją ponownie przed skopiowaniem.</string>
+    <string name="device_resume_empty">Żadne inne urządzenie nie ma zgodnej zapisanej kolejki.</string>
+    <string name="device_resume_occurrence">Utwór %1$d z %2$d</string>
+    <string name="device_resume_position">Pozycja: %1$s,%2$03d</string>
+</resources>

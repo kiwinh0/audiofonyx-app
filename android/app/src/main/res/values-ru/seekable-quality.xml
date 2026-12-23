@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_seekable_mp3_hint">MP3 с перемоткой работает для подходящих треков до 8 минут. Для загрузок, подкастов и кроссфейда используется оригинал.</string>
+    <string name="ui_seekable_mp3_failed">Конвертированное аудио недоступно. Выберите «Оригинал» в настройках звука и повторите попытку.</string>
+    <string name="ui_seekable_mp3_label">MP3 с перемоткой · 96 кбит/с</string>
+    <string name="ui_seekable_mp3_unsupported">Сейчас этот сервер не поддерживает MP3 с перемоткой.</string>
+</resources>

@@ -4,7 +4,6 @@
     <string name="ui_add_to_playlist">Añadir a una lista</string>
     <string name="ui_add_to_queue">Añadir al final de la cola</string>
     <string name="ui_album">Álbum</string>
-    <string name="ui_album_count">%1$d álbumes</string>
     <string name="ui_album_unit">álbumes</string>
     <string name="ui_albums">Álbumes</string>
     <string name="ui_all_albums">Todos los álbumes</string>
@@ -47,7 +46,6 @@
     <string name="ui_delete_playlist_failed">No se pudo eliminar la lista.</string>
     <string name="ui_destination">Destino</string>
     <string name="ui_disc_and_number">Disco %1$s · %2$s</string>
-    <string name="ui_disc_count">%1$d discos</string>
     <string name="ui_disc_number">Disco %1$d</string>
     <string name="ui_discography">Discografía</string>
     <string name="ui_done_editing">Terminar edición</string>
@@ -143,7 +141,6 @@
     <string name="ui_now_playing_index">AHORA SUENA · %1$d</string>
     <string name="ui_off">Desactivado</string>
     <string name="ui_ok">Aceptar</string>
-    <string name="ui_one_song">1 canción</string>
     <string name="ui_open_player">Abrir reproductor</string>
     <string name="ui_open_queue">Abrir cola</string>
     <string name="ui_original">Original</string>
@@ -257,7 +254,6 @@
     <string name="ui_smart_overlooked_hint">Favoritos que no has escuchado últimamente.</string>
     <string name="ui_smart_recent">Escuchadas recientemente</string>
     <string name="ui_smart_recent_hint">Una entrada por canción, de la más reciente a la más antigua.</string>
-    <string name="ui_song_count">%1$d canciones</string>
     <string name="ui_songs">Canciones</string>
     <string name="ui_songs_empty">Sin canciones todavía</string>
     <string name="ui_songs_loading">Cargando canciones…</string>
@@ -268,9 +264,7 @@
     <string name="ui_stereo">Estéreo</string>
     <string name="ui_stream_quality">Calidad de streaming</string>
     <string name="ui_stream_quality_fallback">Si el servidor no ofrece una calidad reducida compatible, se reproduce el audio original.</string>
-    <string name="ui_stream_quality_hint">La calidad se aplica al preparar una cola o añadir canciones. Las descargas conservan su calidad.</string>
     <string name="ui_thumbnail">Miniatura</string>
-    <string name="ui_track_count">%1$d pistas</string>
     <string name="ui_track_crossfade">Fundido entre canciones</string>
     <string name="ui_track_number">N.º %1$s</string>
     <string name="ui_track_number_named">Pista %1$s</string>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_seekable_mp3_hint">シーク対応MP3は、8分以内の対象曲に適用されます。ダウンロード、ポッドキャスト、クロスフェード再生ではオリジナルを使います。</string>
+    <string name="ui_seekable_mp3_failed">変換した音声を利用できません。音声の設定で「オリジナル」を選び、もう一度お試しください。</string>
+    <string name="ui_seekable_mp3_label">シーク対応MP3 · 96 kb/s</string>
+    <string name="ui_seekable_mp3_unsupported">現在、このサーバーではシーク対応MP3を利用できません。</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_resume_open">المتابعة من جهاز آخر</string>
+    <string name="device_resume_confirm">نسخ قائمة الانتظار المحفوظة هذه؟</string>
+    <string name="device_resume_saved">قائمة انتظار محفوظة</string>
+    <string name="device_resume_replace">سيستبدل هذا قائمة الانتظار هنا ويتركها متوقفة مؤقتًا. لن يتوقف الجهاز المصدر ولن يتغيّر.</string>
+    <string name="device_resume_pause">أوقف التشغيل هنا مؤقتًا قبل نسخ قائمة انتظار.</string>
+    <string name="device_resume_copy">نسخ مع إيقاف مؤقت</string>
+    <string name="device_resume_copied">تم نسخ قائمة الانتظار مع إيقافها مؤقتًا.</string>
+    <string name="device_resume_changed">تعذّر نسخ قائمة الانتظار. إذا تغيّرت أو لم تعد متاحة، فراجعها مرة أخرى قبل النسخ.</string>
+    <string name="device_resume_empty">لا توجد على أي جهاز آخر قائمة انتظار محفوظة متوافقة.</string>
+    <string name="device_resume_occurrence">الأغنية %1$d من %2$d</string>
+    <string name="device_resume_position">الموضع: %1$s.%2$03d</string>
+</resources>

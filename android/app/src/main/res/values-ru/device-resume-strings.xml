@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_resume_open">Продолжить с другого устройства</string>
+    <string name="device_resume_confirm">Скопировать эту сохранённую очередь?</string>
+    <string name="device_resume_saved">Сохранённая очередь</string>
+    <string name="device_resume_replace">Очередь здесь будет заменена и останется на паузе. На исходном устройстве ничего не изменится.</string>
+    <string name="device_resume_pause">Прежде чем копировать очередь, поставьте здесь паузу.</string>
+    <string name="device_resume_copy">Скопировать, оставив на паузе</string>
+    <string name="device_resume_copied">Очередь скопирована и стоит на паузе.</string>
+    <string name="device_resume_changed">Не удалось скопировать очередь. Если она изменилась или больше недоступна, проверьте её ещё раз, прежде чем копировать.</string>
+    <string name="device_resume_empty">На других устройствах нет подходящей сохранённой очереди.</string>
+    <string name="device_resume_occurrence">Трек %1$d из %2$d</string>
+    <string name="device_resume_position">Позиция: %1$s,%2$03d</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_save_open">Сохранить очередь для других устройств</string>
+    <string name="device_save_confirm">Сохранить эту очередь?</string>
+    <string name="device_save_explain">Сохраните текущую очередь и позицию, чтобы продолжить на другом устройстве. На воспроизведение это не повлияет.</string>
+    <string name="device_save_changed">Очередь или выбранный трек изменились. Закройте это окно и проверьте ещё раз.</string>
+    <string name="device_save_action">Сохранить очередь</string>
+    <string name="device_save_failed">Сохранение не подтверждено. Проверьте текущую очередь, прежде чем повторить попытку.</string>
+    <string name="device_save_done">Очередь сохранена: трек %1$d из %2$d, позиция %3$s.</string>
+</resources>

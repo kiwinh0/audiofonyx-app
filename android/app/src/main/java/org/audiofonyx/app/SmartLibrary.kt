@@ -113,7 +113,7 @@ internal fun SmartLibrary(
                         Text(list.title, style = MaterialTheme.typography.titleMedium)
                         Text(list.description, style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Text(if (count == 1) uiText(R.string.ui_one_song) else uiText(R.string.ui_song_count, count),
+                        Text(songCount(count),
                             style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                     }
                 }

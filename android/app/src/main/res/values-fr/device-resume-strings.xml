@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_resume_open">Reprendre depuis un autre appareil</string>
+    <string name="device_resume_confirm">Copier cette file d’attente enregistrée ?</string>
+    <string name="device_resume_saved">File d’attente enregistrée</string>
+    <string name="device_resume_replace">La file d’attente d’ici sera remplacée et restera en pause. Rien ne changera sur l’appareil d’origine.</string>
+    <string name="device_resume_pause">Mettez la lecture en pause ici avant de copier une file d’attente.</string>
+    <string name="device_resume_copy">Copier et laisser en pause</string>
+    <string name="device_resume_copied">File d’attente copiée et laissée en pause.</string>
+    <string name="device_resume_changed">Impossible de copier la file d’attente. Si elle a changé ou n’est plus disponible, vérifiez-la à nouveau avant de la copier.</string>
+    <string name="device_resume_empty">Aucun autre appareil n’a de file d’attente enregistrée compatible.</string>
+    <string name="device_resume_occurrence">Titre %1$d sur %2$d</string>
+    <string name="device_resume_position">Position : %1$s,%2$03d</string>
+</resources>

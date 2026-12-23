@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_discover">Обзор</string>
+    <string name="community_requests">Запросы</string>
+    <string name="community_notifications">Уведомления</string>
+    <string name="community_artists">Исполнители</string>
+    <string name="community_back">На главную</string>
+    <string name="community_catalog_explain">Смотрите внешний каталог. Треки здесь не воспроизводятся.</string>
+    <string name="community_catalog_search">Поиск во внешнем каталоге</string>
+    <string name="community_search_action">Найти</string>
+    <string name="community_back_trending">Показать тренды</string>
+    <string name="community_trending">В тренде</string>
+    <string name="community_results">Результаты: %1$s</string>
+    <string name="community_catalog_partial">Некоторые результаты сейчас недоступны.</string>
+    <string name="community_catalog_stale">Показаны ранее сохранённые результаты.</string>
+    <string name="community_catalog_empty">Здесь ничего нет.</string>
+    <string name="community_in_library">В вашей медиатеке</string>
+    <string name="community_request_track">Запросить этот трек</string>
+    <string name="community_find_songs">Искать треки</string>
+    <string name="community_find_albums">Искать альбомы</string>
+    <string name="community_requests_explain">Отправьте администратору сервера запрос на музыку и следите за ним здесь.</string>
+    <string name="community_new_request">Новый запрос</string>
+    <string name="community_request_sent">Запрос отправлен. В медиатеке этой музыки пока нет.</string>
+    <string name="community_song_title">Название трека</string>
+    <string name="community_song_artist">Исполнитель</string>
+    <string name="community_song_album">Альбом</string>
+    <string name="community_sending">Отправка…</string>
+    <string name="community_send_request">Отправить запрос</string>
+    <string name="community_cancel">Отмена</string>
+    <string name="community_requests_empty">Запросов на музыку пока нет.</string>
+    <string name="community_request_fallback">Запрос на музыку</string>
+    <string name="community_request_pending">Ожидает рассмотрения</string>
+    <string name="community_request_approved">Одобрен, скоро появится</string>
+    <string name="community_request_rejected">Отклонён</string>
+    <string name="community_request_unknown">Состояние неизвестно</string>
+    <string name="community_request_available">Уже в вашей медиатеке</string>
+    <string name="community_notice_failed">Не удалось завершить загрузку</string>
+    <string name="community_notification">Уведомление</string>
+    <string name="community_notifications_empty">Уведомлений нет.</string>
+    <string name="community_mark_read">Отметить как прочитанное</string>
+    <string name="community_open_album">Открыть альбом</string>
+    <string name="community_more_notifications">Ещё уведомления</string>
+    <string name="community_permission">У этой учётной записи или устройства нет доступа к этой функции.</string>
+    <string name="community_connection_lost">Не удалось связаться с вашим сервером AudioFonyx.</string>
+    <string name="community_unavailable">Эта функция сейчас недоступна на вашем сервере.</string>
+    <plurals name="community_unread">
+        <item quantity="one">%1$d непрочитанное уведомление</item>
+        <item quantity="few">%1$d непрочитанных уведомления</item>
+        <item quantity="many">%1$d непрочитанных уведомлений</item>
+        <item quantity="other">%1$d непрочитанных уведомлений</item>
+    </plurals>
+    <string name="community_back_notifications">К уведомлениям</string>
+</resources>

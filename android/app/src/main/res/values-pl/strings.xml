@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AudioFonyx</string>
+    <string name="car_remove_queue_item">Usuń z kolejki</string>
+    <string name="car_remove_current_queue_item">Usuń bieżący utwór</string>
+    <string name="car_queue_current_position">Teraz odtwarzane · %1$d</string>
+    <string name="car_queue_next_position">Następne · %1$d</string>
+    <string name="car_queue_range">Utwory %1$d – %2$d</string>
+    <string name="car_add_favorite">Dodaj do ulubionych</string>
+    <string name="car_remove_favorite">Usuń z ulubionych</string>
+    <string name="car_recent">Ostatnie</string>
+    <string name="car_favorites">Ulubione</string>
+    <string name="car_downloads">Pobrane</string>
+    <string name="car_library">Biblioteka</string>
+    <string name="car_albums">Albumy</string>
+    <string name="car_songs">Utwory</string>
+    <string name="car_unknown_track">Utwór bez tytułu</string>
+    <string name="car_shuffle_off">Odtwarzanie losowe wyłączone</string>
+    <string name="car_shuffle_on">Odtwarzanie losowe włączone</string>
+    <string name="car_repeat_off">Bez powtarzania</string>
+    <string name="car_repeat_all">Powtarzanie kolejki</string>
+    <string name="car_repeat_one">Powtarzanie utworu</string>
+    <string name="car_local_count">%1$d · offline</string>
+</resources>

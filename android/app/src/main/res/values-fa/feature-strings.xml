@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browse_genre">ژانر</string>
+    <string name="browse_year">سال</string>
+    <string name="browse_sort">ترتیب بر اساس</string>
+    <string name="browse_sort_library">ترتیب کتابخانه</string>
+    <string name="browse_sort_title">عنوان، الفبایی</string>
+    <string name="browse_sort_year">جدیدترین سال</string>
+    <string name="browse_sort_track_count">بیشترین آهنگ</string>
+    <string name="browse_sort_recent">تازه اضافه‌شده</string>
+    <string name="browse_sort_duration">طولانی‌ترین</string>
+    <string name="browse_reset">پاک کردن فیلترها</string>
+    <string name="browse_any_genre">همهٔ ژانرها</string>
+    <string name="browse_any_year">همهٔ سال‌ها</string>
+    <string name="browse_close">بستن</string>
+    <string name="browse_find_filter">یافتن گزینه</string>
+    <string name="browse_no_filters">گزینه‌ای پیدا نشد.</string>
+    <string name="browse_no_songs">آهنگی موجود نیست.</string>
+    <string name="browse_no_filtered_songs">آهنگی با این فیلترها نیست.</string>
+    <string name="browse_detail_error">این محتوا بارگذاری نشد.</string>
+    <string name="browse_retry">تلاش دوباره</string>
+    <string name="browse_detail_loading">در حال بارگذاری جزئیات…</string>
+    <string name="browse_track_count">آهنگ‌ها: %1$d</string>
+    <string name="browse_compilation">گلچین</string>
+    <string name="browse_play_album">پخش آلبوم</string>
+    <string name="browse_back_albums">بازگشت به آلبوم‌ها</string>
+    <string name="browse_back_album">بازگشت به آلبوم</string>
+    <string name="browse_album_category">آلبوم</string>
+    <string name="browse_download_album">دانلود آلبوم</string>
+    <string name="browse_no_albums">آلبومی موجود نیست.</string>
+    <string name="browse_no_filtered_albums">آلبومی با این فیلترها نیست.</string>
+    <string name="browse_albums">آلبوم‌ها</string>
+    <string name="browse_more_albums">آلبوم‌های بیشتر</string>
+    <string name="browse_loading">در حال بارگذاری کتابخانه…</string>
+    <string name="browse_empty">هنوز محتوایی نیست</string>
+    <string name="browse_more_songs">آهنگ‌های بیشتر</string>
+    <string name="browse_select_library">برای دیدن آهنگ‌ها یک کتابخانه انتخاب کنید.</string>
+    <string name="browse_back_results">بازگشت به نتایج</string>
+    <string name="browse_no_artists">هنرمندی موجود نیست.</string>
+    <string name="browse_more_artists">هنرمندان بیشتر</string>
+    <string name="browse_back_artist">بازگشت به هنرمند</string>
+    <string name="browse_back_named">بازگشت به %1$s</string>
+    <string name="browse_back_artists">بازگشت به هنرمندان</string>
+    <string name="browse_artist_category">هنرمند</string>
+    <string name="browse_songs">آهنگ‌ها</string>
+    <string name="browse_no_artist_albums">آلبومی از این هنرمند در کتابخانه نیست.</string>
+    <string name="browse_no_artist_songs">آهنگی از این هنرمند در کتابخانه نیست.</string>
+    <string name="browse_open_artist">باز کردن صفحهٔ هنرمند</string>
+    <plurals name="browse_loaded_albums">
+        <item quantity="one">%1$d آلبوم بارگذاری شد</item>
+        <item quantity="other">%1$d آلبوم بارگذاری شد</item>
+    </plurals>
+    <plurals name="browse_album_count">
+        <item quantity="one">%1$d آلبوم</item>
+        <item quantity="other">%1$d آلبوم</item>
+    </plurals>
+    <plurals name="browse_song_count">
+        <item quantity="one">%1$d آهنگ</item>
+        <item quantity="other">%1$d آهنگ</item>
+    </plurals>
+    <plurals name="browse_item_count">
+        <item quantity="one">%1$d مورد</item>
+        <item quantity="other">%1$d مورد</item>
+    </plurals>
+</resources>

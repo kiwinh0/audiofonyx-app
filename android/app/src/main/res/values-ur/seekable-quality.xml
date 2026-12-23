@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_seekable_mp3_hint">آگے پیچھے کرنے والا MP3 صرف 8 منٹ تک کے موزوں گانوں پر چلتا ہے۔ ڈاؤن لوڈز، پوڈکاسٹس اور کراس فیڈ والا پلے بیک اصل آڈیو استعمال کرتے ہیں۔</string>
+    <string name="ui_seekable_mp3_failed">تبدیل شدہ آڈیو دستیاب نہیں۔ آڈیو کی ترتیبات میں “اصل” منتخب کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="ui_seekable_mp3_label">آگے پیچھے کرنے والا MP3 · 96 kb/s</string>
+    <string name="ui_seekable_mp3_unsupported">یہ سرور اس وقت آگے پیچھے کرنے والا MP3 فراہم نہیں کرتا۔</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_resume_open">Continua da un altro dispositivo</string>
+    <string name="device_resume_confirm">Copiare questa coda salvata?</string>
+    <string name="device_resume_saved">Coda salvata</string>
+    <string name="device_resume_replace">La coda di questo dispositivo verrà sostituita e resterà in pausa. Il dispositivo di origine non cambia e non si ferma.</string>
+    <string name="device_resume_pause">Metti in pausa la riproduzione qui prima di copiare una coda.</string>
+    <string name="device_resume_copy">Copia e lascia in pausa</string>
+    <string name="device_resume_copied">Coda copiata e lasciata in pausa.</string>
+    <string name="device_resume_changed">Impossibile copiare la coda. Se è cambiata o non è più disponibile, ricontrollala prima di copiarla.</string>
+    <string name="device_resume_empty">Nessun altro dispositivo ha una coda salvata compatibile.</string>
+    <string name="device_resume_occurrence">Brano %1$d di %2$d</string>
+    <string name="device_resume_position">Posizione: %1$s,%2$03d</string>
+</resources>

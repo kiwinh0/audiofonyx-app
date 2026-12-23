@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_discover">Ontdekken</string>
+    <string name="community_requests">Verzoeken</string>
+    <string name="community_notifications">Meldingen</string>
+    <string name="community_artists">Artiesten</string>
+    <string name="community_back">Terug naar Home</string>
+    <string name="community_catalog_explain">Blader door de externe catalogus. Op dit scherm kun je geen nummers afspelen.</string>
+    <string name="community_catalog_search">Zoeken in de externe catalogus</string>
+    <string name="community_search_action">Zoeken</string>
+    <string name="community_back_trending">Trending bekijken</string>
+    <string name="community_trending">Trending</string>
+    <string name="community_results">Resultaten voor %1$s</string>
+    <string name="community_catalog_partial">Sommige resultaten zijn nu niet beschikbaar.</string>
+    <string name="community_catalog_stale">Je ziet eerder opgeslagen resultaten.</string>
+    <string name="community_catalog_empty">Geen resultaten.</string>
+    <string name="community_in_library">In je bibliotheek</string>
+    <string name="community_request_track">Dit nummer aanvragen</string>
+    <string name="community_find_songs">Nummers zoeken</string>
+    <string name="community_find_albums">Albums zoeken</string>
+    <string name="community_requests_explain">Stuur een muziekverzoek naar de beheerder van je server en volg hier de status.</string>
+    <string name="community_new_request">Nieuw verzoek</string>
+    <string name="community_request_sent">Verzoek verstuurd. De muziek staat nog niet in je bibliotheek.</string>
+    <string name="community_song_title">Titel van het nummer</string>
+    <string name="community_song_artist">Artiest</string>
+    <string name="community_song_album">Album</string>
+    <string name="community_sending">Versturen…</string>
+    <string name="community_send_request">Verzoek versturen</string>
+    <string name="community_cancel">Annuleren</string>
+    <string name="community_requests_empty">Je hebt nog geen muziekverzoeken.</string>
+    <string name="community_request_fallback">Muziekverzoek</string>
+    <string name="community_request_pending">Wacht op beoordeling</string>
+    <string name="community_request_approved">Goedgekeurd, nog niet beschikbaar</string>
+    <string name="community_request_rejected">Afgewezen</string>
+    <string name="community_request_unknown">Status niet beschikbaar</string>
+    <string name="community_request_available">Beschikbaar in je bibliotheek</string>
+    <string name="community_notice_failed">De download is niet gelukt</string>
+    <string name="community_notification">Melding</string>
+    <string name="community_notifications_empty">Je hebt geen meldingen.</string>
+    <string name="community_mark_read">Als gelezen markeren</string>
+    <string name="community_open_album">Album openen</string>
+    <string name="community_more_notifications">Meer meldingen</string>
+    <string name="community_permission">Dit account of deze apparaattoegang mag deze functie niet gebruiken.</string>
+    <string name="community_connection_lost">Kan je AudioFonyx-server niet bereiken.</string>
+    <string name="community_unavailable">Deze functie is nu niet beschikbaar op je server.</string>
+    <plurals name="community_unread">
+        <item quantity="one">%1$d ongelezen melding</item>
+        <item quantity="other">%1$d ongelezen meldingen</item>
+    </plurals>
+    <string name="community_back_notifications">Terug naar meldingen</string>
+</resources>

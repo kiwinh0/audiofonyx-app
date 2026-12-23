@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_resume_open">別のデバイスの続きを聴く</string>
+    <string name="device_resume_confirm">保存したキューをコピーしますか？</string>
+    <string name="device_resume_saved">保存したキュー</string>
+    <string name="device_resume_replace">このデバイスのキューが置き換わり、一時停止した状態になります。元のデバイスは停止も変更もされません。</string>
+    <string name="device_resume_pause">キューをコピーする前に、このデバイスの再生を一時停止してください。</string>
+    <string name="device_resume_copy">コピーして一時停止のままにする</string>
+    <string name="device_resume_copied">キューをコピーしました。一時停止中です。</string>
+    <string name="device_resume_changed">キューをコピーできませんでした。変更されたか、なくなった可能性があります。もう一度確認してからコピーしてください。</string>
+    <string name="device_resume_empty">対応する保存済みキューがあるデバイスはほかにありません。</string>
+    <string name="device_resume_occurrence">%2$d曲中%1$d曲目</string>
+    <string name="device_resume_position">位置：%1$s.%2$03d</string>
+</resources>

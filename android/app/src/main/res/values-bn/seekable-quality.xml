@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_seekable_mp3_hint">8 মিনিট পর্যন্ত মানানসই গান টেনে শোনার MP3-তে চলে। ডাউনলোড, পডকাস্ট ও ক্রসফেডসহ প্লেব্যাকে অরিজিনাল চলে।</string>
+    <string name="ui_seekable_mp3_failed">কনভার্ট করা অডিও পাওয়া যাচ্ছে না। অডিও সেটিংসে “অরিজিনাল” বেছে নিয়ে আবার চেষ্টা করুন।</string>
+    <string name="ui_seekable_mp3_label">টেনে শোনার MP3 · 96 kb/s</string>
+    <string name="ui_seekable_mp3_unsupported">এই সার্ভারে এখন টেনে শোনার MP3 নেই।</string>
+</resources>

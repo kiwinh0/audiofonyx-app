@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AudioFonyx</string>
+    <string name="car_remove_queue_item">Убрать из очереди</string>
+    <string name="car_remove_current_queue_item">Убрать текущий трек</string>
+    <string name="car_queue_current_position">Сейчас играет · %1$d</string>
+    <string name="car_queue_next_position">Далее · %1$d</string>
+    <string name="car_queue_range">Треки %1$d – %2$d</string>
+    <string name="car_add_favorite">Добавить в избранное</string>
+    <string name="car_remove_favorite">Убрать из избранного</string>
+    <string name="car_recent">Недавние</string>
+    <string name="car_favorites">Избранное</string>
+    <string name="car_downloads">Загрузки</string>
+    <string name="car_library">Медиатека</string>
+    <string name="car_albums">Альбомы</string>
+    <string name="car_songs">Треки</string>
+    <string name="car_unknown_track">Трек без названия</string>
+    <string name="car_shuffle_off">Перемешивание выключено</string>
+    <string name="car_shuffle_on">Перемешивание включено</string>
+    <string name="car_repeat_off">Без повтора</string>
+    <string name="car_repeat_all">Повтор очереди</string>
+    <string name="car_repeat_one">Повтор трека</string>
+    <string name="car_local_count">%1$d · Офлайн</string>
+</resources>

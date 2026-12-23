@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browse_genre">صنف</string>
+    <string name="browse_year">سال</string>
+    <string name="browse_sort">ترتیب بلحاظ</string>
+    <string name="browse_sort_library">لائبریری کی ترتیب</string>
+    <string name="browse_sort_title">عنوان، حروفِ تہجی سے</string>
+    <string name="browse_sort_year">نیا سال پہلے</string>
+    <string name="browse_sort_track_count">سب سے زیادہ گانے</string>
+    <string name="browse_sort_recent">حال ہی میں شامل</string>
+    <string name="browse_sort_duration">سب سے طویل پہلے</string>
+    <string name="browse_reset">فلٹرز صاف کریں</string>
+    <string name="browse_any_genre">تمام اصناف</string>
+    <string name="browse_any_year">تمام سال</string>
+    <string name="browse_close">بند کریں</string>
+    <string name="browse_find_filter">اختیار تلاش کریں</string>
+    <string name="browse_no_filters">کوئی اختیار نہیں ملا۔</string>
+    <string name="browse_no_songs">کوئی گانا دستیاب نہیں۔</string>
+    <string name="browse_no_filtered_songs">ان فلٹرز سے کوئی گانا نہیں ملا۔</string>
+    <string name="browse_detail_error">یہ مواد لوڈ نہیں ہو سکا۔</string>
+    <string name="browse_retry">دوبارہ کوشش کریں</string>
+    <string name="browse_detail_loading">تفصیلات لوڈ ہو رہی ہیں…</string>
+    <string name="browse_track_count">گانے: %1$d</string>
+    <string name="browse_compilation">کمپائلیشن</string>
+    <string name="browse_play_album">البم چلائیں</string>
+    <string name="browse_back_albums">البمز پر واپس</string>
+    <string name="browse_back_album">البم پر واپس</string>
+    <string name="browse_album_category">البم</string>
+    <string name="browse_download_album">البم ڈاؤن لوڈ کریں</string>
+    <string name="browse_no_albums">کوئی البم دستیاب نہیں۔</string>
+    <string name="browse_no_filtered_albums">ان فلٹرز سے کوئی البم نہیں ملا۔</string>
+    <string name="browse_albums">البمز</string>
+    <string name="browse_more_albums">مزید البمز</string>
+    <string name="browse_loading">لائبریری لوڈ ہو رہی ہے…</string>
+    <string name="browse_empty">ابھی کوئی مواد نہیں</string>
+    <string name="browse_more_songs">مزید گانے</string>
+    <string name="browse_select_library">گانے دیکھنے کے لیے لائبریری منتخب کریں۔</string>
+    <string name="browse_back_results">نتائج پر واپس</string>
+    <string name="browse_no_artists">کوئی فنکار دستیاب نہیں۔</string>
+    <string name="browse_more_artists">مزید فنکار</string>
+    <string name="browse_back_artist">فنکار پر واپس</string>
+    <string name="browse_back_named">%1$s پر واپس</string>
+    <string name="browse_back_artists">فنکاروں پر واپس</string>
+    <string name="browse_artist_category">فنکار</string>
+    <string name="browse_songs">گانے</string>
+    <string name="browse_no_artist_albums">لائبریری میں اس فنکار کا کوئی البم نہیں۔</string>
+    <string name="browse_no_artist_songs">لائبریری میں اس فنکار کا کوئی گانا نہیں۔</string>
+    <string name="browse_open_artist">فنکار کا صفحہ کھولیں</string>
+    <plurals name="browse_loaded_albums">
+        <item quantity="one">%1$d البم لوڈ ہو گیا</item>
+        <item quantity="other">%1$d البمز لوڈ ہو گئے</item>
+    </plurals>
+    <plurals name="browse_album_count">
+        <item quantity="one">%1$d البم</item>
+        <item quantity="other">%1$d البمز</item>
+    </plurals>
+    <plurals name="browse_song_count">
+        <item quantity="one">%1$d گانا</item>
+        <item quantity="other">%1$d گانے</item>
+    </plurals>
+    <plurals name="browse_item_count">
+        <item quantity="one">%1$d آئٹم</item>
+        <item quantity="other">%1$d آئٹمز</item>
+    </plurals>
+</resources>

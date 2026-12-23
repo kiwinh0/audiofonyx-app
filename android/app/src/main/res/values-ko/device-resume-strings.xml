@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_resume_open">다른 기기에서 이어 듣기</string>
+    <string name="device_resume_confirm">저장된 대기열을 복사할까요?</string>
+    <string name="device_resume_saved">저장된 대기열</string>
+    <string name="device_resume_replace">이 기기의 대기열이 바뀌고 일시정지 상태가 됩니다. 원래 기기의 재생은 중지되거나 바뀌지 않습니다.</string>
+    <string name="device_resume_pause">대기열을 복사하기 전에 이 기기의 재생을 일시정지하세요.</string>
+    <string name="device_resume_copy">복사하고 일시정지 상태로 두기</string>
+    <string name="device_resume_copied">대기열을 복사했습니다. 일시정지 상태입니다.</string>
+    <string name="device_resume_changed">대기열을 복사할 수 없습니다. 변경되었거나 더 이상 없을 수 있으니 다시 확인한 후 복사하세요.</string>
+    <string name="device_resume_empty">호환되는 저장된 대기열이 있는 다른 기기가 없습니다.</string>
+    <string name="device_resume_occurrence">%2$d곡 중 %1$d번째</string>
+    <string name="device_resume_position">위치: %1$s.%2$03d</string>
+</resources>

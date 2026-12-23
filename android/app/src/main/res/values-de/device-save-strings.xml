@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_save_open">Warteschlange für andere Geräte speichern</string>
+    <string name="device_save_confirm">Diese Warteschlange speichern?</string>
+    <string name="device_save_explain">Speichere die aktuelle Warteschlange samt Position, um auf einem anderen Gerät weiterzuhören. An der Wiedergabe ändert sich nichts.</string>
+    <string name="device_save_changed">Die Warteschlange oder der ausgewählte Song hat sich geändert. Schließe diesen Dialog und sieh sie dir noch einmal an.</string>
+    <string name="device_save_action">Warteschlange speichern</string>
+    <string name="device_save_failed">Das Speichern wurde nicht bestätigt. Sieh dir die aktuelle Warteschlange an, bevor du es noch einmal versuchst.</string>
+    <string name="device_save_done">Warteschlange gespeichert: Song %1$d von %2$d, Position %3$s.</string>
+</resources>

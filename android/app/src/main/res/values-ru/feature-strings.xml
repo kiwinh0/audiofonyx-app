@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browse_genre">Жанр</string>
+    <string name="browse_year">Год</string>
+    <string name="browse_sort">Сортировка</string>
+    <string name="browse_sort_library">Как в медиатеке</string>
+    <string name="browse_sort_title">Название А–Я</string>
+    <string name="browse_sort_year">По году: сначала новые</string>
+    <string name="browse_sort_track_count">Больше треков</string>
+    <string name="browse_sort_recent">Недавно добавленные</string>
+    <string name="browse_sort_duration">Сначала длинные</string>
+    <string name="browse_reset">Сбросить фильтры</string>
+    <string name="browse_any_genre">Все жанры</string>
+    <string name="browse_any_year">Все годы</string>
+    <string name="browse_close">Закрыть</string>
+    <string name="browse_find_filter">Найти вариант</string>
+    <string name="browse_no_filters">Подходящих вариантов нет.</string>
+    <string name="browse_no_songs">Нет доступных треков.</string>
+    <string name="browse_no_filtered_songs">Нет треков, подходящих под фильтры.</string>
+    <string name="browse_detail_error">Не удалось загрузить содержимое.</string>
+    <string name="browse_retry">Повторить</string>
+    <string name="browse_detail_loading">Загрузка подробностей…</string>
+    <string name="browse_track_count">Треков: %1$d</string>
+    <string name="browse_compilation">Сборник</string>
+    <string name="browse_play_album">Слушать альбом</string>
+    <string name="browse_back_albums">К альбомам</string>
+    <string name="browse_back_album">К альбому</string>
+    <string name="browse_album_category">АЛЬБОМ</string>
+    <string name="browse_download_album">Скачать альбом</string>
+    <string name="browse_no_albums">Нет доступных альбомов.</string>
+    <string name="browse_no_filtered_albums">Нет альбомов, подходящих под фильтры.</string>
+    <string name="browse_albums">Альбомы</string>
+    <string name="browse_more_albums">Ещё альбомы</string>
+    <string name="browse_loading">Загрузка медиатеки…</string>
+    <string name="browse_empty">Здесь пока пусто</string>
+    <string name="browse_more_songs">Ещё треки</string>
+    <string name="browse_select_library">Выберите медиатеку, чтобы увидеть её треки.</string>
+    <string name="browse_back_results">К результатам</string>
+    <string name="browse_no_artists">Нет доступных исполнителей.</string>
+    <string name="browse_more_artists">Ещё исполнители</string>
+    <string name="browse_back_artist">К исполнителю</string>
+    <string name="browse_back_named">Назад: %1$s</string>
+    <string name="browse_back_artists">К исполнителям</string>
+    <string name="browse_artist_category">ИСПОЛНИТЕЛЬ</string>
+    <string name="browse_songs">Треки</string>
+    <string name="browse_no_artist_albums">В медиатеке нет альбомов этого исполнителя.</string>
+    <string name="browse_no_artist_songs">В медиатеке нет треков этого исполнителя.</string>
+    <string name="browse_open_artist">Открыть страницу исполнителя</string>
+    <plurals name="browse_loaded_albums">
+        <item quantity="one">Загружен %1$d альбом</item>
+        <item quantity="few">Загружено %1$d альбома</item>
+        <item quantity="many">Загружено %1$d альбомов</item>
+        <item quantity="other">Загружено %1$d альбомов</item>
+    </plurals>
+    <plurals name="browse_album_count">
+        <item quantity="one">%1$d альбом</item>
+        <item quantity="few">%1$d альбома</item>
+        <item quantity="many">%1$d альбомов</item>
+        <item quantity="other">%1$d альбомов</item>
+    </plurals>
+    <plurals name="browse_song_count">
+        <item quantity="one">%1$d трек</item>
+        <item quantity="few">%1$d трека</item>
+        <item quantity="many">%1$d треков</item>
+        <item quantity="other">%1$d треков</item>
+    </plurals>
+    <plurals name="browse_item_count">
+        <item quantity="one">%1$d элемент</item>
+        <item quantity="few">%1$d элемента</item>
+        <item quantity="many">%1$d элементов</item>
+        <item quantity="other">%1$d элементов</item>
+    </plurals>
+</resources>

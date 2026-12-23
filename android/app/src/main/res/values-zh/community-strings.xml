@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_discover">发现</string>
+    <string name="community_requests">请求</string>
+    <string name="community_notifications">通知</string>
+    <string name="community_artists">艺人</string>
+    <string name="community_back">返回首页</string>
+    <string name="community_catalog_explain">探索外部曲库。此页面不能播放歌曲。</string>
+    <string name="community_catalog_search">搜索外部曲库</string>
+    <string name="community_search_action">搜索</string>
+    <string name="community_back_trending">显示热门内容</string>
+    <string name="community_trending">热门</string>
+    <string name="community_results">“%1$s”的结果</string>
+    <string name="community_catalog_partial">部分结果暂时不可用。</string>
+    <string name="community_catalog_stale">显示的是之前保存的结果。</string>
+    <string name="community_catalog_empty">没有可显示的结果。</string>
+    <string name="community_in_library">已在你的音乐库</string>
+    <string name="community_request_track">请求这首歌曲</string>
+    <string name="community_find_songs">搜索歌曲</string>
+    <string name="community_find_albums">搜索专辑</string>
+    <string name="community_requests_explain">向服务器管理员发送音乐请求，并在这里查看状态。</string>
+    <string name="community_new_request">新请求</string>
+    <string name="community_request_sent">请求已发送，尚未加入你的音乐库。</string>
+    <string name="community_song_title">歌名</string>
+    <string name="community_song_artist">艺人</string>
+    <string name="community_song_album">专辑</string>
+    <string name="community_sending">正在发送…</string>
+    <string name="community_send_request">发送请求</string>
+    <string name="community_cancel">取消</string>
+    <string name="community_requests_empty">你还没有音乐请求。</string>
+    <string name="community_request_fallback">音乐请求</string>
+    <string name="community_request_pending">等待审核</string>
+    <string name="community_request_approved">已批准，等待入库</string>
+    <string name="community_request_rejected">已拒绝</string>
+    <string name="community_request_unknown">状态不可用</string>
+    <string name="community_request_available">已在你的音乐库中</string>
+    <string name="community_notice_failed">无法完成下载</string>
+    <string name="community_notification">通知</string>
+    <string name="community_notifications_empty">你没有通知。</string>
+    <string name="community_mark_read">标为已读</string>
+    <string name="community_open_album">打开专辑</string>
+    <string name="community_more_notifications">更多通知</string>
+    <string name="community_permission">此账户或设备凭据无法使用该功能。</string>
+    <string name="community_connection_lost">无法连接到你的 AudioFonyx 服务器。</string>
+    <string name="community_unavailable">你的服务器暂时无法使用此功能。</string>
+    <plurals name="community_unread">
+        <item quantity="other">%1$d 条未读通知</item>
+    </plurals>
+    <string name="community_back_notifications">返回通知</string>
+</resources>

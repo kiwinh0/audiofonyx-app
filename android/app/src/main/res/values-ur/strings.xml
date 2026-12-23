@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AudioFonyx</string>
+    <string name="car_remove_queue_item">قطار سے ہٹائیں</string>
+    <string name="car_remove_current_queue_item">موجودہ گانا ہٹائیں</string>
+    <string name="car_queue_current_position">ابھی چل رہا ہے · %1$d</string>
+    <string name="car_queue_next_position">اس کے بعد · %1$d</string>
+    <string name="car_queue_range">گانے %1$d – %2$d</string>
+    <string name="car_add_favorite">پسندیدہ میں شامل کریں</string>
+    <string name="car_remove_favorite">پسندیدہ سے ہٹائیں</string>
+    <string name="car_recent">حالیہ</string>
+    <string name="car_favorites">پسندیدہ</string>
+    <string name="car_downloads">ڈاؤن لوڈز</string>
+    <string name="car_library">لائبریری</string>
+    <string name="car_albums">البمز</string>
+    <string name="car_songs">گانے</string>
+    <string name="car_unknown_track">بے نام گانا</string>
+    <string name="car_shuffle_off">شفل بند</string>
+    <string name="car_shuffle_on">شفل آن</string>
+    <string name="car_repeat_off">دہرانا بند</string>
+    <string name="car_repeat_all">قطار دہرائیں</string>
+    <string name="car_repeat_one">گانا دہرائیں</string>
+    <string name="car_local_count">%1$d · آف لائن</string>
+</resources>

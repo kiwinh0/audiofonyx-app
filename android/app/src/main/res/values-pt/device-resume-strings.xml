@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_resume_open">Continuar de outro dispositivo</string>
+    <string name="device_resume_confirm">Copiar esta fila salva?</string>
+    <string name="device_resume_saved">Fila salva</string>
+    <string name="device_resume_replace">Isso substitui a fila daqui e a deixa em pausa. O dispositivo de origem não para nem muda.</string>
+    <string name="device_resume_pause">Pause a reprodução aqui antes de copiar uma fila.</string>
+    <string name="device_resume_copy">Copiar e deixar em pausa</string>
+    <string name="device_resume_copied">Fila copiada e em pausa.</string>
+    <string name="device_resume_changed">Não foi possível copiar a fila. Se ela mudou ou não está mais disponível, revise-a de novo antes de copiar.</string>
+    <string name="device_resume_empty">Nenhum outro dispositivo tem uma fila salva compatível.</string>
+    <string name="device_resume_occurrence">Faixa %1$d de %2$d</string>
+    <string name="device_resume_position">Posição: %1$s,%2$03d</string>
+</resources>

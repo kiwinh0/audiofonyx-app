@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_discover">둘러보기</string>
+    <string name="community_requests">요청</string>
+    <string name="community_notifications">알림</string>
+    <string name="community_artists">아티스트</string>
+    <string name="community_back">홈으로 돌아가기</string>
+    <string name="community_catalog_explain">외부 카탈로그를 둘러보세요. 이 화면에서는 곡을 재생할 수 없습니다.</string>
+    <string name="community_catalog_search">외부 카탈로그 검색</string>
+    <string name="community_search_action">검색</string>
+    <string name="community_back_trending">인기 음악 보기</string>
+    <string name="community_trending">지금 인기</string>
+    <string name="community_results">%1$s 검색 결과</string>
+    <string name="community_catalog_partial">지금은 일부 결과를 볼 수 없습니다.</string>
+    <string name="community_catalog_stale">이전에 저장된 결과를 표시합니다.</string>
+    <string name="community_catalog_empty">표시할 결과가 없습니다.</string>
+    <string name="community_in_library">라이브러리에 있음</string>
+    <string name="community_request_track">이 곡 요청</string>
+    <string name="community_find_songs">곡 검색</string>
+    <string name="community_find_albums">앨범 검색</string>
+    <string name="community_requests_explain">서버 관리자에게 음악을 요청하고 진행 상태를 여기서 확인하세요.</string>
+    <string name="community_new_request">새 요청</string>
+    <string name="community_request_sent">요청을 보냈습니다. 아직 라이브러리에는 없습니다.</string>
+    <string name="community_song_title">곡 제목</string>
+    <string name="community_song_artist">아티스트</string>
+    <string name="community_song_album">앨범</string>
+    <string name="community_sending">보내는 중…</string>
+    <string name="community_send_request">요청 보내기</string>
+    <string name="community_cancel">취소</string>
+    <string name="community_requests_empty">아직 음악 요청이 없습니다.</string>
+    <string name="community_request_fallback">음악 요청</string>
+    <string name="community_request_pending">승인 대기 중</string>
+    <string name="community_request_approved">승인됨, 추가 대기 중</string>
+    <string name="community_request_rejected">거절됨</string>
+    <string name="community_request_unknown">상태를 알 수 없음</string>
+    <string name="community_request_available">라이브러리에서 재생 가능</string>
+    <string name="community_notice_failed">다운로드를 완료할 수 없습니다</string>
+    <string name="community_notification">알림</string>
+    <string name="community_notifications_empty">알림이 없습니다.</string>
+    <string name="community_mark_read">읽음으로 표시</string>
+    <string name="community_open_album">앨범 열기</string>
+    <string name="community_more_notifications">알림 더보기</string>
+    <string name="community_permission">이 계정 또는 기기 인증 정보로는 이 기능을 사용할 수 없습니다.</string>
+    <string name="community_connection_lost">AudioFonyx 서버에 연결할 수 없습니다.</string>
+    <string name="community_unavailable">지금은 이 서버에서 이 기능을 사용할 수 없습니다.</string>
+    <plurals name="community_unread">
+        <item quantity="other">읽지 않은 알림 %1$d개</item>
+    </plurals>
+    <string name="community_back_notifications">알림으로 돌아가기</string>
+</resources>

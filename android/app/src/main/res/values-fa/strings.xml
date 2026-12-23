@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AudioFonyx</string>
+    <string name="car_remove_queue_item">برداشتن از صف</string>
+    <string name="car_remove_current_queue_item">برداشتن آهنگ فعلی</string>
+    <string name="car_queue_current_position">در حال پخش · %1$d</string>
+    <string name="car_queue_next_position">آهنگ بعدی · %1$d</string>
+    <string name="car_queue_range">آهنگ‌های %1$d – %2$d</string>
+    <string name="car_add_favorite">افزودن به علاقه‌مندی‌ها</string>
+    <string name="car_remove_favorite">برداشتن از علاقه‌مندی‌ها</string>
+    <string name="car_recent">اخیر</string>
+    <string name="car_favorites">علاقه‌مندی‌ها</string>
+    <string name="car_downloads">دانلودها</string>
+    <string name="car_library">کتابخانه</string>
+    <string name="car_albums">آلبوم‌ها</string>
+    <string name="car_songs">آهنگ‌ها</string>
+    <string name="car_unknown_track">آهنگ بی‌نام</string>
+    <string name="car_shuffle_off">پخش تصادفی خاموش</string>
+    <string name="car_shuffle_on">پخش تصادفی روشن</string>
+    <string name="car_repeat_off">تکرار خاموش</string>
+    <string name="car_repeat_all">تکرار صف</string>
+    <string name="car_repeat_one">تکرار آهنگ</string>
+    <string name="car_local_count">%1$d · آفلاین</string>
+</resources>

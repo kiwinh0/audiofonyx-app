@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_discover">Ανακάλυψη</string>
+    <string name="community_requests">Αιτήματα</string>
+    <string name="community_notifications">Ειδοποιήσεις</string>
+    <string name="community_artists">Καλλιτέχνες</string>
+    <string name="community_back">Πίσω στην αρχική</string>
+    <string name="community_catalog_explain">Εξερευνήστε τον εξωτερικό κατάλογο. Αυτή η οθόνη δεν παίζει κομμάτια.</string>
+    <string name="community_catalog_search">Αναζήτηση στον εξωτερικό κατάλογο</string>
+    <string name="community_search_action">Αναζήτηση</string>
+    <string name="community_back_trending">Προβολή τάσεων</string>
+    <string name="community_trending">Τάσεις</string>
+    <string name="community_results">Αποτελέσματα για: %1$s</string>
+    <string name="community_catalog_partial">Κάποια αποτελέσματα δεν είναι διαθέσιμα αυτή τη στιγμή.</string>
+    <string name="community_catalog_stale">Εμφανίζονται αποτελέσματα που αποθηκεύτηκαν νωρίτερα.</string>
+    <string name="community_catalog_empty">Κανένα αποτέλεσμα.</string>
+    <string name="community_in_library">Στη βιβλιοθήκη σας</string>
+    <string name="community_request_track">Ζητήστε αυτό το τραγούδι</string>
+    <string name="community_find_songs">Αναζήτηση τραγουδιών</string>
+    <string name="community_find_albums">Αναζήτηση άλμπουμ</string>
+    <string name="community_requests_explain">Στείλτε ένα αίτημα για μουσική στη διαχείριση του διακομιστή σας και δείτε εδώ την πορεία του.</string>
+    <string name="community_new_request">Νέο αίτημα</string>
+    <string name="community_request_sent">Το αίτημα στάλθηκε. Δεν είναι ακόμα στη βιβλιοθήκη σας.</string>
+    <string name="community_song_title">Τίτλος τραγουδιού</string>
+    <string name="community_song_artist">Καλλιτέχνης</string>
+    <string name="community_song_album">Άλμπουμ</string>
+    <string name="community_sending">Αποστολή…</string>
+    <string name="community_send_request">Αποστολή αιτήματος</string>
+    <string name="community_cancel">Άκυρο</string>
+    <string name="community_requests_empty">Δεν έχετε ακόμα αιτήματα για μουσική.</string>
+    <string name="community_request_fallback">Αίτημα για μουσική</string>
+    <string name="community_request_pending">Αναμένει εξέταση</string>
+    <string name="community_request_approved">Εγκρίθηκε, αναμένεται στη βιβλιοθήκη</string>
+    <string name="community_request_rejected">Απορρίφθηκε</string>
+    <string name="community_request_unknown">Άγνωστη κατάσταση</string>
+    <string name="community_request_available">Διαθέσιμο στη βιβλιοθήκη σας</string>
+    <string name="community_notice_failed">Η λήψη δεν ολοκληρώθηκε</string>
+    <string name="community_notification">Ειδοποίηση</string>
+    <string name="community_notifications_empty">Δεν έχετε ειδοποιήσεις.</string>
+    <string name="community_mark_read">Σήμανση ως αναγνωσμένης</string>
+    <string name="community_open_album">Άνοιγμα άλμπουμ</string>
+    <string name="community_more_notifications">Περισσότερες ειδοποιήσεις</string>
+    <string name="community_permission">Αυτός ο λογαριασμός ή τα διαπιστευτήρια της συσκευής δεν έχουν πρόσβαση σε αυτή τη λειτουργία.</string>
+    <string name="community_connection_lost">Η σύνδεση με τον διακομιστή AudioFonyx απέτυχε.</string>
+    <string name="community_unavailable">Αυτή η λειτουργία δεν είναι διαθέσιμη στον διακομιστή σας αυτή τη στιγμή.</string>
+    <plurals name="community_unread">
+        <item quantity="one">%1$d μη αναγνωσμένη ειδοποίηση</item>
+        <item quantity="other">%1$d μη αναγνωσμένες ειδοποιήσεις</item>
+    </plurals>
+    <string name="community_back_notifications">Πίσω στις ειδοποιήσεις</string>
+</resources>

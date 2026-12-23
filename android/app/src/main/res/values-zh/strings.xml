@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AudioFonyx</string>
+    <string name="car_remove_queue_item">从队列中移除</string>
+    <string name="car_remove_current_queue_item">移除当前歌曲</string>
+    <string name="car_queue_current_position">正在播放 · %1$d</string>
+    <string name="car_queue_next_position">即将播放 · %1$d</string>
+    <string name="car_queue_range">歌曲 %1$d – %2$d</string>
+    <string name="car_add_favorite">收藏</string>
+    <string name="car_remove_favorite">取消收藏</string>
+    <string name="car_recent">最近播放</string>
+    <string name="car_favorites">收藏</string>
+    <string name="car_downloads">下载</string>
+    <string name="car_library">音乐库</string>
+    <string name="car_albums">专辑</string>
+    <string name="car_songs">歌曲</string>
+    <string name="car_unknown_track">未命名歌曲</string>
+    <string name="car_shuffle_off">随机播放已关闭</string>
+    <string name="car_shuffle_on">随机播放已开启</string>
+    <string name="car_repeat_off">循环已关闭</string>
+    <string name="car_repeat_all">列表循环</string>
+    <string name="car_repeat_one">单曲循环</string>
+    <string name="car_local_count">%1$d · 离线</string>
+</resources>

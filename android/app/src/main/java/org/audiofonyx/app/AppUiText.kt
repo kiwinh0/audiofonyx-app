@@ -6,6 +6,7 @@ import android.os.Build
 import android.os.LocaleList
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
+import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 
 /** Shares the app locale with service callbacks and other non-Compose UI producers. */
@@ -37,6 +38,9 @@ internal object AppUiText {
         return if (arguments.isEmpty()) context.getString(resource)
         else context.getString(resource, *arguments)
     }
+
+    fun count(@PluralsRes resource: Int, size: Int): String =
+        context().resources.getQuantityString(resource, size, size)
 }
 
 internal fun uiText(@StringRes resource: Int, vararg arguments: Any): String =

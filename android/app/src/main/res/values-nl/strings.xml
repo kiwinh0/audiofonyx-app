@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AudioFonyx</string>
+    <string name="car_remove_queue_item">Uit wachtrij verwijderen</string>
+    <string name="car_remove_current_queue_item">Huidig nummer verwijderen</string>
+    <string name="car_queue_current_position">Nu aan het spelen · %1$d</string>
+    <string name="car_queue_next_position">Hierna · %1$d</string>
+    <string name="car_queue_range">Nummers %1$d – %2$d</string>
+    <string name="car_add_favorite">Aan favorieten toevoegen</string>
+    <string name="car_remove_favorite">Uit favorieten verwijderen</string>
+    <string name="car_recent">Recent</string>
+    <string name="car_favorites">Favorieten</string>
+    <string name="car_downloads">Downloads</string>
+    <string name="car_library">Bibliotheek</string>
+    <string name="car_albums">Albums</string>
+    <string name="car_songs">Nummers</string>
+    <string name="car_unknown_track">Nummer zonder titel</string>
+    <string name="car_shuffle_off">Shuffle uit</string>
+    <string name="car_shuffle_on">Shuffle aan</string>
+    <string name="car_repeat_off">Herhalen uit</string>
+    <string name="car_repeat_all">Alles herhalen</string>
+    <string name="car_repeat_one">Nummer herhalen</string>
+    <string name="car_local_count">%1$d · Offline</string>
+</resources>

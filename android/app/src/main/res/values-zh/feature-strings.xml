@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browse_genre">流派</string>
+    <string name="browse_year">年份</string>
+    <string name="browse_sort">排序方式</string>
+    <string name="browse_sort_library">音乐库顺序</string>
+    <string name="browse_sort_title">标题 A–Z</string>
+    <string name="browse_sort_year">年份从新到旧</string>
+    <string name="browse_sort_track_count">歌曲最多</string>
+    <string name="browse_sort_recent">最近添加</string>
+    <string name="browse_sort_duration">时长从长到短</string>
+    <string name="browse_reset">清除筛选条件</string>
+    <string name="browse_any_genre">所有流派</string>
+    <string name="browse_any_year">所有年份</string>
+    <string name="browse_close">关闭</string>
+    <string name="browse_find_filter">查找选项</string>
+    <string name="browse_no_filters">没有匹配的选项。</string>
+    <string name="browse_no_songs">没有可用的歌曲。</string>
+    <string name="browse_no_filtered_songs">没有符合筛选条件的歌曲。</string>
+    <string name="browse_detail_error">无法加载此内容。</string>
+    <string name="browse_retry">重试</string>
+    <string name="browse_detail_loading">正在加载详情…</string>
+    <string name="browse_track_count">歌曲：%1$d</string>
+    <string name="browse_compilation">合辑</string>
+    <string name="browse_play_album">播放专辑</string>
+    <string name="browse_back_albums">返回专辑列表</string>
+    <string name="browse_back_album">返回专辑</string>
+    <string name="browse_album_category">专辑</string>
+    <string name="browse_download_album">下载专辑</string>
+    <string name="browse_no_albums">没有可用的专辑。</string>
+    <string name="browse_no_filtered_albums">没有符合筛选条件的专辑。</string>
+    <string name="browse_albums">专辑</string>
+    <string name="browse_more_albums">更多专辑</string>
+    <string name="browse_loading">正在加载音乐库…</string>
+    <string name="browse_empty">还没有内容</string>
+    <string name="browse_more_songs">更多歌曲</string>
+    <string name="browse_select_library">选择一个音乐库查看其中的歌曲。</string>
+    <string name="browse_back_results">返回结果</string>
+    <string name="browse_no_artists">没有可用的艺人。</string>
+    <string name="browse_more_artists">更多艺人</string>
+    <string name="browse_back_artist">返回艺人</string>
+    <string name="browse_back_named">返回%1$s</string>
+    <string name="browse_back_artists">返回艺人列表</string>
+    <string name="browse_artist_category">艺人</string>
+    <string name="browse_songs">歌曲</string>
+    <string name="browse_no_artist_albums">音乐库中没有该艺人的专辑。</string>
+    <string name="browse_no_artist_songs">音乐库中没有该艺人的歌曲。</string>
+    <string name="browse_open_artist">打开艺人详情</string>
+    <plurals name="browse_loaded_albums">
+        <item quantity="other">已加载 %1$d 张专辑</item>
+    </plurals>
+    <plurals name="browse_album_count">
+        <item quantity="other">%1$d 张专辑</item>
+    </plurals>
+    <plurals name="browse_song_count">
+        <item quantity="other">%1$d 首歌曲</item>
+    </plurals>
+    <plurals name="browse_item_count">
+        <item quantity="other">%1$d 个项目</item>
+    </plurals>
+</resources>

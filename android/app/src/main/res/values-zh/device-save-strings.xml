@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_save_open">保存此队列供其他设备使用</string>
+    <string name="device_save_confirm">要保存此队列吗？</string>
+    <string name="device_save_explain">保存当前队列和播放位置，以便在其他设备上接着听。这不会开始、暂停或更改播放。</string>
+    <string name="device_save_changed">队列或所选歌曲已更改。请关闭此对话框后重新查看。</string>
+    <string name="device_save_action">保存队列</string>
+    <string name="device_save_failed">未能确认是否保存成功。请先查看当前队列再重试。</string>
+    <string name="device_save_done">队列已保存：第 %1$d 首，共 %2$d 首，位置 %3$s。</string>
+</resources>

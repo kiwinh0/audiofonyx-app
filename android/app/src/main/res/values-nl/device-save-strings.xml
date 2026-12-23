@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_save_open">Deze wachtrij voor andere apparaten opslaan</string>
+    <string name="device_save_confirm">Deze wachtrij opslaan?</string>
+    <string name="device_save_explain">Sla de huidige wachtrij en positie op om op een ander apparaat verder te luisteren. Aan het afspelen verandert niets.</string>
+    <string name="device_save_changed">De wachtrij of het gekozen nummer is gewijzigd. Sluit dit venster en bekijk hem opnieuw.</string>
+    <string name="device_save_action">Wachtrij opslaan</string>
+    <string name="device_save_failed">Het opslaan is niet bevestigd. Bekijk de huidige wachtrij voordat je het opnieuw probeert.</string>
+    <string name="device_save_done">Wachtrij opgeslagen: nummer %1$d van %2$d, positie %3$s.</string>
+</resources>

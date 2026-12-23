@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_seekable_mp3_hint">يعمل MP3 القابل للتقديم مع الأغاني المؤهلة حتى 8 دقائق. تستخدم التنزيلات والبودكاست والتشغيل مع التلاشي المتداخل الصوت الأصلي.</string>
+    <string name="ui_seekable_mp3_failed">الصوت المحوّل غير متاح. اختر «الأصلية» في إعدادات الصوت وحاول مرة أخرى.</string>
+    <string name="ui_seekable_mp3_label">MP3 قابل للتقديم · 96 kb/s</string>
+    <string name="ui_seekable_mp3_unsupported">لا يوفّر هذا الخادم MP3 القابل للتقديم حاليًا.</string>
+</resources>

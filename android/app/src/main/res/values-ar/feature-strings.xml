@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browse_genre">النوع</string>
+    <string name="browse_year">السنة</string>
+    <string name="browse_sort">الترتيب حسب</string>
+    <string name="browse_sort_library">ترتيب المكتبة</string>
+    <string name="browse_sort_title">العنوان أ–ي</string>
+    <string name="browse_sort_year">السنة الأحدث أولًا</string>
+    <string name="browse_sort_track_count">حسب عدد الأغاني</string>
+    <string name="browse_sort_recent">المضافة حديثًا</string>
+    <string name="browse_sort_duration">الأطول أولًا</string>
+    <string name="browse_reset">مسح عوامل التصفية</string>
+    <string name="browse_any_genre">كل الأنواع</string>
+    <string name="browse_any_year">كل السنوات</string>
+    <string name="browse_close">إغلاق</string>
+    <string name="browse_find_filter">البحث عن خيار</string>
+    <string name="browse_no_filters">لا توجد خيارات مطابقة.</string>
+    <string name="browse_no_songs">لا توجد أغانٍ متاحة.</string>
+    <string name="browse_no_filtered_songs">لا توجد أغانٍ تطابق عوامل التصفية هذه.</string>
+    <string name="browse_detail_error">تعذّر تحميل هذا المحتوى.</string>
+    <string name="browse_retry">حاول مرة أخرى</string>
+    <string name="browse_detail_loading">جارٍ تحميل التفاصيل…</string>
+    <string name="browse_track_count">الأغاني: %1$d</string>
+    <string name="browse_compilation">ألبوم تجميعي</string>
+    <string name="browse_play_album">تشغيل الألبوم</string>
+    <string name="browse_back_albums">العودة إلى الألبومات</string>
+    <string name="browse_back_album">العودة إلى الألبوم</string>
+    <string name="browse_album_category">ألبوم</string>
+    <string name="browse_download_album">تنزيل الألبوم</string>
+    <string name="browse_no_albums">لا توجد ألبومات متاحة.</string>
+    <string name="browse_no_filtered_albums">لا توجد ألبومات تطابق عوامل التصفية هذه.</string>
+    <string name="browse_albums">الألبومات</string>
+    <string name="browse_more_albums">المزيد من الألبومات</string>
+    <string name="browse_loading">جارٍ تحميل المكتبة…</string>
+    <string name="browse_empty">لا يوجد محتوى بعد</string>
+    <string name="browse_more_songs">المزيد من الأغاني</string>
+    <string name="browse_select_library">اختر مكتبة لعرض أغانيها.</string>
+    <string name="browse_back_results">العودة إلى النتائج</string>
+    <string name="browse_no_artists">لا يوجد فنانون متاحون.</string>
+    <string name="browse_more_artists">المزيد من الفنانين</string>
+    <string name="browse_back_artist">العودة إلى الفنان</string>
+    <string name="browse_back_named">العودة إلى %1$s</string>
+    <string name="browse_back_artists">العودة إلى الفنانين</string>
+    <string name="browse_artist_category">فنان</string>
+    <string name="browse_songs">الأغاني</string>
+    <string name="browse_no_artist_albums">لا توجد ألبومات لهذا الفنان في المكتبة.</string>
+    <string name="browse_no_artist_songs">لا توجد أغانٍ لهذا الفنان في المكتبة.</string>
+    <string name="browse_open_artist">فتح صفحة الفنان</string>
+    <plurals name="browse_loaded_albums">
+        <item quantity="zero">تم تحميل %1$d ألبومًا</item>
+        <item quantity="one">تم تحميل %1$d ألبوم</item>
+        <item quantity="two">تم تحميل ألبومين (%1$d)</item>
+        <item quantity="few">تم تحميل %1$d ألبومات</item>
+        <item quantity="many">تم تحميل %1$d ألبومًا</item>
+        <item quantity="other">تم تحميل %1$d ألبومًا</item>
+    </plurals>
+    <plurals name="browse_album_count">
+        <item quantity="zero">%1$d ألبومًا</item>
+        <item quantity="one">%1$d ألبوم</item>
+        <item quantity="two">ألبومان (%1$d)</item>
+        <item quantity="few">%1$d ألبومات</item>
+        <item quantity="many">%1$d ألبومًا</item>
+        <item quantity="other">%1$d ألبومًا</item>
+    </plurals>
+    <plurals name="browse_song_count">
+        <item quantity="zero">%1$d أغنية</item>
+        <item quantity="one">%1$d أغنية</item>
+        <item quantity="two">أغنيتان (%1$d)</item>
+        <item quantity="few">%1$d أغانٍ</item>
+        <item quantity="many">%1$d أغنية</item>
+        <item quantity="other">%1$d أغنية</item>
+    </plurals>
+    <plurals name="browse_item_count">
+        <item quantity="zero">%1$d عنصرًا</item>
+        <item quantity="one">عنصر واحد (%1$d)</item>
+        <item quantity="two">عنصران (%1$d)</item>
+        <item quantity="few">%1$d عناصر</item>
+        <item quantity="many">%1$d عنصرًا</item>
+        <item quantity="other">%1$d عنصرًا</item>
+    </plurals>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_resume_open">دوسرے آلے سے جاری رکھیں</string>
+    <string name="device_resume_confirm">یہ محفوظ قطار کاپی کریں؟</string>
+    <string name="device_resume_saved">محفوظ قطار</string>
+    <string name="device_resume_replace">یہ یہاں کی قطار کی جگہ لے گی اور رکی رہے گی۔ اصل آلہ نہ رکے گا، نہ اس پر کچھ بدلے گا۔</string>
+    <string name="device_resume_pause">قطار کاپی کرنے سے پہلے یہاں پلے بیک روکیں۔</string>
+    <string name="device_resume_copy">کاپی کر کے روکے رکھیں</string>
+    <string name="device_resume_copied">قطار کاپی ہو گئی اور رکی ہوئی ہے۔</string>
+    <string name="device_resume_changed">قطار کاپی نہیں ہو سکی۔ اگر یہ بدل گئی ہے یا دستیاب نہیں رہی تو کاپی کرنے سے پہلے دوبارہ دیکھ لیں۔</string>
+    <string name="device_resume_empty">کسی اور آلے پر مطابقت رکھنے والی محفوظ قطار نہیں۔</string>
+    <string name="device_resume_occurrence">گانا %1$d، کل %2$d</string>
+    <string name="device_resume_position">پوزیشن: %1$s.%2$03d</string>
+</resources>

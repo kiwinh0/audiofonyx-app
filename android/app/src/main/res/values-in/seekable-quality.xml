@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_seekable_mp3_hint">MP3 yang bisa digeser berlaku untuk lagu tertentu hingga 8 menit. Unduhan, podcast, dan pemutaran dengan crossfade memakai audio asli.</string>
+    <string name="ui_seekable_mp3_failed">Audio hasil konversi tidak tersedia. Pilih Asli di pengaturan audio lalu coba lagi.</string>
+    <string name="ui_seekable_mp3_label">MP3 yang bisa digeser · 96 kb/s</string>
+    <string name="ui_seekable_mp3_unsupported">Server ini belum menawarkan MP3 yang bisa digeser saat ini.</string>
+</resources>

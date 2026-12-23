@@ -151,10 +151,10 @@ internal fun NowPlayingDialog(
     val origin = state.resumeDetail ?: playing?.label
     val heading = when {
         state.error != null -> uiText(R.string.ui_no_audio)
-        state.buffering -> "CARGANDO"
+        state.buffering -> uiText(R.string.ui_browse_loading).uppercase(AppUiText.locale())
         state.ended -> uiText(R.string.ui_queue_finished)
         state.isPlaying -> uiText(R.string.ui_now_playing)
-        state.canResume -> "CONTINUAR"
+        state.canResume -> uiText(R.string.ui_continue_playing).uppercase(AppUiText.locale())
         else -> uiText(R.string.ui_paused)
     }
     val duration = state.durationMs.coerceAtLeast(1L).toFloat()

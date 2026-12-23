@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_resume_open">অন্য ডিভাইস থেকে চালিয়ে যান</string>
+    <string name="device_resume_confirm">সেভ করা এই কিউ কপি করবেন?</string>
+    <string name="device_resume_saved">সেভ করা কিউ</string>
+    <string name="device_resume_replace">এখানকার কিউ বদলে গিয়ে পজ হয়ে থাকবে। যে ডিভাইস থেকে কপি হচ্ছে, সেখানে কিছু বদলাবে না।</string>
+    <string name="device_resume_pause">কিউ কপি করার আগে এখানে প্লেব্যাক পজ করুন।</string>
+    <string name="device_resume_copy">কপি করে পজ রাখুন</string>
+    <string name="device_resume_copied">কিউ কপি হয়ে পজ অবস্থায় আছে।</string>
+    <string name="device_resume_changed">কিউ কপি করা যায়নি। যদি সেটি বদলে গিয়ে থাকে বা আর না থাকে, কপি করার আগে আবার দেখে নিন।</string>
+    <string name="device_resume_empty">অন্য কোনো ডিভাইসে মানানসই সেভ করা কিউ নেই।</string>
+    <string name="device_resume_occurrence">%2$dটির মধ্যে ট্র্যাক %1$d</string>
+    <string name="device_resume_position">পজিশন: %1$s.%2$03d</string>
+</resources>

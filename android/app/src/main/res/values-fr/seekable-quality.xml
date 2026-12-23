@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_seekable_mp3_hint">Le MP3 navigable s’applique aux titres compatibles de 8 minutes maximum. Les téléchargements, les podcasts et la lecture avec fondu enchaîné utilisent l’original.</string>
+    <string name="ui_seekable_mp3_failed">L’audio converti est indisponible. Sélectionnez Original dans les paramètres audio et réessayez.</string>
+    <string name="ui_seekable_mp3_label">MP3 navigable · 96 kbit/s</string>
+    <string name="ui_seekable_mp3_unsupported">Ce serveur ne propose pas le MP3 navigable pour le moment.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_save_open">ذخیرهٔ این صف برای دستگاه‌های دیگر</string>
+    <string name="device_save_confirm">این صف ذخیره شود؟</string>
+    <string name="device_save_explain">صف و موقعیت فعلی را ذخیره کنید تا در دستگاه دیگری ادامه دهید. این کار پخش را شروع، متوقف یا عوض نمی‌کند.</string>
+    <string name="device_save_changed">صف یا آهنگ انتخاب‌شده تغییر کرد. این پنجره را ببندید و دوباره مرورش کنید.</string>
+    <string name="device_save_action">ذخیرهٔ صف</string>
+    <string name="device_save_failed">ذخیره شدن تأیید نشد. پیش از تلاش دوباره، صف فعلی را مرور کنید.</string>
+    <string name="device_save_done">صف ذخیره شد: آهنگ %1$d از %2$d، موقعیت %3$s.</string>
+</resources>

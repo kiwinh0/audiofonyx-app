@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AudioFonyx</string>
+    <string name="car_remove_queue_item">キューから削除</string>
+    <string name="car_remove_current_queue_item">現在の曲を削除</string>
+    <string name="car_queue_current_position">再生中 · %1$d</string>
+    <string name="car_queue_next_position">次に再生 · %1$d</string>
+    <string name="car_queue_range">%1$d – %2$d曲目</string>
+    <string name="car_add_favorite">お気に入りに追加</string>
+    <string name="car_remove_favorite">お気に入りから削除</string>
+    <string name="car_recent">最近</string>
+    <string name="car_favorites">お気に入り</string>
+    <string name="car_downloads">ダウンロード</string>
+    <string name="car_library">ライブラリ</string>
+    <string name="car_albums">アルバム</string>
+    <string name="car_songs">曲</string>
+    <string name="car_unknown_track">無題の曲</string>
+    <string name="car_shuffle_off">シャッフルオフ</string>
+    <string name="car_shuffle_on">シャッフルオン</string>
+    <string name="car_repeat_off">リピートオフ</string>
+    <string name="car_repeat_all">キューをリピート</string>
+    <string name="car_repeat_one">1曲リピート</string>
+    <string name="car_local_count">%1$d · オフライン</string>
+</resources>

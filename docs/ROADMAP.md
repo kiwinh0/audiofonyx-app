@@ -64,14 +64,14 @@ Earlier development history is retained separately; historical test revisions in
 
 ## Language and navigation
 
-Settings offers System, English, and Spanish. The default resources are
-English, with a matching Spanish catalog for connection and account screens,
+Settings offers System and 20 languages. The default resources are English,
+with a matching catalog per language for connection and account screens,
 library browsing and search, collections and podcasts, playback and downloads,
 appearance and Android Auto labels. The app does not translate server-supplied
 titles, artist and album names, artwork, or other library metadata.
 
 Run `python3 scripts/check-android-locales.py` to check catalog and formatting
-argument parity. Confirm both languages in the Android app and verify Android
+argument parity. Confirm several languages, one of them right-to-left, in the Android app and verify Android
 Auto separately; packaging translated labels does not validate a head unit.
 Large-catalog paging, artist detail and facets still need real-device
 acceptance, even when the source and build checks pass.

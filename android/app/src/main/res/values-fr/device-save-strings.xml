@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_save_open">Enregistrer cette file d’attente pour d’autres appareils</string>
+    <string name="device_save_confirm">Enregistrer cette file d’attente ?</string>
+    <string name="device_save_explain">Enregistrez la file d’attente et la position actuelles pour continuer sur un autre appareil. La lecture en cours ne change pas.</string>
+    <string name="device_save_changed">La file d’attente ou le titre sélectionné a changé. Fermez cette fenêtre et vérifiez à nouveau.</string>
+    <string name="device_save_action">Enregistrer la file d’attente</string>
+    <string name="device_save_failed">L’enregistrement n’a pas été confirmé. Vérifiez la file d’attente actuelle avant de réessayer.</string>
+    <string name="device_save_done">File d’attente enregistrée : titre %1$d sur %2$d, position %3$s.</string>
+</resources>

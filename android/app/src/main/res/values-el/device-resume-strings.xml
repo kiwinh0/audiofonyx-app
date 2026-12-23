@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_resume_open">Συνέχεια από άλλη συσκευή</string>
+    <string name="device_resume_confirm">Αντιγραφή αυτής της αποθηκευμένης ουράς;</string>
+    <string name="device_resume_saved">Αποθηκευμένη ουρά</string>
+    <string name="device_resume_replace">Αντικαθιστά την ουρά εδώ και την αφήνει σε παύση. Η συσκευή προέλευσης δεν σταματά ούτε αλλάζει.</string>
+    <string name="device_resume_pause">Βάλτε παύση εδώ πριν αντιγράψετε μια ουρά.</string>
+    <string name="device_resume_copy">Αντιγραφή και παύση</string>
+    <string name="device_resume_copied">Η ουρά αντιγράφηκε και είναι σε παύση.</string>
+    <string name="device_resume_changed">Η ουρά δεν αντιγράφηκε. Αν άλλαξε ή δεν είναι πια διαθέσιμη, δείτε την ξανά πριν την αντιγράψετε.</string>
+    <string name="device_resume_empty">Καμία άλλη συσκευή δεν έχει συμβατή αποθηκευμένη ουρά.</string>
+    <string name="device_resume_occurrence">Κομμάτι %1$d από %2$d</string>
+    <string name="device_resume_position">Θέση: %1$s,%2$03d</string>
+</resources>

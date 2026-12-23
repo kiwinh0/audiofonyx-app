@@ -64,7 +64,7 @@ import org.audiofonyx.app.LocalEpisodeProgress
 import org.audiofonyx.app.podcastSpeeds
 import org.audiofonyx.app.speedLabel
 import org.audiofonyx.app.DownloadedLibrary
-import org.audiofonyx.app.discCount
+import org.audiofonyx.app.albumCount
 import org.audiofonyx.app.albumPosition
 import org.audiofonyx.app.albumDiscs
 import org.audiofonyx.app.albumDisc
@@ -1750,7 +1750,7 @@ class AudiofonyxPlaybackService : MediaLibraryService() {
                                 branchFolder(account, root.copy(category = CarCategory.ArtistSongs),
                                     subtitle = org.audiofonyx.app.songCount(tracks.size)),
                                 branchFolder(account, root.copy(category = CarCategory.ArtistAlbums),
-                                    subtitle = discCount(albums.size)),
+                                    subtitle = albumCount(albums.size)),
                             )
                         }
                     }
@@ -1782,7 +1782,7 @@ class AudiofonyxPlaybackService : MediaLibraryService() {
                         subtitle = org.audiofonyx.app.songCount(tracks.size)))
                 }
                 if (albums.size > ARTIST_ALBUM_PREVIEW_SIZE) {
-                    add(branchFolder(account, branch.copy(category = CarCategory.ArtistAlbums), subtitle = uiText(R.string.ui_album_count, albums.size)))
+                    add(branchFolder(account, branch.copy(category = CarCategory.ArtistAlbums), subtitle = albumCount(albums.size)))
                 }
                 albums.take(ARTIST_ALBUM_PREVIEW_SIZE).forEach {
                     add(grouped(scopedFolder(account, ALBUM_PREFIX, it.id, it.name), uiText(R.string.car_albums)))

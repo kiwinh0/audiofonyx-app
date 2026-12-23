@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_save_open">অন্য ডিভাইসের জন্য এই কিউ সেভ করুন</string>
+    <string name="device_save_confirm">এই কিউ সেভ করবেন?</string>
+    <string name="device_save_explain">এখনকার কিউ ও পজিশন সেভ করুন, যাতে অন্য ডিভাইসে সেখান থেকেই শুনতে পারেন। এতে প্লেব্যাকে কোনো প্রভাব পড়ে না।</string>
+    <string name="device_save_changed">কিউ বা বেছে নেওয়া ট্র্যাক বদলে গেছে। এই উইন্ডো বন্ধ করে আবার দেখুন।</string>
+    <string name="device_save_action">কিউ সেভ করুন</string>
+    <string name="device_save_failed">সেভ হয়েছে কি না নিশ্চিত নয়। আবার চেষ্টার আগে এখনকার কিউ দেখে নিন।</string>
+    <string name="device_save_done">কিউ সেভ হয়েছে: %2$dটির মধ্যে ট্র্যাক %1$d, পজিশন %3$s।</string>
+</resources>

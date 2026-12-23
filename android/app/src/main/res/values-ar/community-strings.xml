@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_discover">اكتشاف</string>
+    <string name="community_requests">الطلبات</string>
+    <string name="community_notifications">الإشعارات</string>
+    <string name="community_artists">الفنانون</string>
+    <string name="community_back">العودة إلى الرئيسية</string>
+    <string name="community_catalog_explain">استكشف الكتالوج الخارجي. لا يمكن تشغيل الأغاني من هذه الشاشة.</string>
+    <string name="community_catalog_search">البحث في الكتالوج الخارجي</string>
+    <string name="community_search_action">بحث</string>
+    <string name="community_back_trending">عرض الرائج</string>
+    <string name="community_trending">الرائج</string>
+    <string name="community_results">نتائج %1$s</string>
+    <string name="community_catalog_partial">بعض النتائج غير متاحة حاليًا.</string>
+    <string name="community_catalog_stale">تُعرض نتائج محفوظة سابقًا.</string>
+    <string name="community_catalog_empty">لا توجد نتائج لعرضها.</string>
+    <string name="community_in_library">في مكتبتك</string>
+    <string name="community_request_track">طلب هذه الأغنية</string>
+    <string name="community_find_songs">البحث عن أغانٍ</string>
+    <string name="community_find_albums">البحث عن ألبومات</string>
+    <string name="community_requests_explain">أرسل طلب موسيقى إلى مسؤول الخادم وتابع حالته من هنا.</string>
+    <string name="community_new_request">طلب جديد</string>
+    <string name="community_request_sent">تم إرسال الطلب. لم تُضف الموسيقى إلى مكتبتك بعد.</string>
+    <string name="community_song_title">عنوان الأغنية</string>
+    <string name="community_song_artist">الفنان</string>
+    <string name="community_song_album">الألبوم</string>
+    <string name="community_sending">جارٍ الإرسال…</string>
+    <string name="community_send_request">إرسال الطلب</string>
+    <string name="community_cancel">إلغاء</string>
+    <string name="community_requests_empty">لا توجد لديك طلبات موسيقى بعد.</string>
+    <string name="community_request_fallback">طلب موسيقى</string>
+    <string name="community_request_pending">بانتظار المراجعة</string>
+    <string name="community_request_approved">تمت الموافقة، بانتظار التوفر</string>
+    <string name="community_request_rejected">مرفوض</string>
+    <string name="community_request_unknown">الحالة غير متاحة</string>
+    <string name="community_request_available">متاح في مكتبتك</string>
+    <string name="community_notice_failed">تعذّر إكمال التنزيل</string>
+    <string name="community_notification">إشعار</string>
+    <string name="community_notifications_empty">لا توجد إشعارات.</string>
+    <string name="community_mark_read">تحديد كمقروء</string>
+    <string name="community_open_album">فتح الألبوم</string>
+    <string name="community_more_notifications">المزيد من الإشعارات</string>
+    <string name="community_permission">لا يمكن لهذا الحساب أو لبيانات اعتماد هذا الجهاز الوصول إلى هذه الميزة.</string>
+    <string name="community_connection_lost">تعذّر الوصول إلى خادم AudioFonyx.</string>
+    <string name="community_unavailable">هذه الميزة غير متاحة على خادمك حاليًا.</string>
+    <plurals name="community_unread">
+        <item quantity="zero">%1$d إشعارًا غير مقروء</item>
+        <item quantity="one">%1$d إشعار غير مقروء</item>
+        <item quantity="two">إشعاران غير مقروءين (%1$d)</item>
+        <item quantity="few">%1$d إشعارات غير مقروءة</item>
+        <item quantity="many">%1$d إشعارًا غير مقروء</item>
+        <item quantity="other">%1$d إشعارًا غير مقروء</item>
+    </plurals>
+    <string name="community_back_notifications">العودة إلى الإشعارات</string>
+</resources>

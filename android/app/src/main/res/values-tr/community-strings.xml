@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_discover">Keşfet</string>
+    <string name="community_requests">İstekler</string>
+    <string name="community_notifications">Bildirimler</string>
+    <string name="community_artists">Sanatçılar</string>
+    <string name="community_back">Ana sayfaya dön</string>
+    <string name="community_catalog_explain">Harici kataloğu keşfedin. Bu ekranda şarkı çalınmaz.</string>
+    <string name="community_catalog_search">Harici katalogda ara</string>
+    <string name="community_search_action">Ara</string>
+    <string name="community_back_trending">Gündemdekileri göster</string>
+    <string name="community_trending">Gündemdekiler</string>
+    <string name="community_results">%1$s için sonuçlar</string>
+    <string name="community_catalog_partial">Bazı sonuçlar şu anda kullanılamıyor.</string>
+    <string name="community_catalog_stale">Daha önce kaydedilen sonuçlar gösteriliyor.</string>
+    <string name="community_catalog_empty">Gösterilecek sonuç yok.</string>
+    <string name="community_in_library">Kitaplığınızda</string>
+    <string name="community_request_track">Bu şarkıyı iste</string>
+    <string name="community_find_songs">Şarkı ara</string>
+    <string name="community_find_albums">Albüm ara</string>
+    <string name="community_requests_explain">Sunucu yöneticinize müzik isteği gönderin ve durumunu buradan izleyin.</string>
+    <string name="community_new_request">Yeni istek</string>
+    <string name="community_request_sent">İstek gönderildi. Henüz kitaplığınızda değil.</string>
+    <string name="community_song_title">Şarkı adı</string>
+    <string name="community_song_artist">Sanatçı</string>
+    <string name="community_song_album">Albüm</string>
+    <string name="community_sending">Gönderiliyor…</string>
+    <string name="community_send_request">İstek gönder</string>
+    <string name="community_cancel">İptal</string>
+    <string name="community_requests_empty">Henüz müzik isteğiniz yok.</string>
+    <string name="community_request_fallback">Müzik isteği</string>
+    <string name="community_request_pending">İnceleme bekliyor</string>
+    <string name="community_request_approved">Onaylandı, eklenmesi bekleniyor</string>
+    <string name="community_request_rejected">Reddedildi</string>
+    <string name="community_request_unknown">Durum bilinmiyor</string>
+    <string name="community_request_available">Kitaplığınızda mevcut</string>
+    <string name="community_notice_failed">İndirme tamamlanamadı</string>
+    <string name="community_notification">Bildirim</string>
+    <string name="community_notifications_empty">Bildiriminiz yok.</string>
+    <string name="community_mark_read">Okundu olarak işaretle</string>
+    <string name="community_open_album">Albümü aç</string>
+    <string name="community_more_notifications">Diğer bildirimler</string>
+    <string name="community_permission">Bu hesap veya cihaz kimlik bilgisi bu özelliğe erişemiyor.</string>
+    <string name="community_connection_lost">AudioFonyx sunucunuza ulaşılamadı.</string>
+    <string name="community_unavailable">Bu özellik şu anda sunucunuzda kullanılamıyor.</string>
+    <plurals name="community_unread">
+        <item quantity="one">%1$d okunmamış bildirim</item>
+        <item quantity="other">%1$d okunmamış bildirim</item>
+    </plurals>
+    <string name="community_back_notifications">Bildirimlere dön</string>
+</resources>

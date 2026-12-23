@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_discover">डिस्कवर</string>
+    <string name="community_requests">अनुरोध</string>
+    <string name="community_notifications">सूचनाएँ</string>
+    <string name="community_artists">कलाकार</string>
+    <string name="community_back">होम पर वापस जाएँ</string>
+    <string name="community_catalog_explain">बाहरी कैटलॉग एक्सप्लोर करें। इस स्क्रीन पर ट्रैक नहीं चलते।</string>
+    <string name="community_catalog_search">बाहरी कैटलॉग में खोजें</string>
+    <string name="community_search_action">खोजें</string>
+    <string name="community_back_trending">ट्रेंडिंग दिखाएँ</string>
+    <string name="community_trending">ट्रेंडिंग</string>
+    <string name="community_results">%1$s के नतीजे</string>
+    <string name="community_catalog_partial">कुछ नतीजे अभी उपलब्ध नहीं हैं।</string>
+    <string name="community_catalog_stale">पहले सेव किए गए नतीजे दिख रहे हैं।</string>
+    <string name="community_catalog_empty">दिखाने के लिए कोई नतीजा नहीं है।</string>
+    <string name="community_in_library">आपकी लाइब्रेरी में है</string>
+    <string name="community_request_track">यह गाना माँगें</string>
+    <string name="community_find_songs">गाने खोजें</string>
+    <string name="community_find_albums">एल्बम खोजें</string>
+    <string name="community_requests_explain">अपने सर्वर के एडमिन को संगीत का अनुरोध भेजें और उसकी स्थिति यहाँ देखें।</string>
+    <string name="community_new_request">नया अनुरोध</string>
+    <string name="community_request_sent">अनुरोध भेजा गया। यह अभी आपकी लाइब्रेरी में नहीं है।</string>
+    <string name="community_song_title">गाने का नाम</string>
+    <string name="community_song_artist">कलाकार</string>
+    <string name="community_song_album">एल्बम</string>
+    <string name="community_sending">भेजा जा रहा है…</string>
+    <string name="community_send_request">अनुरोध भेजें</string>
+    <string name="community_cancel">रद्द करें</string>
+    <string name="community_requests_empty">अभी आपका संगीत का कोई अनुरोध नहीं है।</string>
+    <string name="community_request_fallback">संगीत का अनुरोध</string>
+    <string name="community_request_pending">मंज़ूरी का इंतज़ार है</string>
+    <string name="community_request_approved">मंज़ूर, अभी लाइब्रेरी में आना बाकी है</string>
+    <string name="community_request_rejected">नामंज़ूर</string>
+    <string name="community_request_unknown">स्थिति उपलब्ध नहीं</string>
+    <string name="community_request_available">आपकी लाइब्रेरी में उपलब्ध</string>
+    <string name="community_notice_failed">डाउनलोड पूरा नहीं हो सका</string>
+    <string name="community_notification">सूचना</string>
+    <string name="community_notifications_empty">आपकी कोई सूचना नहीं है।</string>
+    <string name="community_mark_read">पढ़ा हुआ मार्क करें</string>
+    <string name="community_open_album">एल्बम खोलें</string>
+    <string name="community_more_notifications">और सूचनाएँ</string>
+    <string name="community_permission">इस अकाउंट या डिवाइस क्रेडेंशियल को इस सुविधा का एक्सेस नहीं है।</string>
+    <string name="community_connection_lost">आपके AudioFonyx सर्वर से कनेक्ट नहीं हो सका।</string>
+    <string name="community_unavailable">यह सुविधा अभी आपके सर्वर पर उपलब्ध नहीं है।</string>
+    <plurals name="community_unread">
+        <item quantity="one">%1$d बिना पढ़ी सूचना</item>
+        <item quantity="other">%1$d बिना पढ़ी सूचनाएँ</item>
+    </plurals>
+    <string name="community_back_notifications">सूचनाओं पर वापस जाएँ</string>
+</resources>

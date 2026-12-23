@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_resume_open">Başka bir cihazdan devam et</string>
+    <string name="device_resume_confirm">Bu kayıtlı sıra kopyalansın mı?</string>
+    <string name="device_resume_saved">Kayıtlı sıra</string>
+    <string name="device_resume_replace">Buradaki sıranın yerini alır ve duraklatılmış olarak kalır. Kaynak cihaz durmaz ve değişmez.</string>
+    <string name="device_resume_pause">Bir sırayı kopyalamadan önce buradaki çalmayı duraklatın.</string>
+    <string name="device_resume_copy">Kopyala ve duraklatılmış bırak</string>
+    <string name="device_resume_copied">Sıra kopyalandı ve duraklatıldı.</string>
+    <string name="device_resume_changed">Sıra kopyalanamadı. Değiştiyse veya artık yoksa kopyalamadan önce yeniden inceleyin.</string>
+    <string name="device_resume_empty">Başka hiçbir cihazda uyumlu bir kayıtlı sıra yok.</string>
+    <string name="device_resume_occurrence">Şarkı %1$d / %2$d</string>
+    <string name="device_resume_position">Konum: %1$s,%2$03d</string>
+</resources>

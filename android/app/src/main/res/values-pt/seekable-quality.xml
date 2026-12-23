@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_seekable_mp3_hint">O MP3 com avanço e retrocesso vale para músicas compatíveis de até 8 minutos. Downloads, podcasts e a reprodução com crossfade usam o original.</string>
+    <string name="ui_seekable_mp3_failed">O áudio convertido está indisponível. Selecione Original nas configurações de som e tente novamente.</string>
+    <string name="ui_seekable_mp3_label">MP3 com avanço · 96 kb/s</string>
+    <string name="ui_seekable_mp3_unsupported">Este servidor não oferece MP3 com avanço e retrocesso no momento.</string>
+</resources>

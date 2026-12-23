@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AudioFonyx</string>
+    <string name="car_remove_queue_item">क्यू से हटाएँ</string>
+    <string name="car_remove_current_queue_item">मौजूदा ट्रैक हटाएँ</string>
+    <string name="car_queue_current_position">अभी चल रहा है · %1$d</string>
+    <string name="car_queue_next_position">इसके बाद · %1$d</string>
+    <string name="car_queue_range">ट्रैक %1$d – %2$d</string>
+    <string name="car_add_favorite">पसंदीदा में जोड़ें</string>
+    <string name="car_remove_favorite">पसंदीदा से हटाएँ</string>
+    <string name="car_recent">हाल के</string>
+    <string name="car_favorites">पसंदीदा</string>
+    <string name="car_downloads">डाउनलोड</string>
+    <string name="car_library">लाइब्रेरी</string>
+    <string name="car_albums">एल्बम</string>
+    <string name="car_songs">गाने</string>
+    <string name="car_unknown_track">बिना नाम का ट्रैक</string>
+    <string name="car_shuffle_off">शफ़ल बंद</string>
+    <string name="car_shuffle_on">शफ़ल चालू</string>
+    <string name="car_repeat_off">रिपीट बंद</string>
+    <string name="car_repeat_all">क्यू रिपीट करें</string>
+    <string name="car_repeat_one">ट्रैक रिपीट करें</string>
+    <string name="car_local_count">%1$d · ऑफ़लाइन</string>
+</resources>

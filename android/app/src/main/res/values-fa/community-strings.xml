@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_discover">کشف</string>
+    <string name="community_requests">درخواست‌ها</string>
+    <string name="community_notifications">اعلان‌ها</string>
+    <string name="community_artists">هنرمندان</string>
+    <string name="community_back">بازگشت به خانه</string>
+    <string name="community_catalog_explain">در کاتالوگ بیرونی بگردید. این صفحه آهنگ پخش نمی‌کند.</string>
+    <string name="community_catalog_search">جستجو در کاتالوگ بیرونی</string>
+    <string name="community_search_action">جستجو</string>
+    <string name="community_back_trending">نمایش داغ‌ترین‌ها</string>
+    <string name="community_trending">داغ‌ترین‌ها</string>
+    <string name="community_results">نتایج %1$s</string>
+    <string name="community_catalog_partial">بعضی نتایج فعلاً در دسترس نیستند.</string>
+    <string name="community_catalog_stale">نتایج ذخیره‌شدهٔ قبلی نمایش داده می‌شوند.</string>
+    <string name="community_catalog_empty">نتیجه‌ای برای نمایش نیست.</string>
+    <string name="community_in_library">در کتابخانهٔ شما</string>
+    <string name="community_request_track">درخواست این آهنگ</string>
+    <string name="community_find_songs">جستجوی آهنگ</string>
+    <string name="community_find_albums">جستجوی آلبوم</string>
+    <string name="community_requests_explain">برای مدیر سرور درخواست موسیقی بفرستید و وضعیتش را اینجا ببینید.</string>
+    <string name="community_new_request">درخواست جدید</string>
+    <string name="community_request_sent">درخواست فرستاده شد. هنوز در کتابخانهٔ شما نیست.</string>
+    <string name="community_song_title">نام آهنگ</string>
+    <string name="community_song_artist">هنرمند</string>
+    <string name="community_song_album">آلبوم</string>
+    <string name="community_sending">در حال ارسال…</string>
+    <string name="community_send_request">ارسال درخواست</string>
+    <string name="community_cancel">لغو</string>
+    <string name="community_requests_empty">هنوز درخواست موسیقی ندارید.</string>
+    <string name="community_request_fallback">درخواست موسیقی</string>
+    <string name="community_request_pending">در انتظار بررسی</string>
+    <string name="community_request_approved">تأیید شد، در انتظار اضافه شدن</string>
+    <string name="community_request_rejected">رد شد</string>
+    <string name="community_request_unknown">وضعیت در دسترس نیست</string>
+    <string name="community_request_available">موجود در کتابخانهٔ شما</string>
+    <string name="community_notice_failed">دانلود کامل نشد</string>
+    <string name="community_notification">اعلان</string>
+    <string name="community_notifications_empty">اعلانی ندارید.</string>
+    <string name="community_mark_read">علامت خوانده‌شده</string>
+    <string name="community_open_album">باز کردن آلبوم</string>
+    <string name="community_more_notifications">اعلان‌های بیشتر</string>
+    <string name="community_permission">این حساب یا اطلاعات ورود دستگاه به این قابلیت دسترسی ندارد.</string>
+    <string name="community_connection_lost">اتصال به سرور AudioFonyx شما برقرار نشد.</string>
+    <string name="community_unavailable">این قابلیت فعلاً در سرور شما در دسترس نیست.</string>
+    <plurals name="community_unread">
+        <item quantity="one">%1$d اعلان خوانده‌نشده</item>
+        <item quantity="other">%1$d اعلان خوانده‌نشده</item>
+    </plurals>
+    <string name="community_back_notifications">بازگشت به اعلان‌ها</string>
+</resources>

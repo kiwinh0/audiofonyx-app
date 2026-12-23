@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_resume_open">Von anderem Gerät fortsetzen</string>
+    <string name="device_resume_confirm">Diese gespeicherte Warteschlange kopieren?</string>
+    <string name="device_resume_saved">Gespeicherte Warteschlange</string>
+    <string name="device_resume_replace">Das ersetzt die Warteschlange hier und lässt sie pausiert. Auf dem anderen Gerät wird nichts gestoppt oder geändert.</string>
+    <string name="device_resume_pause">Pausiere hier die Wiedergabe, bevor du eine Warteschlange kopierst.</string>
+    <string name="device_resume_copy">Kopieren und pausiert lassen</string>
+    <string name="device_resume_copied">Warteschlange kopiert und pausiert.</string>
+    <string name="device_resume_changed">Die Warteschlange konnte nicht kopiert werden. Falls sie sich geändert hat oder nicht mehr verfügbar ist, sieh sie dir vor dem Kopieren noch einmal an.</string>
+    <string name="device_resume_empty">Auf keinem anderen Gerät gibt es eine kompatible gespeicherte Warteschlange.</string>
+    <string name="device_resume_occurrence">Song %1$d von %2$d</string>
+    <string name="device_resume_position">Position: %1$s,%2$03d</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_resume_open">Verdergaan vanaf een ander apparaat</string>
+    <string name="device_resume_confirm">Deze opgeslagen wachtrij kopiëren?</string>
+    <string name="device_resume_saved">Opgeslagen wachtrij</string>
+    <string name="device_resume_replace">Dit vervangt de wachtrij hier en laat hem gepauzeerd. Op het andere apparaat wordt niets gestopt of gewijzigd.</string>
+    <string name="device_resume_pause">Pauzeer het afspelen hier voordat je een wachtrij kopieert.</string>
+    <string name="device_resume_copy">Kopiëren en gepauzeerd laten</string>
+    <string name="device_resume_copied">Wachtrij gekopieerd en gepauzeerd.</string>
+    <string name="device_resume_changed">De wachtrij kon niet worden gekopieerd. Als hij is gewijzigd of niet meer beschikbaar is, bekijk hem dan opnieuw voordat je kopieert.</string>
+    <string name="device_resume_empty">Geen enkel ander apparaat heeft een compatibele opgeslagen wachtrij.</string>
+    <string name="device_resume_occurrence">Nummer %1$d van %2$d</string>
+    <string name="device_resume_position">Positie: %1$s,%2$03d</string>
+</resources>

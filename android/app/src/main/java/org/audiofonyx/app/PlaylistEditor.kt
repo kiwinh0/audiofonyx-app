@@ -75,7 +75,7 @@ internal fun PlaylistLibrary(
     if (playlist != null) {
         TextButton(onClick = { selected = null }) { Text(uiText(R.string.ui_back_to_playlists)) }
         key(revision) {
-            CollectionHeader("LISTA", playlist.name, artwork = { modifier ->
+            CollectionHeader(uiText(R.string.ui_playlist).uppercase(AppUiText.locale()), playlist.name, artwork = { modifier ->
                 AlbumCover(app, account, playlist.id, covers, modifier, CarArtKind.Playlist)
             })
         }

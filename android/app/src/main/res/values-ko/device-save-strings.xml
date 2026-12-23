@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_save_open">다른 기기에서 쓰도록 이 대기열 저장</string>
+    <string name="device_save_confirm">이 대기열을 저장할까요?</string>
+    <string name="device_save_explain">현재 대기열과 재생 위치를 저장해 다른 기기에서 이어 들을 수 있습니다. 지금 재생에는 영향을 주지 않습니다.</string>
+    <string name="device_save_changed">대기열 또는 선택한 곡이 바뀌었습니다. 이 창을 닫고 다시 확인하세요.</string>
+    <string name="device_save_action">대기열 저장</string>
+    <string name="device_save_failed">저장되었는지 확인되지 않았습니다. 다시 시도하기 전에 현재 대기열을 확인하세요.</string>
+    <string name="device_save_done">대기열을 저장했습니다: %2$d곡 중 %1$d번째, 위치 %3$s.</string>
+</resources>

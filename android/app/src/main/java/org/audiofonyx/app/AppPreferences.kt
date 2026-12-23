@@ -80,7 +80,7 @@ internal fun AppSettings(app: AudiofonyxApplication, account: SavedAudioAccount,
     val current by preferences.state.collectAsState()
     val activity = LocalActivity.current
     val currentLanguage = activity?.let(AppLanguage::current) ?: AppLanguage.System
-    val languageLabels = AppLanguage.entries.associateWith { stringResource(it.label) }
+    val languageLabels = AppLanguage.entries.associateWith { it.ownName ?: stringResource(R.string.app_language_system) }
     val themeLabels = mapOf(
         ThemeMode.System to stringResource(R.string.app_language_system),
         ThemeMode.Light to stringResource(R.string.app_theme_light),

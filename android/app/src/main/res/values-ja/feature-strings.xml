@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browse_genre">ジャンル</string>
+    <string name="browse_year">年</string>
+    <string name="browse_sort">並べ替え</string>
+    <string name="browse_sort_library">ライブラリの順番</string>
+    <string name="browse_sort_title">タイトル（A–Z）</string>
+    <string name="browse_sort_year">年の新しい順</string>
+    <string name="browse_sort_track_count">曲の多い順</string>
+    <string name="browse_sort_recent">最近追加した順</string>
+    <string name="browse_sort_duration">長い順</string>
+    <string name="browse_reset">フィルターをクリア</string>
+    <string name="browse_any_genre">すべてのジャンル</string>
+    <string name="browse_any_year">すべての年</string>
+    <string name="browse_close">閉じる</string>
+    <string name="browse_find_filter">項目を探す</string>
+    <string name="browse_no_filters">一致する項目はありません。</string>
+    <string name="browse_no_songs">再生できる曲はありません。</string>
+    <string name="browse_no_filtered_songs">フィルターに一致する曲はありません。</string>
+    <string name="browse_detail_error">このコンテンツを読み込めませんでした。</string>
+    <string name="browse_retry">もう一度試す</string>
+    <string name="browse_detail_loading">詳細を読み込み中…</string>
+    <string name="browse_track_count">曲数：%1$d</string>
+    <string name="browse_compilation">コンピレーション</string>
+    <string name="browse_play_album">アルバムを再生</string>
+    <string name="browse_back_albums">アルバム一覧に戻る</string>
+    <string name="browse_back_album">アルバムに戻る</string>
+    <string name="browse_album_category">アルバム</string>
+    <string name="browse_download_album">アルバムをダウンロード</string>
+    <string name="browse_no_albums">アルバムはありません。</string>
+    <string name="browse_no_filtered_albums">フィルターに一致するアルバムはありません。</string>
+    <string name="browse_albums">アルバム</string>
+    <string name="browse_more_albums">アルバムをもっと見る</string>
+    <string name="browse_loading">ライブラリを読み込み中…</string>
+    <string name="browse_empty">コンテンツはまだありません</string>
+    <string name="browse_more_songs">曲をもっと見る</string>
+    <string name="browse_select_library">ライブラリを選ぶと曲が表示されます。</string>
+    <string name="browse_back_results">検索結果に戻る</string>
+    <string name="browse_no_artists">アーティストはありません。</string>
+    <string name="browse_more_artists">アーティストをもっと見る</string>
+    <string name="browse_back_artist">アーティストに戻る</string>
+    <string name="browse_back_named">%1$sに戻る</string>
+    <string name="browse_back_artists">アーティスト一覧に戻る</string>
+    <string name="browse_artist_category">アーティスト</string>
+    <string name="browse_songs">曲</string>
+    <string name="browse_no_artist_albums">このアーティストのアルバムはライブラリにありません。</string>
+    <string name="browse_no_artist_songs">このアーティストの曲はライブラリにありません。</string>
+    <string name="browse_open_artist">アーティストの詳細を開く</string>
+    <plurals name="browse_loaded_albums">
+        <item quantity="other">アルバム%1$d枚を読み込み済み</item>
+    </plurals>
+    <plurals name="browse_album_count">
+        <item quantity="other">アルバム%1$d枚</item>
+    </plurals>
+    <plurals name="browse_song_count">
+        <item quantity="other">%1$d曲</item>
+    </plurals>
+    <plurals name="browse_item_count">
+        <item quantity="other">%1$d 件</item>
+    </plurals>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_resume_open">从其他设备接着听</string>
+    <string name="device_resume_confirm">要复制此保存的队列吗？</string>
+    <string name="device_resume_saved">保存的队列</string>
+    <string name="device_resume_replace">这会替换此处的队列并保持暂停，不会停止或更改来源设备的播放。</string>
+    <string name="device_resume_pause">复制队列前，请先暂停此处的播放。</string>
+    <string name="device_resume_copy">复制并保持暂停</string>
+    <string name="device_resume_copied">队列已复制，保持暂停。</string>
+    <string name="device_resume_changed">无法复制队列。如果队列已更改或不再可用，请重新查看后再复制。</string>
+    <string name="device_resume_empty">其他设备没有兼容的已保存队列。</string>
+    <string name="device_resume_occurrence">第 %1$d 首，共 %2$d 首</string>
+    <string name="device_resume_position">位置：%1$s.%2$03d</string>
+</resources>

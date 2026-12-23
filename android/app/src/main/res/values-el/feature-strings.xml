@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browse_genre">Είδος</string>
+    <string name="browse_year">Έτος</string>
+    <string name="browse_sort">Ταξινόμηση κατά</string>
+    <string name="browse_sort_library">Σειρά βιβλιοθήκης</string>
+    <string name="browse_sort_title">Τίτλος Α–Ω</string>
+    <string name="browse_sort_year">Πρώτα τα πιο πρόσφατα έτη</string>
+    <string name="browse_sort_track_count">Τα περισσότερα τραγούδια</string>
+    <string name="browse_sort_recent">Προστέθηκαν πρόσφατα</string>
+    <string name="browse_sort_duration">Πρώτα τα μεγαλύτερα</string>
+    <string name="browse_reset">Εκκαθάριση φίλτρων</string>
+    <string name="browse_any_genre">Όλα τα είδη</string>
+    <string name="browse_any_year">Όλα τα έτη</string>
+    <string name="browse_close">Κλείσιμο</string>
+    <string name="browse_find_filter">Βρείτε μια επιλογή</string>
+    <string name="browse_no_filters">Δεν βρέθηκαν επιλογές.</string>
+    <string name="browse_no_songs">Δεν υπάρχουν διαθέσιμα τραγούδια.</string>
+    <string name="browse_no_filtered_songs">Κανένα τραγούδι δεν ταιριάζει με τα φίλτρα.</string>
+    <string name="browse_detail_error">Αυτό το περιεχόμενο δεν φορτώθηκε.</string>
+    <string name="browse_retry">Προσπάθεια ξανά</string>
+    <string name="browse_detail_loading">Φόρτωση λεπτομερειών…</string>
+    <string name="browse_track_count">Τραγούδια: %1$d</string>
+    <string name="browse_compilation">Άλμπουμ συλλογής</string>
+    <string name="browse_play_album">Αναπαραγωγή άλμπουμ</string>
+    <string name="browse_back_albums">Πίσω στα άλμπουμ</string>
+    <string name="browse_back_album">Πίσω στο άλμπουμ</string>
+    <string name="browse_album_category">ΑΛΜΠΟΥΜ</string>
+    <string name="browse_download_album">Λήψη άλμπουμ</string>
+    <string name="browse_no_albums">Δεν υπάρχουν διαθέσιμα άλμπουμ.</string>
+    <string name="browse_no_filtered_albums">Κανένα άλμπουμ δεν ταιριάζει με τα φίλτρα.</string>
+    <string name="browse_albums">Άλμπουμ</string>
+    <string name="browse_more_albums">Περισσότερα άλμπουμ</string>
+    <string name="browse_loading">Φόρτωση βιβλιοθήκης…</string>
+    <string name="browse_empty">Δεν υπάρχει ακόμα περιεχόμενο</string>
+    <string name="browse_more_songs">Περισσότερα τραγούδια</string>
+    <string name="browse_select_library">Επιλέξτε μια βιβλιοθήκη για να δείτε τα τραγούδια της.</string>
+    <string name="browse_back_results">Πίσω στα αποτελέσματα</string>
+    <string name="browse_no_artists">Δεν υπάρχουν διαθέσιμοι καλλιτέχνες.</string>
+    <string name="browse_more_artists">Περισσότεροι καλλιτέχνες</string>
+    <string name="browse_back_artist">Πίσω στον καλλιτέχνη</string>
+    <string name="browse_back_named">Πίσω: %1$s</string>
+    <string name="browse_back_artists">Πίσω στους καλλιτέχνες</string>
+    <string name="browse_artist_category">ΚΑΛΛΙΤΕΧΝΗΣ</string>
+    <string name="browse_songs">Τραγούδια</string>
+    <string name="browse_no_artist_albums">Δεν υπάρχουν άλμπουμ αυτού του καλλιτέχνη στη βιβλιοθήκη.</string>
+    <string name="browse_no_artist_songs">Δεν υπάρχουν τραγούδια αυτού του καλλιτέχνη στη βιβλιοθήκη.</string>
+    <string name="browse_open_artist">Άνοιγμα σελίδας καλλιτέχνη</string>
+    <plurals name="browse_loaded_albums">
+        <item quantity="one">Φορτώθηκε %1$d άλμπουμ</item>
+        <item quantity="other">Φορτώθηκαν %1$d άλμπουμ</item>
+    </plurals>
+    <plurals name="browse_album_count">
+        <item quantity="one">%1$d άλμπουμ</item>
+        <item quantity="other">%1$d άλμπουμ</item>
+    </plurals>
+    <plurals name="browse_song_count">
+        <item quantity="one">%1$d τραγούδι</item>
+        <item quantity="other">%1$d τραγούδια</item>
+    </plurals>
+    <plurals name="browse_item_count">
+        <item quantity="one">%1$d στοιχείο</item>
+        <item quantity="other">%1$d στοιχεία</item>
+    </plurals>
+</resources>

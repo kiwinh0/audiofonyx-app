@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_save_open">حفظ هذه القائمة للأجهزة الأخرى</string>
+    <string name="device_save_confirm">حفظ قائمة الانتظار هذه؟</string>
+    <string name="device_save_explain">احفظ قائمة الانتظار الحالية وموضعها لتتابع على جهاز آخر. لا يبدأ ذلك التشغيل ولا يوقفه ولا يغيّره.</string>
+    <string name="device_save_changed">تغيّرت قائمة الانتظار أو الأغنية المحددة. أغلق هذه النافذة وراجعها مرة أخرى.</string>
+    <string name="device_save_action">حفظ قائمة الانتظار</string>
+    <string name="device_save_failed">لم يتأكد الحفظ. راجع قائمة الانتظار الحالية قبل المحاولة مرة أخرى.</string>
+    <string name="device_save_done">تم حفظ قائمة الانتظار: الأغنية %1$d من %2$d، الموضع %3$s.</string>
+</resources>
