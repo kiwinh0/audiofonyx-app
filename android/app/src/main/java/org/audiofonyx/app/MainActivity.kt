@@ -329,6 +329,7 @@ class MainActivity : ComponentActivity() {
         val token = SessionToken(this, ComponentName(this, AudiofonyxPlaybackService::class.java))
         val future = MediaController.Builder(this, token)
             .setListener(object : MediaController.Listener {
+                @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
                 override fun onError(controller: MediaController, sessionError: SessionError) {
                     android.widget.Toast.makeText(this@MainActivity, sessionError.message, android.widget.Toast.LENGTH_LONG).show()
                 }
