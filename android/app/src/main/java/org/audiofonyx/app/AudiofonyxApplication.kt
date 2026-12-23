@@ -12,11 +12,15 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -44,7 +48,11 @@ import org.audiofonyx.app.playback.ListenOutbox
 import org.audiofonyx.app.playback.PendingListen
 import org.audiofonyx.app.playback.OfflineDownloads
 import org.audiofonyx.app.playback.copyAudio
+import org.audiofonyx.app.playback.isTrackMediaId
+import org.audiofonyx.app.playback.networkChanges
 import org.audiofonyx.app.playback.owns
+import org.audiofonyx.app.playback.trackIdFromMediaId
+import org.audiofonyx.app.playback.trackMediaId
 import org.audiofonyx.app.playback.voiceResults
 import org.audiofonyx.app.playback.PreparedStreamRegistry
 import org.audiofonyx.app.playback.PlaybackResumeStore
@@ -58,6 +66,7 @@ import org.audiofonyx.core.FfiAudiofonyxCatalog
 import org.audiofonyx.core.FfiMusicPlaylist
 import org.audiofonyx.core.FfiPlaylistCreation
 import org.audiofonyx.core.FfiPlaylistPermissions
+import org.audiofonyx.core.FfiProvider
 import org.audiofonyx.core.FfiPlaylistEntries
 import org.audiofonyx.core.FfiPlaylistEntry
 import org.audiofonyx.core.FfiMusicEntry
@@ -129,6 +138,10 @@ class AudiofonyxApplication : Application() {
     private val listenSync = Mutex()
     private val listenScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
+    /** Finishes an account change even if the screen that asked for it is recreated. */
+    internal suspend fun <T> detached(work: suspend AudiofonyxApplication.() -> T): T =
+        listenScope.async { work() }.await()
+
     override fun onCreate() {
         super.onCreate()
         AppUiText.initialize(this)
@@ -136,6 +149,31 @@ class AudiofonyxApplication : Application() {
             while (isActive) {
                 delay(30_000)
                 state().account?.let { account -> flushListens(account) }
+            }
+        }
+        listenScope.launch {
+            connection.map { it.offlineOnly }.distinctUntilChanged().collectLatest { offline ->
+                if (offline) reconnectWhenPossible()
+            }
+        }
+    }
+
+    private suspend fun reconnectWhenPossible() {
+        val connectivity = getSystemService(ConnectivityManager::class.java) ?: return
+        connectivity.networkChanges().map { activeNetwork() }.distinctUntilChanged().collectLatest { network ->
+            if (network == null) return@collectLatest
+            for (wait in generateSequence(RECONNECT_FIRST_MS) { minOf(it * 5, RECONNECT_LONGEST_MS) }) {
+                delay(wait)
+                try {
+                    if (!reconnectSavedAccount(force = true).offlineOnly) return@collectLatest
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (_: PrivateNetworkConsentRequired) {
+                    // Only the user can continue; asking again would not change that.
+                    return@collectLatest
+                } catch (_: Exception) {
+                    if (!state().offlineOnly) return@collectLatest
+                }
             }
         }
     }
@@ -192,7 +230,15 @@ class AudiofonyxApplication : Application() {
         stateRef.value = state
         if (!state.offlineOnly && (previous.offlineOnly || previous.account != state.account)) {
             state.account?.let { account -> listenScope.launch { flushListens(account) } }
+            resumeDownloads()
         }
+    }
+
+    internal fun resumeDownloads() {
+        val current = state()
+        val account = current.account ?: return
+        if (current.offlineOnly || !hasPrivateConsent(account.endpoint)) return
+        listenScope.launch { runCatching { downloads.resumeInterrupted(account) } }
     }
 
     suspend fun ensureConnected() {
@@ -209,14 +255,51 @@ class AudiofonyxApplication : Application() {
     private fun activeNetwork(): Network? =
         getSystemService(ConnectivityManager::class.java)?.activeNetwork
 
+    private val consentRequests = MutableStateFlow<PrivateNetworkConsentRequired?>(null)
+    /** Set when the open account needs the user to trust the current network again. */
+    internal val consentRequest = consentRequests.asStateFlow()
+    @Volatile private var declinedConsent: Pair<String, Network>? = null
+
+    /** After a refusal, covers and lists that keep failing must not ask again until the app is reopened. */
+    internal fun closeConsentRequest(declined: Pair<String, Network>?) {
+        declinedConsent = declined
+        consentRequests.value = null
+    }
+    internal fun allowConsentRequest() { declinedConsent = null }
+
+    private fun hasPrivateConsent(endpoint: String): Boolean =
+        !endpoint.startsWith("http://") || activeNetwork()?.let { it == privateNetworkConsent[endpoint] } == true
+
     private fun requirePrivateConsent(endpoint: String): Network? {
         if (!endpoint.startsWith("http://")) return null
         val network = activeNetwork()
         if (network == null || privateNetworkConsent[endpoint] != network) {
             privateNetworkConsent.remove(endpoint)
-            throw PrivateNetworkConsentRequired(endpoint, network)
+            val required = PrivateNetworkConsentRequired(endpoint, network)
+            if (network != null && state().account?.endpoint == endpoint && declinedConsent != endpoint to network) {
+                consentRequests.value = required
+            }
+            throw required
         }
         return network
+    }
+
+    /** A stream opened on the previous network fails without saying why. */
+    internal fun askForConsentIfMissing() {
+        state().takeUnless { it.offlineOnly }?.account?.let { runCatching { requirePrivateConsent(it.endpoint) } }
+    }
+
+    /** Whether a media button can lead to playback without opening the app. */
+    internal fun canStartPlayback(): Boolean {
+        val current = state()
+        val account = current.account ?: lastSavedAccount() ?: return false
+        val offline = current.offlineOnly || !hasPlaybackNetwork()
+        if (!offline && !hasPrivateConsent(account.endpoint)) {
+            // Without an open account the server has to be asked first, and that needs consent.
+            return current.account != null && savedPlayback(account, downloadedOnly = true) != null
+        }
+        if (savedPlayback(account, downloadedOnly = offline) != null) return true
+        return offline && playbackResume.load(account) == null && downloadFiles.hasTracks(account)
     }
 
     private fun openAccountMessage(error: Exception): String = when (error) {
@@ -335,12 +418,13 @@ class AudiofonyxApplication : Application() {
         withContext(Dispatchers.IO) {
             retryCredentialCleanup()
             val active = state()
-            if (!force && active.account != null) return@withContext active
+            if (active.account != null && (!force || !active.offlineOnly)) return@withContext active
             val accounts = readAccounts()
             val account = active.account ?: preferredAccount(accounts)
                 ?: return@withContext AudioConnectionState(availableAccounts = accounts, message = uiText(R.string.ui_browse_connect_server_hint))
                     .also(::publishConnection)
             if (!hasPlaybackNetwork()) {
+                if (active.offlineOnly) return@withContext active
                 val next = offlineState(account, accounts) ?: AudioConnectionState(
                     availableAccounts = accounts,
                     message = openAccountMessage(OfflineMediaUnavailable()),
@@ -348,11 +432,14 @@ class AudiofonyxApplication : Application() {
                 publishConnection(next)
                 return@withContext next
             }
-            val secret: SecretBytes = credentials.retrieve(account.credentialReference)
-                ?: return@withContext AudioConnectionState(
+            val secret: SecretBytes = credentials.retrieve(account.credentialReference) ?: run {
+                SharedPlayerRegistry.clearQueue()
+                clearCatalogs()
+                return@withContext AudioConnectionState(
                     availableAccounts = accounts,
                     message = uiText(R.string.ui_browse_secure_credential_missing),
                 ).also(::publishConnection)
+            }
             val token = secret.copy()
             try {
                 core.activateAccount(account.serverId, account.accountId)
@@ -360,10 +447,17 @@ class AudiofonyxApplication : Application() {
             } catch (cancelled: kotlinx.coroutines.CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
+                // A failed attempt changes nothing for whoever is listening to downloads,
+                // unless the server says that this account is no longer theirs.
+                if (active.offlineOnly && error !is CoreException.InvalidCredentialInput &&
+                    error !is CoreException.WrongAccountScope) {
+                    if (error is CoreException.ServerUnreachable) return@withContext active
+                    throw error
+                }
+                SharedPlayerRegistry.clearQueue()
                 clearCatalogs()
                 if (error is CoreException.ServerUnreachable) {
                     offlineState(account, accounts)?.let {
-                        if (state().account != account || !state().offlineOnly) SharedPlayerRegistry.clearQueue()
                         publishConnection(it)
                         return@withContext it
                     }
@@ -887,11 +981,16 @@ class AudiofonyxApplication : Application() {
     private val favoriteChanges = MutableStateFlow(0)
     internal val favoriteRevision = favoriteChanges.asStateFlow()
 
-    internal suspend fun trackFavorite(account: SavedAudioAccount, track: FfiTrack): Boolean =
-        operationLock.withLock {
-            check(state().account == account && !state().offlineOnly && account.owns(track))
-            audioFonyxCatalog(account).favoriteTracks().any { it.id == track.id && account.owns(it) }
+    internal suspend fun trackFavorite(account: SavedAudioAccount, track: FfiTrack): Boolean {
+        check(account.owns(track))
+        while (true) {
+            val revision = favoriteRevision.value
+            val favorites = audioFonyxCatalog(account).favoriteTracks()
+            check(state().account == account && !state().offlineOnly)
+            // A change made meanwhile may be missing from this answer.
+            if (revision == favoriteRevision.value) return favorites.any { it.id == track.id && account.owns(it) }
         }
+    }
 
     internal suspend fun setTrackFavorite(account: SavedAudioAccount, track: FfiTrack, favorite: Boolean) =
         operationLock.withLock {
@@ -903,10 +1002,8 @@ class AudiofonyxApplication : Application() {
             favoriteChanges.update { it + 1 }
         }
 
-    internal fun stableMediaId(track: FfiTrack): String {
-        val identity = "${track.serverId}\u0000${track.accountId}\u0000${track.provider}\u0000${track.id}"
-        return "audiofonyx:track:${UUID.nameUUIDFromBytes(identity.toByteArray())}"
-    }
+    internal fun stableMediaId(track: FfiTrack): String =
+        trackMediaId(track.serverId, track.accountId, track.provider.toString(), track.id)
 
     fun mediaIdFor(track: FfiTrack): String {
         val mediaId = stableMediaId(track)
@@ -915,6 +1012,21 @@ class AudiofonyxApplication : Application() {
     }
 
     fun trackForMediaId(mediaId: String): FfiTrack? = tracksByMediaId[mediaId]
+
+    /** Like [trackForMediaId], but also finds tracks this process has not listed yet. */
+    internal suspend fun findTrack(mediaId: String): FfiTrack? {
+        trackForMediaId(mediaId)?.let { return it }
+        if (!isTrackMediaId(mediaId)) return null
+        ensureConnected()
+        val account = state().account ?: return null
+        val track = downloadedIndex.load(account).tracks.firstOrNull { stableMediaId(it) == mediaId }
+            ?: trackIdFromMediaId(mediaId)?.takeUnless { state().offlineOnly }?.let { id ->
+                // Another account's ID must not be asked to this server.
+                if (trackMediaId(account.serverId, account.accountId, FfiProvider.AUDIOFONYX.toString(), id) != mediaId) null
+                else deviceQueueTrack(account, id)
+            }
+        return track?.takeIf { state().account == account && account.owns(it) }?.also(::mediaIdFor)
+    }
 
     fun replaceRustQueue(tracks: List<FfiTrack>, currentIndex: Int) {
         val index = if (tracks.isEmpty()) 0 else currentIndex.coerceIn(tracks.indices)
@@ -1062,7 +1174,8 @@ class AudiofonyxApplication : Application() {
     private suspend fun flushListens(account: SavedAudioAccount, legacyEventId: String? = null, legacyTrack: FfiTrack? = null) {
         listenSync.withLock {
             try {
-                if (!hasPlaybackNetwork()) return
+                // In the background: never ask to trust a network from here.
+                if (!hasPlaybackNetwork() || !hasPrivateConsent(account.endpoint)) return
                 val catalog = audioFonyxCatalog(account)
                 val events = listenOutbox.current(account)
                 if (events.isEmpty()) return
@@ -1370,6 +1483,8 @@ class AudiofonyxApplication : Application() {
     }
 
     private companion object {
+        const val RECONNECT_FIRST_MS = 3_000L
+        const val RECONNECT_LONGEST_MS = 600_000L
         const val MAX_VOICE_TRACKS = 600
         const val SMART_FAVORITE_LIMIT = 500
         const val PREFERENCES = "audiofonyx.account-metadata.v2"

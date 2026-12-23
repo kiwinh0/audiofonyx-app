@@ -16,6 +16,8 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -61,6 +63,14 @@ internal data class MusicRequestDraft(
     val artist: String = "",
     val album: String = "",
     val duration: ULong = 0uL,
+)
+
+internal val MusicRequestDraftSaver = listSaver<MusicRequestDraft?, String>(
+    // An empty list would not be saved, and a closed form would open again.
+    save = { draft -> draft?.let { listOf(it.title, it.artist, it.album, it.duration.toString()) } ?: listOf("") },
+    restore = { saved ->
+        if (saved.size < 4) null else MusicRequestDraft(saved[0], saved[1], saved[2], saved[3].toULong())
+    },
 )
 
 @Composable
@@ -229,7 +239,7 @@ private fun NativeDiscovery(
 private fun NativeMusicRequests(
     app: AudiofonyxApplication, account: SavedAudioAccount, initial: MusicRequestDraft?,
 ) {
-    var draft by remember(initial) { mutableStateOf(initial) }
+    var draft by rememberSaveable(initial, stateSaver = MusicRequestDraftSaver) { mutableStateOf(initial) }
     var requests by remember { mutableStateOf<List<FfiAudiofonyxMusicRequest>?>(null) }
     var failure by remember { mutableStateOf<Exception?>(null) }
     var submitFailure by remember { mutableStateOf<Exception?>(null) }

@@ -40,6 +40,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.key
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedSecureTextField
@@ -193,6 +194,17 @@ class MainActivity : ComponentActivity() {
                         latest.offlineOnly == accountState.offlineOnly &&
                         latest.refreshRevision > accountState.refreshRevision
                     ) accountState = latest
+                    // The app reconnects by itself, and an account change outlives the screen.
+                    else if (!restoring && !accountState.busy && !latest.busy &&
+                        (latest.account != accountState.account || latest.offlineOnly != accountState.offlineOnly)
+                    ) accountState = latest
+                }
+                val consentRequest by app.consentRequest.collectAsState()
+                LaunchedEffect(consentRequest, restoring, accountState.busy) {
+                    val required = consentRequest
+                    if (required != null && !restoring && !accountState.busy) {
+                        promptPrivateNetwork(app, required, app.state().account?.accountId)
+                    }
                 }
                 if (restoring) OpeningLibrary() else AudiofonyxHome(
                     state = playbackState,
@@ -228,17 +240,17 @@ class MainActivity : ComponentActivity() {
                 )
                 privateConsent?.let { consent ->
                     AlertDialog(
-                        onDismissRequest = { privateConsent = null },
+                        onDismissRequest = { closeConsent(consent, declined = true) },
                         title = { Text(stringResource(R.string.connect_confirm_private)) },
                         text = { Text(uiText(R.string.ui_browse_private_consent_detail, consent.account.displayName, consent.account.endpoint)) },
                         confirmButton = {
                             TextButton(onClick = {
-                                privateConsent = null
+                                closeConsent(consent, declined = false)
                                 selectAccount(consent.account.accountId, consent.network)
                             }) { Text(uiText(R.string.ui_browse_trust_and_connect)) }
                         },
                         dismissButton = {
-                            TextButton(onClick = { privateConsent = null }) { Text(uiText(R.string.ui_cancel)) }
+                            TextButton(onClick = { closeConsent(consent, declined = true) }) { Text(uiText(R.string.ui_cancel)) }
                         },
                     )
                 }
@@ -277,6 +289,8 @@ class MainActivity : ComponentActivity() {
             val app = application as AudiofonyxApplication
             val current = app.state()
             if (current.account != null && current.account != accountState.account) accountState = current
+            app.allowConsentRequest()
+            app.resumeDownloads()
         }
         if (!restoreStarted) {
             restoreStarted = true
@@ -332,7 +346,7 @@ class MainActivity : ComponentActivity() {
         accountState = accountState.copy(busy = true, message = getString(R.string.connect_app))
         lifecycleScope.launch {
             accountState = try {
-                app.signInAudioFonyx(endpoint, alias, token, saved, privateHttpConfirmed, changeAddress)
+                app.detached { signInAudioFonyx(endpoint, alias, token, saved, privateHttpConfirmed, changeAddress) }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: AccountIdentityMismatch) {
@@ -354,10 +368,18 @@ class MainActivity : ComponentActivity() {
             accountState = accountState.copy(busy = true, message = uiText(R.string.ui_browse_loading_library))
             accountState = try {
                 (application as AudiofonyxApplication).selectLibrary(libraryId)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
             } catch (_: Exception) {
                 accountState.copy(busy = false, message = uiText(R.string.ui_browse_library_load_failed))
             }
         }
+    }
+
+    private fun closeConsent(consent: PrivateConsent, declined: Boolean) {
+        privateConsent = null
+        (application as AudiofonyxApplication)
+            .closeConsentRequest(if (declined) consent.account.endpoint to consent.network else null)
     }
 
     private fun promptPrivateNetwork(
@@ -382,8 +404,9 @@ class MainActivity : ComponentActivity() {
                 promptPrivateNetwork(app, required)
                 app.state().copy(busy = false)
             } catch (_: Exception) {
-                AudioConnectionState(
+                app.state().copy(
                     availableAccounts = runCatching { app.savedAccounts() }.getOrDefault(emptyList()),
+                    busy = false,
                     message = app.state().message ?: uiText(R.string.ui_browse_saved_account_restore_failed),
                 )
             } finally {
@@ -397,7 +420,7 @@ class MainActivity : ComponentActivity() {
             val app = application as AudiofonyxApplication
             accountState = accountState.copy(busy = true, message = uiText(R.string.ui_browse_switching_account))
             accountState = try {
-                app.selectSavedAccount(accountId, confirmedNetwork)
+                app.detached { selectSavedAccount(accountId, confirmedNetwork) }
             } catch (cancelled: kotlinx.coroutines.CancellationException) {
                 throw cancelled
             } catch (required: PrivateNetworkConsentRequired) {
@@ -414,7 +437,7 @@ class MainActivity : ComponentActivity() {
             val app = application as AudiofonyxApplication
             accountState = accountState.copy(busy = true)
             accountState = try {
-                app.change()
+                app.detached(change)
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
@@ -428,6 +451,8 @@ class MainActivity : ComponentActivity() {
             accountState = accountState.copy(busy = true, message = uiText(R.string.ui_browse_syncing_library))
             accountState = try {
                 (application as AudiofonyxApplication).refreshLibrary()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
             } catch (_: Exception) {
                 accountState.copy(busy = false, message = uiText(R.string.ui_browse_sync_library_failed))
             }
@@ -621,6 +646,11 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+private val MusicEntrySaver = listSaver<FfiMusicEntry?, String>(
+    save = { entry -> entry?.let { listOf(it.id, it.name) }.orEmpty() },
+    restore = { (id, name) -> FfiMusicEntry(id, name) },
+)
+
 @Composable
 private fun AudiofonyxHome(
     state: PlaybackUiState,
@@ -663,17 +693,26 @@ private fun AudiofonyxHome(
     var checkRequested by remember { mutableStateOf(false) }
     var serverName by rememberSaveable { mutableStateOf("") }
     val password = remember(accountState.account?.accountId) { TextFieldState() }
-    var showAddAccount by remember { mutableStateOf(false) }
+    var showAddAccount by rememberSaveable { mutableStateOf(false) }
     var destination by rememberSaveable(accountState.account?.credentialReference) { mutableStateOf(HomeDestination.Home) }
-    var selectedAlbum by remember(accountState.account?.credentialReference, accountState.selectedLibraryId, accountState.offlineOnly) {
+    var selectedAlbum by rememberSaveable(accountState.account?.credentialReference, accountState.selectedLibraryId,
+        accountState.offlineOnly, stateSaver = MusicEntrySaver) {
         mutableStateOf<FfiMusicEntry?>(null)
     }
-    var collection by remember(accountState.account?.accountId, accountState.offlineOnly) {
+    var collection by rememberSaveable(accountState.account?.accountId, accountState.offlineOnly) {
         mutableStateOf(if (accountState.offlineOnly) LibrarySection.Downloads else LibrarySection.Albums)
     }
-    var selectedMix by remember(accountState.account, accountState.offlineOnly) { mutableStateOf<SmartList?>(null) }
-    var selectedArtist by remember(accountState.account) { mutableStateOf<FfiMusicEntry?>(null) }
-    var favoriteView by remember(accountState.account) { mutableStateOf(FavoriteView.Tracks) }
+    // The state can come back in a new process that starts in the other mode.
+    var sectionOffline by rememberSaveable { mutableStateOf(accountState.offlineOnly) }
+    LaunchedEffect(accountState.offlineOnly) {
+        if (sectionOffline != accountState.offlineOnly) {
+            sectionOffline = accountState.offlineOnly
+            collection = if (accountState.offlineOnly) LibrarySection.Downloads else LibrarySection.Albums
+        }
+    }
+    var selectedMix by rememberSaveable(accountState.account, accountState.offlineOnly) { mutableStateOf<SmartList?>(null) }
+    var selectedArtist by rememberSaveable(accountState.account, stateSaver = MusicEntrySaver) { mutableStateOf<FfiMusicEntry?>(null) }
+    var favoriteView by rememberSaveable(accountState.account) { mutableStateOf(FavoriteView.Tracks) }
 
     fun openSection(section: LibrarySection, album: FfiMusicEntry? = null, mix: SmartList? = null) {
         selectedMix = mix
@@ -682,26 +721,29 @@ private fun AudiofonyxHome(
         collection = section
         destination = HomeDestination.Library
     }
-    var communityPage by remember(accountState.account, accountState.offlineOnly) { mutableStateOf<CommunityPage?>(null) }
-    var communityDraft by remember(accountState.account, accountState.offlineOnly) { mutableStateOf<MusicRequestDraft?>(null) }
-    var notificationAlbum by remember(accountState.account, accountState.offlineOnly) { mutableStateOf(false) }
+    var communityPage by rememberSaveable(accountState.account, accountState.offlineOnly) { mutableStateOf<CommunityPage?>(null) }
+    var communityDraft by rememberSaveable(accountState.account, accountState.offlineOnly, stateSaver = MusicRequestDraftSaver) { mutableStateOf<MusicRequestDraft?>(null) }
+    var notificationAlbum by rememberSaveable(accountState.account, accountState.offlineOnly) { mutableStateOf(false) }
     fun closeCommunity() {
         communityPage = if (communityPage == CommunityPage.Requests && communityDraft != null) CommunityPage.Discover else null
         communityDraft = null
     }
     val searchSession = remember(accountState.account, accountState.selectedLibraryId, accountState.offlineOnly) { SearchSession() }
     var showServerHelp by remember { mutableStateOf(false) }
-    LaunchedEffect(accountState.account?.credentialReference) {
-        if (accountState.account != null) showAddAccount = false
+    val signedIn = accountState.account?.credentialReference
+    var lastSignedIn by rememberSaveable { mutableStateOf(signedIn) }
+    LaunchedEffect(signedIn) {
+        if (signedIn != null && signedIn != lastSignedIn) showAddAccount = false
+        lastSignedIn = signedIn
     }
     val hasAccounts = accountState.account != null || accountState.availableAccounts.isNotEmpty()
     val showConnection = !hasAccounts || showAddAccount
-    var target by remember { mutableStateOf<SavedAudioAccount?>(null) }
-    val savedTarget = target
-    var editingAddress by remember { mutableStateOf(false) }
+    var target by rememberSaveable { mutableStateOf<String?>(null) }
+    val savedTarget = accountState.availableAccounts.firstOrNull { it.credentialReference == target }
+    var editingAddress by rememberSaveable { mutableStateOf(false) }
     var confirmAddressChange by remember { mutableStateOf(false) }
-    LaunchedEffect(accountState.availableAccounts, savedTarget) {
-        if (savedTarget != null && accountState.availableAccounts.none { it.credentialReference == savedTarget.credentialReference }) {
+    LaunchedEffect(target, savedTarget) {
+        if (target != null && savedTarget == null) {
             showAddAccount = false
             target = null
         }
@@ -719,7 +761,7 @@ private fun AudiofonyxHome(
         showAddAccount = true
     }
     val reconnect: (SavedAudioAccount, Boolean) -> Unit = { saved, changeAddress ->
-        target = saved
+        target = saved.credentialReference
         editingAddress = changeAddress
         confirmAddressChange = false
         endpoint = saved.endpoint

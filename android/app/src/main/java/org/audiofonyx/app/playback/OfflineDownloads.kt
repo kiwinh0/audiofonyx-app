@@ -118,11 +118,22 @@ internal class OfflineDownloads(
         tracks.forEach { start(account, it) }
     }
 
+    /** Continues what was cut off by losing the process or the connection, not what the user paused. */
+    fun resumeInterrupted(account: SavedAudioAccount) {
+        files.inventory(account).pending
+            .filterNot { pausedMarker(account, it).exists() }
+            .forEach { start(account, it) }
+    }
+
+    private fun pausedMarker(account: SavedAudioAccount, track: FfiTrack) =
+        File(files.trackDirectory(account, track), "audio.paused")
+
     @Synchronized
     fun start(account: SavedAudioAccount, track: FfiTrack) {
         if (!isActiveAccount(account) || !account.owns(track)) return
         val key = key(account, track)
         if (account.accountId in clearingAccounts || key in jobs || key in removing) return
+        pausedMarker(account, track).delete()
         tracks[key] = track
         update(key, DownloadStatus.Queued)
         val job = scope.launch(start = CoroutineStart.LAZY) {
@@ -192,7 +203,9 @@ internal class OfflineDownloads(
 
     @Synchronized
     fun cancel(account: SavedAudioAccount, track: FfiTrack) {
-        jobs[key(account, track)]?.cancel()
+        val job = jobs[key(account, track)] ?: return
+        runCatching { pausedMarker(account, track).createNewFile() }
+        job.cancel()
     }
 
     suspend fun remove(account: SavedAudioAccount, track: FfiTrack) {
