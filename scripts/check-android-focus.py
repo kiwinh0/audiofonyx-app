@@ -59,7 +59,10 @@ def verify():
     if app is None:
         issues.append("Android application declaration missing.")
     else:
-        require(app.get(A + "label") == "@string/app_name", "Android manifest does not use the app label resource.")
+        # The label is a placeholder so that -PphoneTest can rename its debug app.
+        require(app.get(A + "label") == "${appLabel}"
+                and 'manifestPlaceholders["appLabel"] = "@string/app_name"' in gradle,
+                "Android manifest does not use the app label resource.")
         require(any(node.get(A + "name") == "com.google.android.gms.car.application"
                     and node.get(A + "resource") == "@xml/automotive_app_desc"
                     for node in app.findall("meta-data")), "Android Auto descriptor reference missing.")

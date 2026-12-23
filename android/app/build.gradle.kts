@@ -17,10 +17,20 @@ android {
         targetSdk = 36
         versionCode = 44
         versionName = "0.1.0-dev.44"
+        manifestPlaceholders["appLabel"] = "@string/app_name"
 
         ndk {
             // Ship only the ABIs built by scripts/build-android-native.sh.
             abiFilters.addAll(listOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64"))
+        }
+    }
+
+    // -PphoneTest builds a separate app that can live next to a normal install
+    // on a personal phone without touching its data.
+    if (providers.gradleProperty("phoneTest").isPresent) {
+        buildTypes.getByName("debug") {
+            applicationIdSuffix = ".dev"
+            manifestPlaceholders["appLabel"] = "AudioFonyx Dev"
         }
     }
 

@@ -28,3 +28,13 @@ cd android
 ```
 
 The standard output is `android/app/build/outputs/apk/debug/app-debug.apk` relative to the repository root. Building and installing an APK are separate from validating login, playback and Android Auto. Protect the existing signing identity for upgrades: a debug build signed with a different key should not be installed by uninstalling the user's current app. Never store signing material in the repository.
+
+## Test on a personal phone
+
+Add `-PphoneTest` to build a separate debug app, `org.audiofonyx.app.dev`, labelled AudioFonyx Dev. It installs next to a normal AudioFonyx install and shares no data with it.
+
+```sh
+./gradlew :app:assembleDebug -PphoneTest
+```
+
+It writes to the same `app-debug.apk` path as a normal debug build, so rebuild with the flag before installing on the phone.
