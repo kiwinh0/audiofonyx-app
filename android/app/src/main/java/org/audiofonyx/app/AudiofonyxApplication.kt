@@ -846,7 +846,9 @@ class AudiofonyxApplication : Application() {
         if (state().account != account) return null
         val revision = if (kind == CarArtKind.Playlist) playlistRevision.value else 0
         val offline = cacheOnly || state().offlineOnly
-        val bytes = artworkCache.load(account, "$kind:$revision:$id", offline, null, false) {
+        // Downloads only know the artist's name, so the cache links it to the picture.
+        val portrait = artistName.takeIf { kind == CarArtKind.Artist }
+        val bytes = artworkCache.load(account, "$kind:$revision:$id", offline, portrait, false) {
             if (state().account != account || state().offlineOnly) null else fetchArtwork(account, kind, id)
         }
         if (state().account != account) return null
@@ -872,7 +874,12 @@ class AudiofonyxApplication : Application() {
                     ?: return null
                 catalog.cover(track)
             }
-            CarArtKind.Artist -> return null
+            CarArtKind.Artist -> {
+                // The server has no artist photos: like the web, show the cover of one of their records.
+                val track = catalog.artistTracks(id, 0u, 50u).firstOrNull { account.owns(it) && it.hasCover }
+                    ?: return null
+                catalog.cover(track)
+            }
         }.toNativeRequest(rejectRedirects = true, trustedNetwork = requirePrivateConsent(account.endpoint))
         return try {
             coverRequests.withPermit { withContext(Dispatchers.IO) { request.readBoundedArtwork() } }

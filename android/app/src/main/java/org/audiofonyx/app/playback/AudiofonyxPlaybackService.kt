@@ -1497,6 +1497,7 @@ class AudiofonyxPlaybackService : MediaLibraryService() {
             .setMediaId("$SMART_LIST_PREFIX${account.accountId}:${list.id}")
             .setMediaMetadata(MediaMetadata.Builder()
                 .setTitle(list.title)
+                .setArtworkUri(resourceIcon(R.drawable.ic_shuffle))
                 .setIsBrowsable(false)
                 .setIsPlayable(true)
                 .build())
@@ -1563,6 +1564,7 @@ class AudiofonyxPlaybackService : MediaLibraryService() {
                     val subtitle = author?.takeIf { it.isNotBlank() && it != title }
                     folder.buildUpon().setMediaMetadata(folder.mediaMetadata.buildUpon()
                         .setMediaType(MediaMetadata.MEDIA_TYPE_PODCAST)
+                        .setArtworkUri(resourceIcon(R.drawable.ic_podcast))
                         .setSubtitle(subtitle).build()).build().also { row -> scopedFolders[row.mediaId] = row }
                 }
             } else {
