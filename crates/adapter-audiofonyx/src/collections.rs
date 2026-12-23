@@ -1,7 +1,12 @@
-use super::{AudioFonyxClient, Error, Method, Track, api_url, request_json, valid_id};
+use super::{
+    AudioFonyxClient, Error, MAX_FULL_LIST_BYTES, Method, Track, api_url, request_json,
+    request_json_up_to, valid_id,
+};
 use crate::browse::{Album, Artist, Collections};
 use serde::Deserialize;
 use serde_json::json;
+
+pub const MAX_PLAYLIST_TRACKS: usize = 10_000;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum FavoriteKind {
@@ -300,7 +305,7 @@ impl AudioFonyxClient {
     }
 
     pub async fn history(&self, limit: u32) -> Result<Vec<HistoryEntry>, Error> {
-        let limit = limit.clamp(1, 100);
+        let limit = limit.clamp(1, 500);
         let mut url = api_url(&self.endpoint, &["library", "history"])?;
         url.query_pairs_mut()
             .append_pair("limit", &limit.to_string());
@@ -371,7 +376,8 @@ impl AudioFonyxClient {
         path: &[&str],
         body: Option<String>,
     ) -> Result<T, Error> {
-        request_json(
+        request_json_up_to(
+            MAX_FULL_LIST_BYTES,
             &self.http,
             method,
             api_url(&self.endpoint, path)?,
@@ -383,7 +389,7 @@ impl AudioFonyxClient {
 }
 
 fn validate_track_ids(ids: &[&str]) -> Result<(), Error> {
-    if ids.len() > 100 || ids.iter().any(|id| !valid_id(id)) {
+    if ids.len() > MAX_PLAYLIST_TRACKS || ids.iter().any(|id| !valid_id(id)) {
         return Err(Error::InvalidInput);
     }
     Ok(())

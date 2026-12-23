@@ -3,7 +3,7 @@ use serde::Deserialize;
 use serde_json::json;
 
 const MAX_CATALOG: u32 = 50;
-const MAX_REQUESTS: u32 = 100;
+const MAX_REQUESTS: u32 = 500;
 const MAX_NOTIFICATIONS: u32 = 100;
 const MAX_DEVICES: usize = 32;
 const MAX_QUEUE: usize = 10_000;
@@ -297,9 +297,10 @@ impl AudioFonyxClient {
         let limit = limit.clamp(1, MAX_REQUESTS);
         let mut url = api_url(&self.endpoint, &["acquisition", "requests"])?;
         url.query_pairs_mut()
-            .append_pair("limit", &limit.to_string());
+            .append_pair("limit", &MAX_REQUESTS.to_string());
         let mut result: MusicRequests = self.community_get(url).await?;
-        // Administrator web endpoints may list an inbox; Android's view is personal.
+        // Administrators get everyone's requests; this view is personal, so the
+        // limit only applies after leaving out the others.
         result
             .requests
             .retain(|row| row.requester_id == self.user.id);

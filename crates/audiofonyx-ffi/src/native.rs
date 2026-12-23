@@ -9,8 +9,8 @@ use super::{
     ffi_lines,
 };
 use adapter_audiofonyx::{
-    Album, Artist, AudioFonyxClient, Error as NativeError, FavoriteKind, MediaRequest, MusicOrder,
-    Playlist, Track,
+    Album, Artist, AudioFonyxClient, Error as NativeError, FavoriteKind, MAX_PLAYLIST_TRACKS,
+    MediaRequest, MusicOrder, Playlist, Track,
 };
 use std::sync::{
     Arc,
@@ -297,7 +297,7 @@ impl FfiAudiofonyxCatalog {
 
     fn scoped_track_ids<'a>(&self, tracks: &'a [FfiTrack]) -> Result<Vec<&'a str>, CoreError> {
         self.require_scope()?;
-        if tracks.len() > 100 {
+        if tracks.len() > MAX_PLAYLIST_TRACKS {
             return Err(CoreError::InvalidLibraryRequest);
         }
         tracks

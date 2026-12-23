@@ -1,4 +1,7 @@
-use super::{AudioFonyxClient, Error, api_url, get_json, valid_id};
+use super::{
+    AudioFonyxClient, Error, MAX_FULL_LIST_BYTES, Method, api_url, get_json, request_json_up_to,
+    valid_id,
+};
 use serde::Deserialize;
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq)]
@@ -73,10 +76,13 @@ impl AudioFonyxClient {
         if !valid_id(podcast_id) {
             return Err(Error::InvalidInput);
         }
-        let response: PodcastDetail = get_json(
+        let response: PodcastDetail = request_json_up_to(
+            MAX_FULL_LIST_BYTES,
             &self.http,
+            Method::GET,
             api_url(&self.endpoint, &["podcasts", podcast_id])?,
             Some(&self.token),
+            None,
         )
         .await?;
         response
@@ -84,15 +90,13 @@ impl AudioFonyxClient {
             .unwrap_or_default()
             .into_iter()
             .filter(|episode| episode.state == "ready")
-            .map(|episode| {
+            // The audio of a ready episode can be gone from the library.
+            .filter_map(|episode| {
+                let track_id = episode.track_id.filter(|id| valid_id(id))?;
                 if !valid_id(&episode.id) {
-                    return Err(Error::InvalidResponse);
+                    return Some(Err(Error::InvalidResponse));
                 }
-                let track_id = episode
-                    .track_id
-                    .filter(|id| valid_id(id))
-                    .ok_or(Error::InvalidResponse)?;
-                Ok(PodcastEpisode {
+                Some(Ok(PodcastEpisode {
                     id: episode.id,
                     title: episode.title,
                     description: episode.description,
@@ -101,7 +105,7 @@ impl AudioFonyxClient {
                     track_id,
                     podcast_id: podcast_id.to_owned(),
                     podcast_title: response.title.clone(),
-                })
+                }))
             })
             .collect()
     }

@@ -2,7 +2,9 @@
 mod browse;
 pub use browse::{Album, AlbumDetail, Artist, Collections, LibraryFacets, MusicOrder};
 mod collections;
-pub use collections::{FavoriteKind, HistoryEntry, Playlist, PlaylistDetail, PlaylistEntry};
+pub use collections::{
+    FavoriteKind, HistoryEntry, MAX_PLAYLIST_TRACKS, Playlist, PlaylistDetail, PlaylistEntry,
+};
 
 mod community;
 pub use community::{
@@ -30,6 +32,10 @@ use thiserror::Error;
 use url::{Host, Url};
 
 const MAX_JSON_BYTES: usize = 4 * 1024 * 1024;
+/// Podcast, playlist and favorites answers carry every row at once.
+const MAX_FULL_LIST_BYTES: usize = 32 * 1024 * 1024;
+/// The server reads at most this much of a request.
+const MAX_REQUEST_BYTES: usize = 1024 * 1024;
 const MAX_PAGE: u32 = 100;
 
 #[derive(Debug, Error, PartialEq, Eq)]
@@ -221,6 +227,10 @@ fn request_error(error: reqwest::Error) -> Error {
                     return Error::Unreachable;
                 }
             }
+            // The lookup error has no public type; hyper-util names it like this.
+            if cause.to_string() == "dns error" {
+                return Error::Unreachable;
+            }
             source = cause.source();
         }
     }
@@ -234,9 +244,20 @@ async fn request_json<T: DeserializeOwned>(
     token: Option<&SecretString>,
     body: Option<String>,
 ) -> Result<T, Error> {
+    request_json_up_to(MAX_JSON_BYTES, http, method, url, token, body).await
+}
+
+async fn request_json_up_to<T: DeserializeOwned>(
+    max_bytes: usize,
+    http: &Client,
+    method: Method,
+    url: Url,
+    token: Option<&SecretString>,
+    body: Option<String>,
+) -> Result<T, Error> {
     let mut request = http.request(method, url);
     if let Some(body) = body {
-        if body.len() > 64 * 1024 {
+        if body.len() > MAX_REQUEST_BYTES {
             return Err(Error::InvalidInput);
         }
         request = request
@@ -256,13 +277,13 @@ async fn request_json<T: DeserializeOwned>(
     }
     if response
         .content_length()
-        .is_some_and(|len| len > MAX_JSON_BYTES as u64)
+        .is_some_and(|len| len > max_bytes as u64)
     {
         return Err(Error::ResponseTooLarge);
     }
     let mut body = Vec::new();
     while let Some(chunk) = response.chunk().await.map_err(|_| Error::Network)? {
-        if chunk.len() > MAX_JSON_BYTES - body.len() {
+        if chunk.len() > max_bytes - body.len() {
             return Err(Error::ResponseTooLarge);
         }
         body.extend_from_slice(&chunk);
@@ -635,7 +656,7 @@ mod tests {
                 true,
             ),
             (
-                "/music/api/v1/acquisition/requests?limit=100",
+                "/music/api/v1/acquisition/requests?limit=500",
                 200,
                 FOREIGN,
                 true,
@@ -822,6 +843,120 @@ mod tests {
         ));
         let (endpoint, worker) = fixture(vec![("/music/api/v1/system/info", 503, "{}", false)]);
         assert!(matches!(discover(&endpoint).await, Err(Error::Http(503))));
+        worker.join().unwrap();
+    }
+
+    #[tokio::test]
+    async fn an_unknown_host_is_unreachable_but_a_tls_failure_is_not() {
+        // Reserved by RFC 6761: the lookup fails with or without a network.
+        let unknown = ServerEndpoint::parse("https://audiofonyx.invalid").unwrap();
+        assert_eq!(discover(&unknown).await, Err(Error::Unreachable));
+
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let address = listener.local_addr().unwrap();
+        let worker = thread::spawn(move || {
+            let (mut socket, _) = listener.accept().unwrap();
+            socket
+                .write_all(b"HTTP/1.1 400 Not TLS\r\n\r\n")
+                .unwrap();
+            // Keep the socket open until the client gives up on the handshake.
+            let _ = socket.read_to_end(&mut Vec::new());
+        });
+        let plain = ServerEndpoint::parse(&format!("https://{address}")).unwrap();
+        assert_eq!(discover(&plain).await, Err(Error::Network));
+        worker.join().unwrap();
+    }
+
+    #[tokio::test]
+    async fn long_playlists_and_full_lists_fit_their_limits() {
+        const ROWS: usize = 25_000;
+        let track = r#"{"id":"tr_a","title":"A title long enough to look like a real one","artist_id":"a","artist":"Artist","album_id":"x","album":"Album","track_number":1,"disc_number":1,"year":"2026","duration_ms":1000,"codec":"mp3","has_cover":false}"#;
+        let playlist = r#"{"id":"p1","name":"Long","description":"","track_count":10000,"duration_ms":0,"entries":[]}"#;
+        let starred: &'static str =
+            Box::leak(format!(r#"{{"tracks":[{}]}}"#, vec![track; ROWS].join(",")).into());
+        let entries: &'static str = Box::leak(
+            playlist
+                .replace(
+                    "[]",
+                    &format!(
+                        "[{}]",
+                        vec![format!(r#"{{"entry_id":1,"track":{track}}}"#); ROWS].join(",")
+                    ),
+                )
+                .into(),
+        );
+        let podcast: &'static str = Box::leak(
+            format!(
+                r#"{{"episodes":[{}]}}"#,
+                vec![
+                    format!(
+                        r#"{{"id":"e","title":"T","description":"{}","duration_ms":1,"state":"ready","track_id":"tr_a"}}"#,
+                        "d".repeat(4000)
+                    );
+                    1500
+                ]
+                .join(",")
+            )
+            .into(),
+        );
+        assert!(
+            [starred, entries, podcast]
+                .iter()
+                .all(|body| body.len() > MAX_JSON_BYTES)
+        );
+        let (endpoint, worker) = fixture(vec![
+            ("/music/api/v1/system/info", 200, INFO, false),
+            ("/music/api/v1/auth/status", 200, AUTHENTICATED, true),
+            ("POST /music/api/v1/playlists", 201, playlist, true),
+            ("PUT /music/api/v1/playlists/p1/tracks", 200, playlist, true),
+            ("/music/api/v1/library/starred", 200, starred, true),
+            ("/music/api/v1/playlists/p1", 200, entries, true),
+            ("/music/api/v1/podcasts/pd_a", 200, podcast, true),
+        ]);
+        let client = AudioFonyxClient::connect(endpoint, SecretString::new("fixture-token".into()))
+            .await
+            .unwrap();
+        // As long as the identifiers the server creates.
+        let ids = vec!["tr_0123456789abcdef0123456789abcdef"; 10_001];
+        let full = &ids[..10_000];
+        let expected: Vec<i64> = (1_000_000..).take(full.len()).collect();
+        client.create_playlist("Long", "", full).await.unwrap();
+        client
+            .reorder_playlist("p1", full, &expected)
+            .await
+            .unwrap();
+        assert_eq!(
+            client.create_playlist("Long", "", &ids).await,
+            Err(Error::InvalidInput)
+        );
+        assert_eq!(client.favorite_tracks().await.unwrap().len(), ROWS);
+        assert_eq!(client.playlist("p1").await.unwrap().entries.len(), ROWS);
+        assert_eq!(
+            client.ready_podcast_episodes("pd_a").await.unwrap().len(),
+            1500
+        );
+        worker.join().unwrap();
+    }
+
+    #[tokio::test]
+    async fn own_requests_are_found_behind_those_of_others() {
+        const INBOX: &str = r#"{"requests":[{"id":"req-b","requester_id":"b","requester_username":"other","title":"Other","artist":"","album":"","status":"pending","created_at":"2026-01-02"},{"id":"req-a","requester_id":"a","requester_username":"pilot","title":"Own","artist":"","album":"","status":"pending","created_at":"2026-01-01"},{"id":"req-c","requester_id":"a","requester_username":"pilot","title":"Older","artist":"","album":"","status":"pending","created_at":"2026-01-01"}]}"#;
+        let (endpoint, worker) = fixture(vec![
+            ("/music/api/v1/system/info", 200, INFO, false),
+            ("/music/api/v1/auth/status", 200, AUTHENTICATED, true),
+            (
+                "/music/api/v1/acquisition/requests?limit=500",
+                200,
+                INBOX,
+                true,
+            ),
+        ]);
+        let client = AudioFonyxClient::connect(endpoint, SecretString::new("fixture-token".into()))
+            .await
+            .unwrap();
+        let rows = client.music_requests(1).await.unwrap();
+        assert_eq!(rows.len(), 1);
+        assert_eq!(rows[0].id, "req-a");
         worker.join().unwrap();
     }
 
@@ -1193,7 +1328,7 @@ mod tests {
                 true,
             ),
             (
-                "/music/api/v1/library/history?limit=100",
+                "/music/api/v1/library/history?limit=500",
                 200,
                 r#"{"history":[]}"#,
                 true,
@@ -1242,7 +1377,7 @@ mod tests {
             (
                 "/music/api/v1/podcasts/pd_a",
                 200,
-                r#"{"episodes":[{"id":"pe_a","title":"Ready","description":"","duration_ms":5000,"state":"ready","track_id":"tr_a","enclosure_url":"https://external.test/a.mp3"},{"id":"pe_b","title":"Pending","description":"","duration_ms":4000,"state":"pending"}]}"#,
+                r#"{"episodes":[{"id":"pe_a","title":"Ready","description":"","duration_ms":5000,"state":"ready","track_id":"tr_a","enclosure_url":"https://external.test/a.mp3"},{"id":"pe_c","title":"Removed","description":"","duration_ms":4000,"state":"ready"},{"id":"pe_d","title":"Emptied","description":"","duration_ms":4000,"state":"ready","track_id":""},{"id":"pe_b","title":"Pending","description":"","duration_ms":4000,"state":"pending"}]}"#,
                 true,
             ),
             (
