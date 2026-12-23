@@ -1305,8 +1305,31 @@ class AudiofonyxPlaybackService : MediaLibraryService() {
             mediaSession: MediaSession,
             controller: MediaSession.ControllerInfo,
             mediaItems: List<MediaItem>,
-        ): ListenableFuture<List<MediaItem>> = scope.future {
+        ): ListenableFuture<List<MediaItem>> = reportingFailure(mediaSession, controller) {
             prepareItems(mediaItems)
+        }
+
+        /** A failed request to play would otherwise do nothing at all on the screen that asked. */
+        private fun <T> reportingFailure(
+            session: MediaSession,
+            controller: MediaSession.ControllerInfo,
+            block: suspend () -> T,
+        ): ListenableFuture<T> = scope.future {
+            try {
+                block()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (failure: Exception) {
+                // Only our own messages are shown; the rest of the exceptions speak to developers.
+                val known = listOf(
+                    R.string.ui_browse_song_download_missing, R.string.ui_voice_music_not_found,
+                    R.string.ui_playlist_stale, R.string.ui_download_missing,
+                ).map(::uiText)
+                val message = failure.message?.takeIf { it in known } ?: uiText(R.string.ui_browse_track_play_failed)
+                session.sendError(controller, SessionError(SessionError.ERROR_IO, message))
+                app.checkCredential()
+                throw failure
+            }
         }
 
         override fun onSetMediaItems(
@@ -1323,14 +1346,14 @@ class AudiofonyxPlaybackService : MediaLibraryService() {
                 val queue = List(player.mediaItemCount, player::getMediaItemAt)
                 return Futures.immediateFuture(MediaItemsWithStartPosition(queue, index, C.TIME_UNSET))
             }
-            return scope.future {
+            return reportingFailure(mediaSession, controller) {
                 val request = mediaItems.singleOrNull()?.requestMetadata
                 val query = request?.searchQuery
                 if (query != null) {
-                    return@future playVoice(VoiceQuery.parse(query, request.extras))
+                    return@reportingFailure playVoice(VoiceQuery.parse(query, request.extras))
                 }
                 if (singleId == RESUME_MEDIA_ID || singleId?.startsWith("$RESUME_MEDIA_ID:") == true) {
-                    return@future restorePlayback(singleId)
+                    return@reportingFailure restorePlayback(singleId)
                 }
                 if (singleId?.startsWith(DOWNLOAD_ITEM_PREFIX) == true) {
                     app.ensureConnected()
@@ -1340,7 +1363,7 @@ class AudiofonyxPlaybackService : MediaLibraryService() {
                         ?: error(uiText(R.string.ui_download_missing))
                     if (selectedTrack.releaseKind == "podcast") {
                         val resume = episodeProgress.resume(account, selectedTrack.id)
-                        return@future MediaItemsWithStartPosition(
+                        return@reportingFailure MediaItemsWithStartPosition(
                             prepareTracks(listOf(selectedTrack), downloadedOnly = true), 0, resume)
                     }
                     val downloads = library.music
@@ -1348,7 +1371,7 @@ class AudiofonyxPlaybackService : MediaLibraryService() {
                     require(selected >= 0)
                     val first = minOf(selected, (downloads.size - DOWNLOAD_QUEUE_LIMIT).coerceAtLeast(0))
                     val queue = downloads.drop(first).take(DOWNLOAD_QUEUE_LIMIT)
-                    return@future MediaItemsWithStartPosition(prepareTracks(queue, downloadedOnly = true), selected - first, C.TIME_UNSET)
+                    return@reportingFailure MediaItemsWithStartPosition(prepareTracks(queue, downloadedOnly = true), selected - first, C.TIME_UNSET)
                 }
                 if (singleId?.startsWith(SMART_LIST_PREFIX) == true) {
                     val account = checkNotNull(app.state().account)
@@ -1356,22 +1379,22 @@ class AudiofonyxPlaybackService : MediaLibraryService() {
                     val snapshot = app.smartLists(account, kotlin.random.Random.nextInt(), refreshFavorites = true)
                     val tracks = snapshot.entries[list].orEmpty()
                     require(tracks.isNotEmpty() && app.state().account == account)
-                    return@future MediaItemsWithStartPosition(prepareTracks(tracks), 0, C.TIME_UNSET)
+                    return@reportingFailure MediaItemsWithStartPosition(prepareTracks(tracks), 0, C.TIME_UNSET)
                 }
                 if (singleId?.startsWith(SEARCH_RESULT_PREFIX) == true) {
                     val account = checkNotNull(app.state().account)
                     val match = requireNotNull(searchCollectionFromId(account, singleId))
-                    return@future playVoiceTracks(account, voiceSearch.tracks(account, match))
+                    return@reportingFailure playVoiceTracks(account, voiceSearch.tracks(account, match))
                 }
                 val episode = singleId?.let { app.findTrack(it) }?.takeIf { it.releaseKind == "podcast" }
                 if (episode != null) {
                     val account = checkNotNull(app.state().account)
                     require(account.owns(episode))
                     val resume = episodeProgress.resume(account, episode.id, startPositionMs.coerceAtLeast(0))
-                    return@future MediaItemsWithStartPosition(prepareItems(mediaItems), 0, resume)
+                    return@reportingFailure MediaItemsWithStartPosition(prepareItems(mediaItems), 0, resume)
                 }
                 val collection = singleId?.let { findCollectionTrack(it) }
-                if (collection != null) return@future playCollection(collection, startPositionMs)
+                if (collection != null) return@reportingFailure playCollection(collection, startPositionMs)
                 val resolvedItems = prepareItems(mediaItems)
                 val resolvedStart = if (resolvedItems.isEmpty()) C.INDEX_UNSET
                 else startIndex.takeIf { it in resolvedItems.indices } ?: 0

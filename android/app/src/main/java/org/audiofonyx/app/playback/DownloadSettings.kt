@@ -8,10 +8,15 @@ import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 import androidx.core.content.edit
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -54,7 +59,7 @@ internal class DownloadSettings(context: Context) {
     }
 
     fun network(): DownloadNetwork {
-        if (!state.value.wifiOnly) return DownloadNetwork(true)
+        if (!state.value.wifiOnly) return DownloadNetwork(connectivity.activeNetwork != null)
         val network = connectivity.activeNetwork
         val capabilities = connectivity.getNetworkCapabilities(network)
         return if (network != null && capabilities?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true &&
@@ -64,8 +69,12 @@ internal class DownloadSettings(context: Context) {
 
     suspend fun awaitNetwork(): DownloadNetwork {
         network().let { if (it.allowed) return it }
-        return connectivity.networkChanges().combine(state) { _, _ -> network() }.first { it.allowed }
+        return changes.combine(state) { _, _ -> network() }.first { it.allowed }
     }
+
+    // Android allows an app about a hundred network callbacks: every waiting download shares one.
+    private val changes = connectivity.networkChanges()
+        .shareIn(CoroutineScope(SupervisorJob() + Dispatchers.Default), SharingStarted.WhileSubscribed(), replay = 1)
 }
 
 internal class DownloadNetworkChanged : java.io.IOException()

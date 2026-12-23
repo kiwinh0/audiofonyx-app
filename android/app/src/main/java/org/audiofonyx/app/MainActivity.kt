@@ -68,6 +68,7 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.media3.common.Timeline
 import androidx.media3.session.MediaController
+import androidx.media3.session.SessionError
 import androidx.media3.session.SessionToken
 import com.google.common.util.concurrent.FutureCallback
 import com.google.common.util.concurrent.Futures
@@ -201,6 +202,13 @@ class MainActivity : ComponentActivity() {
                     else if (!restoring && !accountState.busy && !latest.busy &&
                         (latest.account != accountState.account || latest.offlineOnly != accountState.offlineOnly)
                     ) accountState = latest
+                    // A rejected token changes nothing but the message, and it has to be seen.
+                    else if (latest.account == accountState.account && !accountState.busy &&
+                        latest.message == uiText(R.string.ui_browse_token_rejected) && latest.message != accountState.message
+                    ) {
+                        accountState = accountState.copy(message = latest.message)
+                        android.widget.Toast.makeText(this@MainActivity, latest.message, android.widget.Toast.LENGTH_LONG).show()
+                    }
                 }
                 val consentRequest by app.consentRequest.collectAsState()
                 LaunchedEffect(consentRequest, restoring, accountState.busy) {
@@ -287,6 +295,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
+        (application as AudiofonyxApplication).checkCredential()
         connectController()
         if (restoreStarted && !restoring && !accountState.busy) {
             val app = application as AudiofonyxApplication
@@ -318,7 +327,13 @@ class MainActivity : ComponentActivity() {
 
     private fun connectController() {
         val token = SessionToken(this, ComponentName(this, AudiofonyxPlaybackService::class.java))
-        val future = MediaController.Builder(this, token).buildAsync()
+        val future = MediaController.Builder(this, token)
+            .setListener(object : MediaController.Listener {
+                override fun onError(controller: MediaController, sessionError: SessionError) {
+                    android.widget.Toast.makeText(this@MainActivity, sessionError.message, android.widget.Toast.LENGTH_LONG).show()
+                }
+            })
+            .buildAsync()
         controllerFuture = future
         Futures.addCallback(future, object : FutureCallback<MediaController> {
             override fun onSuccess(value: MediaController?) {

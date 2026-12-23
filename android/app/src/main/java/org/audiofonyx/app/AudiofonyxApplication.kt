@@ -185,7 +185,8 @@ class AudiofonyxApplication : Application() {
     internal val playbackSettings by lazy { PlaybackSettings(this) }
     internal val downloadSettings by lazy { DownloadSettings(this) }
     internal val downloads by lazy {
-        OfflineDownloads(downloadFiles, downloadSettings, { state().account == it && !state().offlineOnly }, ::downloadTrack)
+        OfflineDownloads(downloadFiles, downloadSettings, { state().account == it && !state().offlineOnly }, ::downloadTrack,
+            onActive = { DownloadService.start(this) }, onFailure = ::checkCredential)
     }
     private val preferences by lazy { getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE) }
     private fun albumViewKey(account: SavedAudioAccount) =
@@ -233,6 +234,36 @@ class AudiofonyxApplication : Application() {
         if (!state.offlineOnly && (previous.offlineOnly || previous.account != state.account)) {
             state.account?.let { account -> listenScope.launch { flushListens(account) } }
             resumeDownloads()
+        }
+    }
+
+    private val credentialCheck = Mutex()
+
+    /**
+     * A token can be revoked or expire while its account stays open, and then every
+     * screen fails in its own way. Asks the server once and says what really happened.
+     */
+    internal fun checkCredential() {
+        listenScope.launch {
+            if (!credentialCheck.tryLock()) return@launch
+            try {
+                val account = state().account ?: return@launch
+                if (state().offlineOnly || !hasPlaybackNetwork() || !hasPrivateConsent(account.endpoint)) return@launch
+                audioFonyxCatalog(account).artists(0u, 1u)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: CoreException.InvalidCredentialInput) {
+                operationLock.withLock {
+                    val message = uiText(R.string.ui_browse_token_rejected)
+                    if (state().account != null && state().message != message) {
+                        publishConnection(state().copy(message = message))
+                    }
+                }
+            } catch (_: Exception) {
+                // Anything else is not about the token.
+            } finally {
+                credentialCheck.unlock()
+            }
         }
     }
 
@@ -1085,7 +1116,14 @@ class AudiofonyxApplication : Application() {
         val catalog = audioFonyxCatalog(account)
         val optimized = if (!forceOriginal && bitrate != null &&
             playbackSettings.state.value.crossfadeSeconds == 0 && track.releaseKind != "podcast") {
-            catalog.prepareSeekableMp3(track, bitrate.toUInt())
+            // Without a compact copy the original still plays; one track must not sink its queue.
+            try {
+                catalog.prepareSeekableMp3(track, bitrate.toUInt())
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                null
+            }
         } else null
         operationLock.withLock {
             check(!state().offlineOnly && audioFonyxCatalog(account) === catalog)
@@ -1221,6 +1259,7 @@ class AudiofonyxApplication : Application() {
                 throw cancelled
             } catch (_: Exception) {
                 // Retry the same event, with the same account, after reconnect.
+                checkCredential()
             }
         }
     }

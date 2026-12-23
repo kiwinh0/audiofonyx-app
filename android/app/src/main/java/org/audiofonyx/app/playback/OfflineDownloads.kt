@@ -4,6 +4,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.ensureActive
@@ -29,11 +30,15 @@ internal sealed interface DownloadStatus {
     data object Paused : DownloadStatus
 }
 
+private val RETRY_DELAYS_MS = longArrayOf(2_000, 5_000, 15_000)
+
 internal class OfflineDownloads(
     private val files: DownloadFiles,
     private val settings: DownloadSettings,
     private val isActiveAccount: (SavedAudioAccount) -> Boolean,
     private val transfer: suspend (SavedAudioAccount, FfiTrack, File, DownloadQuality, DownloadNetwork, (Int?) -> Unit) -> Unit,
+    private val onActive: () -> Unit = {},
+    private val onFailure: () -> Unit = {},
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val transfers = Semaphore(2)
@@ -67,7 +72,7 @@ internal class OfflineDownloads(
         val job = scope.launch(start = CoroutineStart.LAZY) {
             try {
                 val input = collectCollection { start, limit ->
-                    if (!settings.network().allowed) setBatch(key, BatchStatus.WaitingForWifi)
+                    if (!settings.network().allowed && settings.state.value.wifiOnly) setBatch(key, BatchStatus.WaitingForWifi)
                     settings.awaitNetwork()
                     setBatch(key, BatchStatus.Preparing)
                     check(isActiveAccount(account))
@@ -136,6 +141,7 @@ internal class OfflineDownloads(
         pausedMarker(account, track).delete()
         tracks[key] = track
         update(key, DownloadStatus.Queued)
+        onActive()
         val job = scope.launch(start = CoroutineStart.LAZY) {
             val folder = files.trackDirectory(account, track)
             val partial = File(folder, "audio.part")
@@ -147,8 +153,11 @@ internal class OfflineDownloads(
                 }
                 files.markPending(account, track)
                 val qualityFile = File(folder, "audio.quality")
+                var retries = 0
                 while (true) {
-                    if (!settings.network().allowed) update(key, DownloadStatus.WaitingForWifi)
+                    if (!settings.network().allowed) {
+                        update(key, if (settings.state.value.wifiOnly) DownloadStatus.WaitingForWifi else DownloadStatus.Queued)
+                    }
                     val network = settings.awaitNetwork()
                     try {
                         transfers.withPermit {
@@ -174,7 +183,11 @@ internal class OfflineDownloads(
                     } catch (_: DownloadNetworkChanged) {
                         continue
                     } catch (failure: java.io.IOException) {
-                        if (settings.network() == network) throw failure
+                        // The network can blink and be back before anyone looks.
+                        if (settings.network() == network) {
+                            if (retries == RETRY_DELAYS_MS.size) throw failure
+                            delay(RETRY_DELAYS_MS[retries++])
+                        }
                     }
                 }
                 update(key, DownloadStatus.Complete)
@@ -185,6 +198,7 @@ internal class OfflineDownloads(
                 update(key, DownloadStatus.QualityUnavailable)
             } catch (_: Exception) {
                 update(key, DownloadStatus.Failed)
+                onFailure()
             } finally {
                 storageChanged()
             }
