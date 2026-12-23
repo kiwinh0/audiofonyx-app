@@ -167,7 +167,8 @@ fn public_error(error: NativeError) -> CoreError {
     match error {
         NativeError::InsecureEndpoint => CoreError::InvalidEndpoint,
         NativeError::UnsupportedServer => CoreError::UnexpectedServer,
-        NativeError::Unreachable => CoreError::ServerUnreachable,
+        // A proxy answering for a server that is down is the same as not reaching it.
+        NativeError::Unreachable | NativeError::Http(502..=504) => CoreError::ServerUnreachable,
         NativeError::PlaylistEditingUnsupported => CoreError::PlaylistReorderUnsupported,
         NativeError::Unauthorized => CoreError::InvalidCredentialInput,
         NativeError::SignInRejected => CoreError::SignInRejected,
@@ -1074,6 +1075,20 @@ mod tests {
         io::{BufRead, BufReader, Read, Write},
         net::TcpListener,
     };
+
+    #[test]
+    fn a_gateway_without_its_server_counts_as_unreachable() {
+        for status in [502, 503, 504] {
+            assert!(matches!(
+                public_error(NativeError::Http(status)),
+                CoreError::ServerUnreachable
+            ));
+        }
+        assert!(matches!(
+            public_error(NativeError::Http(500)),
+            CoreError::ProviderUnavailable
+        ));
+    }
 
     #[test]
     fn native_account_uses_scoped_tracks_and_revokes_stale_catalog() {
