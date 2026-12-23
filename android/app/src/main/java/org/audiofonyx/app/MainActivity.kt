@@ -801,7 +801,7 @@ private fun AudiofonyxHome(
     val picture = if (accountForArt != null && artworkTrack != null && accountForArt.owns(artworkTrack)) {
         rememberArtwork(app, accountForArt, state.artworkId ?: artworkTrack.id.takeIf { artworkTrack.hasCover },
             coverCache, if (state.artworkId == null) org.audiofonyx.app.playback.CarArtKind.Track
-            else org.audiofonyx.app.playback.CarArtKind.Album)
+            else org.audiofonyx.app.playback.CarArtKind.Album, maxPixels = 800)
     } else null
     ListeningAtmosphere(picture) {
         CompositionLocalProvider(

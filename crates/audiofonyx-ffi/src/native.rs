@@ -1183,7 +1183,7 @@ mod tests {
                         .cover(track.clone())
                         .unwrap()
                         .uri
-                        .ends_with("/tr_example/cover")
+                        .ends_with("/tr_example/cover?size=800")
                 );
                 let mut other = track.clone();
                 other.account_id = "another-account".into();
@@ -1209,7 +1209,7 @@ mod tests {
                 assert_eq!(matches.artists[0].id, "ar1");
                 assert_eq!(matches.albums[0].id, "al1");
                 let cover = catalog.cover_album("al1".into()).unwrap();
-                assert!(cover.uri.ends_with("/library/albums/al1/cover"));
+                assert!(cover.uri.ends_with("/library/albums/al1/cover?size=800"));
                 assert_eq!(cover.headers[0].name, "Authorization");
                 assert!(matches!(
                     catalog.cover_album("../outside".into()),

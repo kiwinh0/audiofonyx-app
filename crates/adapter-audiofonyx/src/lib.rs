@@ -172,6 +172,13 @@ fn api_url(endpoint: &ServerEndpoint, segments: &[&str]) -> Result<Url, Error> {
     Ok(url)
 }
 
+/// Ask for a cover no larger than the player shows. Servers that do not know the
+/// parameter ignore it and answer with the original.
+fn cover_size(mut url: Url) -> Url {
+    url.query_pairs_mut().append_pair("size", "800");
+    url
+}
+
 fn auth_header(secret: &SecretString) -> Result<HeaderValue, Error> {
     let value = secret.expose_secret();
     if value.is_empty() || !value.bytes().all(|byte| byte.is_ascii_graphic()) {
@@ -400,7 +407,9 @@ impl AudioFonyxClient {
     }
 
     pub fn cover(&self, track_id: &str) -> Result<MediaRequest, Error> {
-        self.media(track_id, "cover")
+        let mut request = self.media(track_id, "cover")?;
+        request.url = cover_size(request.url);
+        Ok(request)
     }
 
     fn media(&self, track_id: &str, action: &str) -> Result<MediaRequest, Error> {
@@ -1085,6 +1094,10 @@ mod tests {
         assert_eq!(
             client.cover(&tracks[0].id).unwrap().url().path(),
             "/music/api/v1/library/tracks/my-track/cover"
+        );
+        assert_eq!(
+            client.cover(&tracks[0].id).unwrap().url().query(),
+            Some("size=800")
         );
         assert!(matches!(
             client.stream("../other"),
