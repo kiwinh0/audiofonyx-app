@@ -197,7 +197,8 @@ private fun RecentEpisode(
 ) {
     val checkpoint by produceState(0L, account, track.id) {
         value = withContext(Dispatchers.IO) {
-            app.savedPlayback(account)?.takeIf { it.currentTrack.id == track.id }?.positionMs ?: 0L
+            val current = app.savedPlayback(account)?.takeIf { it.currentTrack.id == track.id }?.positionMs ?: 0L
+            LocalEpisodeProgress(app).checkpoint(account, track.id, current)
         }
     }
     val duration = track.durationSeconds?.takeIf { it.isFinite() && it > 0 }?.let { (it * 1000).toLong() }
