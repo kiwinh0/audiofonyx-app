@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="connection_wrong_account">该令牌不属于此已保存的账户。</string>
+    <string name="connection_wrong_account">这些信息不属于此已保存的账户。</string>
     <string name="connection_cancel">取消</string>
     <string name="connection_connect">连接</string>
     <string name="connection_connecting">正在连接…</string>
@@ -11,9 +11,6 @@
     <string name="alias_identity_mismatch">该地址未能确认已保存的服务器身份。账户未移动。</string>
     <string name="alias_missing_identity">请先通过已保存的地址重新连接到已更新的服务器，再进行此更改。</string>
     <string name="alias_duplicate">该地址上已有此用户的账户。没有合并任何数据。</string>
-    <string name="connect_server_heading">连接服务器</string>
-    <string name="connect_server_step">1 · 服务器</string>
-    <string name="connect_access_step">2 · 登录信息</string>
     <string name="connect_address">服务器地址</string>
     <string name="connect_address_help">请使用 HTTPS，或使用 HTTP 加私有 IP 地址。请包含服务器的端口或路径。</string>
     <string name="connect_hide_help">隐藏帮助</string>
@@ -25,18 +22,16 @@
     <string name="connect_server_name">服务器名称（可选）</string>
     <string name="connect_api_token">API 令牌</string>
     <string name="connect_token_help">在 Audiofonyx 服务器上打开个人资料，进入“令牌”即可创建。</string>
-    <string name="connect_http_notice">HTTP 不会加密令牌。请使用受信任的私有网络或加密的 VPN。</string>
+    <string name="connect_http_notice">HTTP 不会加密密码或令牌。请使用可信的专用网络或加密的 VPN。</string>
     <string name="connect_trust">我信任此私有网络</string>
     <string name="connect_confirm_private">确认私有网络</string>
-    <string name="connect_failed">无法连接。请检查地址、证书和 AudioFonyx 令牌。</string>
+    <string name="connect_failed">无法连接。请检查地址、证书和登录信息。</string>
     <string name="connect_app">正在连接 AudioFonyx…</string>
     <string name="nav_home">首页</string>
     <string name="nav_library">音乐库</string>
     <string name="nav_search">搜索</string>
     <string name="nav_servers">服务器</string>
     <string name="nav_opening_library">正在打开你的音乐库…</string>
-    <string name="connect_welcome">你的音乐，随处可听</string>
-    <string name="connect_welcome_help">连接你的服务器，打开你的音乐库。</string>
     <string name="nav_sign_in">登录</string>
     <string name="nav_sign_in_again">重新登录</string>
     <string name="nav_rename">重命名</string>
@@ -66,4 +61,24 @@
     <string name="app_theme_light">浅色</string>
     <string name="app_theme_dark">深色</string>
     <string name="app_settings_open">AudioFonyx 设置</string>
+    <string name="welcome_tagline">来自你自己服务器的音乐和播客。</string>
+    <string name="welcome_library">你的全部曲库</string>
+    <string name="welcome_offline">离线收听</string>
+    <string name="welcome_car">车里也能用</string>
+    <string name="welcome_start">开始使用</string>
+    <string name="connect_title">连接你的服务器</string>
+    <string name="connect_method">选择登录方式</string>
+    <string name="connect_method_user">账户</string>
+    <string name="connect_method_token">令牌</string>
+    <string name="connect_username">用户名</string>
+    <string name="connect_password">密码</string>
+    <string name="connect_show_password">显示密码</string>
+    <string name="connect_hide_password">隐藏密码</string>
+    <string name="connect_password_note">密码不会保存在此手机上。</string>
+    <string name="connect_code">验证码</string>
+    <string name="connect_code_needed">请输入身份验证器应用中的验证码。</string>
+    <string name="connect_rejected">用户名、密码或验证码错误。</string>
+    <string name="connect_too_many">尝试次数过多。请等几分钟后再试。</string>
+    <string name="connect_sign_in">登录</string>
+    <string name="connect_back">返回</string>
 </resources>

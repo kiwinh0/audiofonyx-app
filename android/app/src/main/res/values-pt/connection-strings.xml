@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="connection_wrong_account">O token não pertence a esta conta salva.</string>
+    <string name="connection_wrong_account">Esses dados não pertencem a esta conta salva.</string>
     <string name="connection_cancel">Cancelar</string>
     <string name="connection_connect">Conectar</string>
     <string name="connection_connecting">Conectando…</string>
@@ -11,9 +11,6 @@
     <string name="alias_identity_mismatch">O endereço não confirmou a identidade do servidor salvo. A conta não foi movida.</string>
     <string name="alias_missing_identity">Reconecte a um servidor atualizado no endereço salvo antes de fazer esta mudança.</string>
     <string name="alias_duplicate">Já existe uma conta nesse endereço para este usuário. Nenhum dado foi mesclado.</string>
-    <string name="connect_server_heading">Conectar servidor</string>
-    <string name="connect_server_step">1 · Servidor</string>
-    <string name="connect_access_step">2 · Acesso</string>
     <string name="connect_address">Endereço do servidor</string>
     <string name="connect_address_help">Use HTTPS ou um endereço IP privado com HTTP. Inclua a porta ou o caminho do servidor.</string>
     <string name="connect_hide_help">Ocultar ajuda</string>
@@ -25,18 +22,16 @@
     <string name="connect_server_name">Nome do servidor (opcional)</string>
     <string name="connect_api_token">Token de API</string>
     <string name="connect_token_help">No servidor Audiofonyx, abra seu perfil e vá em Tokens para criar um.</string>
-    <string name="connect_http_notice">O HTTP não criptografa o token. Use uma rede privada confiável ou uma VPN criptografada.</string>
+    <string name="connect_http_notice">O HTTP não criptografa a senha nem o token. Use uma rede privada confiável ou uma VPN criptografada.</string>
     <string name="connect_trust">Confio nesta rede privada</string>
     <string name="connect_confirm_private">Confirmar rede privada</string>
-    <string name="connect_failed">Não foi possível conectar. Confira o endereço, o certificado e o token do AudioFonyx.</string>
+    <string name="connect_failed">Não foi possível conectar. Verifique o endereço, o certificado e os dados de acesso.</string>
     <string name="connect_app">Conectando ao AudioFonyx…</string>
     <string name="nav_home">Início</string>
     <string name="nav_library">Biblioteca</string>
     <string name="nav_search">Buscar</string>
     <string name="nav_servers">Servidores</string>
     <string name="nav_opening_library">Abrindo sua biblioteca…</string>
-    <string name="connect_welcome">Sua música, em qualquer lugar</string>
-    <string name="connect_welcome_help">Conecte seu servidor para abrir sua biblioteca.</string>
     <string name="nav_sign_in">Entrar</string>
     <string name="nav_sign_in_again">Entrar novamente</string>
     <string name="nav_rename">Renomear</string>
@@ -66,4 +61,24 @@
     <string name="app_theme_light">Claro</string>
     <string name="app_theme_dark">Escuro</string>
     <string name="app_settings_open">Configurações do AudioFonyx</string>
+    <string name="welcome_tagline">Sua música e podcasts, do seu próprio servidor.</string>
+    <string name="welcome_library">Toda a sua biblioteca</string>
+    <string name="welcome_offline">Ouça offline</string>
+    <string name="welcome_car">No carro também</string>
+    <string name="welcome_start">Começar</string>
+    <string name="connect_title">Conecte seu servidor</string>
+    <string name="connect_method">Como você quer entrar?</string>
+    <string name="connect_method_user">Usuário</string>
+    <string name="connect_method_token">Token</string>
+    <string name="connect_username">Nome de usuário</string>
+    <string name="connect_password">Senha</string>
+    <string name="connect_show_password">Mostrar senha</string>
+    <string name="connect_hide_password">Ocultar senha</string>
+    <string name="connect_password_note">A senha não é salva neste telefone.</string>
+    <string name="connect_code">Código de verificação</string>
+    <string name="connect_code_needed">Digite o código do seu aplicativo autenticador.</string>
+    <string name="connect_rejected">Usuário, senha ou código incorretos.</string>
+    <string name="connect_too_many">Muitas tentativas. Aguarde alguns minutos e tente de novo.</string>
+    <string name="connect_sign_in">Entrar</string>
+    <string name="connect_back">Voltar</string>
 </resources>

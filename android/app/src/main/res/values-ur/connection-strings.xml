@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="connection_wrong_account">یہ ٹوکن اس محفوظ اکاؤنٹ کا نہیں۔</string>
+    <string name="connection_wrong_account">یہ معلومات اس محفوظ اکاؤنٹ کی نہیں ہیں۔</string>
     <string name="connection_cancel">منسوخ کریں</string>
     <string name="connection_connect">جڑیں</string>
     <string name="connection_connecting">رابطہ ہو رہا ہے…</string>
@@ -11,9 +11,6 @@
     <string name="alias_identity_mismatch">اس پتے سے محفوظ سرور کی شناخت کی تصدیق نہیں ہوئی۔ اکاؤنٹ منتقل نہیں کیا گیا۔</string>
     <string name="alias_missing_identity">یہ تبدیلی کرنے سے پہلے محفوظ پتے پر اپ ڈیٹ شدہ سرور سے دوبارہ جڑیں۔</string>
     <string name="alias_duplicate">اس پتے پر اس صارف کا اکاؤنٹ پہلے سے موجود ہے۔ کوئی ڈیٹا ضم نہیں کیا گیا۔</string>
-    <string name="connect_server_heading">سرور جوڑیں</string>
-    <string name="connect_server_step">1 · سرور</string>
-    <string name="connect_access_step">2 · رسائی</string>
     <string name="connect_address">سرور کا پتا</string>
     <string name="connect_address_help">کوئی HTTPS پتا، یا HTTP کے ساتھ نجی IP پتا استعمال کریں۔ سرور کا پورٹ یا پاتھ بھی شامل کریں۔</string>
     <string name="connect_hide_help">مدد چھپائیں</string>
@@ -25,18 +22,16 @@
     <string name="connect_server_name">سرور کا نام (اختیاری)</string>
     <string name="connect_api_token">اے پی آئی ٹوکن</string>
     <string name="connect_token_help">اپنے Audiofonyx سرور پر پروفائل کھولیں اور “ٹوکنز” میں جا کر ایک بنائیں۔</string>
-    <string name="connect_http_notice">بذریعہ HTTP ٹوکن انکرپٹ نہیں ہوتا۔ قابلِ اعتماد نجی نیٹ ورک یا انکرپٹڈ VPN استعمال کریں۔</string>
+    <string name="connect_http_notice">HTTP پاس ورڈ یا ٹوکن کو خفیہ نہیں کرتا۔ قابل اعتماد نجی نیٹ ورک یا خفیہ VPN استعمال کریں۔</string>
     <string name="connect_trust">مجھے اس نجی نیٹ ورک پر اعتماد ہے</string>
     <string name="connect_confirm_private">نجی نیٹ ورک کی تصدیق کریں</string>
-    <string name="connect_failed">رابطہ نہیں ہو سکا۔ پتا، سرٹیفکیٹ اور AudioFonyx کا ٹوکن چیک کریں۔</string>
+    <string name="connect_failed">رابطہ نہیں ہو سکا۔ پتہ، سرٹیفکیٹ اور سائن ان معلومات چیک کریں۔</string>
     <string name="connect_app">سرور AudioFonyx سے رابطہ ہو رہا ہے…</string>
     <string name="nav_home">ہوم</string>
     <string name="nav_library">لائبریری</string>
     <string name="nav_search">تلاش</string>
     <string name="nav_servers">سرورز</string>
     <string name="nav_opening_library">آپ کی لائبریری کھل رہی ہے…</string>
-    <string name="connect_welcome">آپ کی موسیقی، ہر جگہ</string>
-    <string name="connect_welcome_help">اپنی لائبریری کھولنے کے لیے سرور جوڑیں۔</string>
     <string name="nav_sign_in">سائن اِن کریں</string>
     <string name="nav_sign_in_again">دوبارہ سائن اِن کریں</string>
     <string name="nav_rename">نام بدلیں</string>
@@ -66,4 +61,24 @@
     <string name="app_theme_light">لائٹ</string>
     <string name="app_theme_dark">ڈارک</string>
     <string name="app_settings_open">ترتیبات (AudioFonyx)</string>
+    <string name="welcome_tagline">آپ کی موسیقی اور پوڈکاسٹ، آپ کے اپنے سرور سے۔</string>
+    <string name="welcome_library">آپ کی پوری لائبریری</string>
+    <string name="welcome_offline">آف لائن سنیں</string>
+    <string name="welcome_car">گاڑی میں بھی</string>
+    <string name="welcome_start">شروع کریں</string>
+    <string name="connect_title">اپنا سرور جوڑیں</string>
+    <string name="connect_method">آپ کیسے سائن ان کرنا چاہتے ہیں؟</string>
+    <string name="connect_method_user">صارف</string>
+    <string name="connect_method_token">ٹوکن</string>
+    <string name="connect_username">صارف نام</string>
+    <string name="connect_password">پاس ورڈ</string>
+    <string name="connect_show_password">پاس ورڈ دکھائیں</string>
+    <string name="connect_hide_password">پاس ورڈ چھپائیں</string>
+    <string name="connect_password_note">پاس ورڈ اس فون پر محفوظ نہیں ہوتا۔</string>
+    <string name="connect_code">تصدیقی کوڈ</string>
+    <string name="connect_code_needed">اپنی آتھنٹیکیٹر ایپ کا کوڈ درج کریں۔</string>
+    <string name="connect_rejected">صارف نام، پاس ورڈ یا کوڈ غلط ہے۔</string>
+    <string name="connect_too_many">بہت زیادہ کوششیں۔ چند منٹ انتظار کر کے دوبارہ کوشش کریں۔</string>
+    <string name="connect_sign_in">سائن ان</string>
+    <string name="connect_back">واپس</string>
 </resources>

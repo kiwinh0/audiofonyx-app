@@ -120,23 +120,6 @@ internal fun OpeningLibrary() {
 }
 
 @Composable
-internal fun WelcomeHeader() {
-    val gradient = Brush.linearGradient(listOf(Ink, Lagoon))
-    Surface(shape = MaterialTheme.shapes.extraLarge, contentColor = Color.White) {
-        Column(Modifier.fillMaxWidth().background(gradient).padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Image(painterResource(R.drawable.audiofonyx_wave), null, Modifier.size(56.dp))
-                Text("AudioFonyx", style = MaterialTheme.typography.headlineMedium)
-            }
-            Text(stringResource(R.string.connect_welcome), style = MaterialTheme.typography.titleLarge)
-            Text(stringResource(R.string.connect_welcome_help), color = Color(0xFFCBEBE4),
-                style = MaterialTheme.typography.bodyMedium)
-        }
-    }
-}
-
-@Composable
 internal fun SavedServerHeader(account: SavedAudioAccount, editingAddress: Boolean) {
     val provider = "AudioFonyx"
     Surface(shape = MaterialTheme.shapes.extraLarge, contentColor = Color.White) {

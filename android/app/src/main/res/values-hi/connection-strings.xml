@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="connection_wrong_account">यह टोकन इस सेव किए गए अकाउंट का नहीं है।</string>
+    <string name="connection_wrong_account">यह जानकारी इस सेव किए गए खाते की नहीं है।</string>
     <string name="connection_cancel">रद्द करें</string>
     <string name="connection_connect">कनेक्ट करें</string>
     <string name="connection_connecting">कनेक्ट हो रहा है…</string>
@@ -11,9 +11,6 @@
     <string name="alias_identity_mismatch">इस पते से सेव किए गए सर्वर की पहचान की पुष्टि नहीं हुई। अकाउंट में कुछ नहीं बदला।</string>
     <string name="alias_missing_identity">यह बदलाव करने से पहले सर्वर को अपडेट करें और उसके सेव किए गए पते पर फिर कनेक्ट करें।</string>
     <string name="alias_duplicate">इस पते पर इस यूज़र का अकाउंट पहले से है। कोई डेटा नहीं मिलाया गया।</string>
-    <string name="connect_server_heading">सर्वर कनेक्ट करें</string>
-    <string name="connect_server_step">1 · सर्वर</string>
-    <string name="connect_access_step">2 · एक्सेस</string>
     <string name="connect_address">सर्वर का पता</string>
     <string name="connect_address_help">HTTPS या प्राइवेट IP पते के साथ HTTP इस्तेमाल करें। सर्वर का पोर्ट या पाथ भी लिखें।</string>
     <string name="connect_hide_help">मदद छिपाएँ</string>
@@ -25,18 +22,16 @@
     <string name="connect_server_name">सर्वर का नाम (वैकल्पिक)</string>
     <string name="connect_api_token">API टोकन</string>
     <string name="connect_token_help">Audiofonyx सर्वर पर अपनी प्रोफ़ाइल खोलें और “टोकन” में जाकर एक बनाएँ।</string>
-    <string name="connect_http_notice">HTTP टोकन को एन्क्रिप्ट नहीं करता। भरोसेमंद प्राइवेट नेटवर्क या एन्क्रिप्टेड VPN इस्तेमाल करें।</string>
+    <string name="connect_http_notice">HTTP पासवर्ड या टोकन को एन्क्रिप्ट नहीं करता। भरोसेमंद निजी नेटवर्क या एन्क्रिप्टेड VPN इस्तेमाल करें।</string>
     <string name="connect_trust">मुझे इस प्राइवेट नेटवर्क पर भरोसा है</string>
     <string name="connect_confirm_private">प्राइवेट नेटवर्क की पुष्टि करें</string>
-    <string name="connect_failed">कनेक्ट नहीं हो सका। पता, सर्टिफ़िकेट और AudioFonyx टोकन जाँचें।</string>
+    <string name="connect_failed">कनेक्ट नहीं हो सका। पता, प्रमाणपत्र और साइन-इन जानकारी जाँचें।</string>
     <string name="connect_app">AudioFonyx से कनेक्ट हो रहा है…</string>
     <string name="nav_home">होम</string>
     <string name="nav_library">लाइब्रेरी</string>
     <string name="nav_search">खोजें</string>
     <string name="nav_servers">सर्वर</string>
     <string name="nav_opening_library">आपकी लाइब्रेरी खुल रही है…</string>
-    <string name="connect_welcome">आपका संगीत, कहीं भी</string>
-    <string name="connect_welcome_help">अपनी लाइब्रेरी खोलने के लिए सर्वर कनेक्ट करें।</string>
     <string name="nav_sign_in">साइन इन करें</string>
     <string name="nav_sign_in_again">फिर से साइन इन करें</string>
     <string name="nav_rename">नाम बदलें</string>
@@ -66,4 +61,24 @@
     <string name="app_theme_light">लाइट</string>
     <string name="app_theme_dark">डार्क</string>
     <string name="app_settings_open">AudioFonyx सेटिंग्स</string>
+    <string name="welcome_tagline">आपके अपने सर्वर से आपका संगीत और पॉडकास्ट।</string>
+    <string name="welcome_library">आपकी पूरी लाइब्रेरी</string>
+    <string name="welcome_offline">ऑफ़लाइन सुनें</string>
+    <string name="welcome_car">कार में भी</string>
+    <string name="welcome_start">शुरू करें</string>
+    <string name="connect_title">अपना सर्वर जोड़ें</string>
+    <string name="connect_method">आप कैसे साइन इन करना चाहते हैं?</string>
+    <string name="connect_method_user">उपयोगकर्ता</string>
+    <string name="connect_method_token">टोकन</string>
+    <string name="connect_username">उपयोगकर्ता नाम</string>
+    <string name="connect_password">पासवर्ड</string>
+    <string name="connect_show_password">पासवर्ड दिखाएँ</string>
+    <string name="connect_hide_password">पासवर्ड छिपाएँ</string>
+    <string name="connect_password_note">पासवर्ड इस फ़ोन पर सेव नहीं होता।</string>
+    <string name="connect_code">सत्यापन कोड</string>
+    <string name="connect_code_needed">अपने ऑथेंटिकेटर ऐप का कोड डालें।</string>
+    <string name="connect_rejected">उपयोगकर्ता नाम, पासवर्ड या कोड गलत है।</string>
+    <string name="connect_too_many">बहुत अधिक प्रयास। कुछ मिनट रुककर फिर कोशिश करें।</string>
+    <string name="connect_sign_in">साइन इन करें</string>
+    <string name="connect_back">वापस</string>
 </resources>

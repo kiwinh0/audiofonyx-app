@@ -314,6 +314,12 @@ pub enum CoreError {
     InvalidLibraryRequest,
     #[error("credential input is empty or invalid")]
     InvalidCredentialInput,
+    #[error("the username, password or code was rejected")]
+    SignInRejected,
+    #[error("the account needs a two-step verification code")]
+    TotpRequired,
+    #[error("too many sign-in attempts")]
+    TooManyAttempts,
 }
 
 impl From<PlaybackError> for CoreError {
@@ -353,6 +359,18 @@ impl AudiofonyxCore {
         endpoint: String,
     ) -> Result<FfiAudiofonyxServer, CoreError> {
         native::discover(endpoint).await
+    }
+
+    /// Trade a username and password for a token for this device.
+    pub async fn issue_audiofonyx_token(
+        &self,
+        endpoint: String,
+        username: String,
+        password: Vec<u8>,
+        totp_code: String,
+        label: String,
+    ) -> Result<Vec<u8>, CoreError> {
+        native::issue_token(endpoint, username, password, totp_code, label).await
     }
 
     pub async fn identify_audiofonyx(

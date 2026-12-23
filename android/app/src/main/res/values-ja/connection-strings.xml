@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="connection_wrong_account">このトークンは、保存したアカウントのものではありません。</string>
+    <string name="connection_wrong_account">この情報は保存済みのアカウントのものではありません。</string>
     <string name="connection_cancel">キャンセル</string>
     <string name="connection_connect">接続</string>
     <string name="connection_connecting">接続中…</string>
@@ -11,9 +11,6 @@
     <string name="alias_identity_mismatch">このアドレスでは、保存したサーバーと同じものか確認できませんでした。アカウントは移動していません。</string>
     <string name="alias_missing_identity">変更する前に、保存したアドレスで最新版のサーバーに接続し直してください。</string>
     <string name="alias_duplicate">そのアドレスには、このユーザーのアカウントがすでにあります。データは統合されていません。</string>
-    <string name="connect_server_heading">サーバーに接続</string>
-    <string name="connect_server_step">1 · サーバー</string>
-    <string name="connect_access_step">2 · アクセス</string>
     <string name="connect_address">サーバーのアドレス</string>
     <string name="connect_address_help">HTTPS、またはプライベートIPアドレスとHTTPを使ってください。サーバーのポートやパスも含めてください。</string>
     <string name="connect_hide_help">ヘルプを隠す</string>
@@ -25,18 +22,16 @@
     <string name="connect_server_name">サーバー名（任意）</string>
     <string name="connect_api_token">APIトークン</string>
     <string name="connect_token_help">Audiofonyxサーバーでプロフィールを開き、「トークン」で作成してください。</string>
-    <string name="connect_http_notice">HTTPではトークンが暗号化されません。信頼できるプライベートネットワークか、暗号化されたVPNを使ってください。</string>
+    <string name="connect_http_notice">HTTPではパスワードやトークンが暗号化されません。信頼できるプライベートネットワークか暗号化されたVPNを使ってください。</string>
     <string name="connect_trust">このプライベートネットワークを信頼する</string>
     <string name="connect_confirm_private">プライベートネットワークを確認</string>
-    <string name="connect_failed">接続できませんでした。アドレス、証明書、AudioFonyxのトークンを確認してください。</string>
+    <string name="connect_failed">接続できませんでした。アドレス、証明書、ログイン情報を確認してください。</string>
     <string name="connect_app">AudioFonyxに接続中…</string>
     <string name="nav_home">ホーム</string>
     <string name="nav_library">ライブラリ</string>
     <string name="nav_search">検索</string>
     <string name="nav_servers">サーバー</string>
     <string name="nav_opening_library">ライブラリを開いています…</string>
-    <string name="connect_welcome">音楽を、どこでも</string>
-    <string name="connect_welcome_help">サーバーに接続してライブラリを開きましょう。</string>
     <string name="nav_sign_in">ログイン</string>
     <string name="nav_sign_in_again">もう一度ログイン</string>
     <string name="nav_rename">名前を変更</string>
@@ -66,4 +61,24 @@
     <string name="app_theme_light">ライト</string>
     <string name="app_theme_dark">ダーク</string>
     <string name="app_settings_open">AudioFonyxの設定</string>
+    <string name="welcome_tagline">自分のサーバーから、音楽とポッドキャストを。</string>
+    <string name="welcome_library">ライブラリのすべてを</string>
+    <string name="welcome_offline">オフラインで再生</string>
+    <string name="welcome_car">車の中でも</string>
+    <string name="welcome_start">はじめる</string>
+    <string name="connect_title">サーバーに接続</string>
+    <string name="connect_method">ログイン方法</string>
+    <string name="connect_method_user">ユーザー</string>
+    <string name="connect_method_token">トークン</string>
+    <string name="connect_username">ユーザー名</string>
+    <string name="connect_password">パスワード</string>
+    <string name="connect_show_password">パスワードを表示</string>
+    <string name="connect_hide_password">パスワードを隠す</string>
+    <string name="connect_password_note">パスワードはこの端末に保存されません。</string>
+    <string name="connect_code">確認コード</string>
+    <string name="connect_code_needed">認証アプリのコードを入力してください。</string>
+    <string name="connect_rejected">ユーザー名、パスワード、またはコードが違います。</string>
+    <string name="connect_too_many">試行回数が多すぎます。数分待ってからもう一度お試しください。</string>
+    <string name="connect_sign_in">ログイン</string>
+    <string name="connect_back">戻る</string>
 </resources>

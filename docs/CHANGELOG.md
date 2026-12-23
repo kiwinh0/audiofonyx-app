@@ -2,6 +2,8 @@
 
 ## Unreleased — Android-only source baseline
 
+- A welcome screen on first use, and a redesigned connection screen.
+- Sign in with a username and password, including two-step verification, or with an access token.
 - Native Audiofonyx Server account connection, catalog, playback, favorites, playlists, podcasts and downloads.
 - Shared Android and Android Auto media session, with account-isolated media access and queue recovery.
 - Covers are requested at 800 pixels, which saves data, shows a sharper cover in the player and also covers originals over the 4 MB limit. This needs a server that supports the `size` parameter; earlier servers keep sending the original.

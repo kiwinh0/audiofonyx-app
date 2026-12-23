@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="connection_wrong_account">Το token δεν ανήκει σε αυτόν τον αποθηκευμένο λογαριασμό.</string>
+    <string name="connection_wrong_account">Αυτά τα στοιχεία δεν ανήκουν σε αυτόν τον αποθηκευμένο λογαριασμό.</string>
     <string name="connection_cancel">Άκυρο</string>
     <string name="connection_connect">Σύνδεση</string>
     <string name="connection_connecting">Σύνδεση…</string>
@@ -11,9 +11,6 @@
     <string name="alias_identity_mismatch">Η διεύθυνση δεν επιβεβαίωσε την ταυτότητα του αποθηκευμένου διακομιστή. Ο λογαριασμός δεν μεταφέρθηκε.</string>
     <string name="alias_missing_identity">Συνδεθείτε ξανά σε ενημερωμένο διακομιστή στην αποθηκευμένη του διεύθυνση πριν κάνετε αυτή την αλλαγή.</string>
     <string name="alias_duplicate">Υπάρχει ήδη λογαριασμός σε αυτή τη διεύθυνση για αυτόν τον χρήστη. Δεν συγχωνεύτηκαν δεδομένα.</string>
-    <string name="connect_server_heading">Σύνδεση διακομιστή</string>
-    <string name="connect_server_step">1 · Διακομιστής</string>
-    <string name="connect_access_step">2 · Πρόσβαση</string>
     <string name="connect_address">Διεύθυνση διακομιστή</string>
     <string name="connect_address_help">Χρησιμοποιήστε HTTPS ή ιδιωτική διεύθυνση IP με HTTP. Συμπεριλάβετε τη θύρα ή τη διαδρομή του διακομιστή.</string>
     <string name="connect_hide_help">Απόκρυψη βοήθειας</string>
@@ -25,18 +22,16 @@
     <string name="connect_server_name">Όνομα διακομιστή (προαιρετικά)</string>
     <string name="connect_api_token">Token API</string>
     <string name="connect_token_help">Στον διακομιστή Audiofonyx, ανοίξτε το προφίλ σας και πηγαίνετε στα Token για να δημιουργήσετε ένα.</string>
-    <string name="connect_http_notice">Το HTTP δεν κρυπτογραφεί το token. Χρησιμοποιήστε αξιόπιστο ιδιωτικό δίκτυο ή κρυπτογραφημένο VPN.</string>
+    <string name="connect_http_notice">Το HTTP δεν κρυπτογραφεί τον κωδικό ή το διακριτικό. Χρησιμοποιήστε αξιόπιστο ιδιωτικό δίκτυο ή κρυπτογραφημένο VPN.</string>
     <string name="connect_trust">Εμπιστεύομαι αυτό το ιδιωτικό δίκτυο</string>
     <string name="connect_confirm_private">Επιβεβαίωση ιδιωτικού δικτύου</string>
-    <string name="connect_failed">Η σύνδεση απέτυχε. Ελέγξτε τη διεύθυνση, το πιστοποιητικό και το token του AudioFonyx.</string>
+    <string name="connect_failed">Η σύνδεση απέτυχε. Ελέγξτε τη διεύθυνση, το πιστοποιητικό και τα στοιχεία σύνδεσης.</string>
     <string name="connect_app">Σύνδεση με το AudioFonyx…</string>
     <string name="nav_home">Αρχική</string>
     <string name="nav_library">Βιβλιοθήκη</string>
     <string name="nav_search">Αναζήτηση</string>
     <string name="nav_servers">Διακομιστές</string>
     <string name="nav_opening_library">Άνοιγμα της βιβλιοθήκης σας…</string>
-    <string name="connect_welcome">Η μουσική σας, παντού</string>
-    <string name="connect_welcome_help">Συνδέστε τον διακομιστή σας για να ανοίξετε τη βιβλιοθήκη σας.</string>
     <string name="nav_sign_in">Είσοδος</string>
     <string name="nav_sign_in_again">Είσοδος ξανά</string>
     <string name="nav_rename">Μετονομασία</string>
@@ -66,4 +61,24 @@
     <string name="app_theme_light">Ανοιχτό</string>
     <string name="app_theme_dark">Σκούρο</string>
     <string name="app_settings_open">Ρυθμίσεις του AudioFonyx</string>
+    <string name="welcome_tagline">Η μουσική και τα podcast σας, από τον δικό σας διακομιστή.</string>
+    <string name="welcome_library">Όλη η βιβλιοθήκη σας</string>
+    <string name="welcome_offline">Ακρόαση εκτός σύνδεσης</string>
+    <string name="welcome_car">Και στο αυτοκίνητο</string>
+    <string name="welcome_start">Ξεκινήστε</string>
+    <string name="connect_title">Συνδέστε τον διακομιστή σας</string>
+    <string name="connect_method">Πώς θέλετε να συνδεθείτε;</string>
+    <string name="connect_method_user">Χρήστης</string>
+    <string name="connect_method_token">Διακριτικό</string>
+    <string name="connect_username">Όνομα χρήστη</string>
+    <string name="connect_password">Κωδικός πρόσβασης</string>
+    <string name="connect_show_password">Εμφάνιση κωδικού</string>
+    <string name="connect_hide_password">Απόκρυψη κωδικού</string>
+    <string name="connect_password_note">Ο κωδικός δεν αποθηκεύεται σε αυτό το τηλέφωνο.</string>
+    <string name="connect_code">Κωδικός επαλήθευσης</string>
+    <string name="connect_code_needed">Πληκτρολογήστε τον κωδικό από την εφαρμογή ελέγχου ταυτότητας.</string>
+    <string name="connect_rejected">Λάθος όνομα χρήστη, κωδικός πρόσβασης ή κωδικός.</string>
+    <string name="connect_too_many">Πάρα πολλές προσπάθειες. Περιμένετε λίγα λεπτά και δοκιμάστε ξανά.</string>
+    <string name="connect_sign_in">Σύνδεση</string>
+    <string name="connect_back">Πίσω</string>
 </resources>

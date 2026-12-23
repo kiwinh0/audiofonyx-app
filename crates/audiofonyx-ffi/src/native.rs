@@ -170,6 +170,9 @@ fn public_error(error: NativeError) -> CoreError {
         NativeError::Unreachable => CoreError::ServerUnreachable,
         NativeError::PlaylistEditingUnsupported => CoreError::PlaylistReorderUnsupported,
         NativeError::Unauthorized => CoreError::InvalidCredentialInput,
+        NativeError::SignInRejected => CoreError::SignInRejected,
+        NativeError::TotpRequired => CoreError::TotpRequired,
+        NativeError::TooManyAttempts => CoreError::TooManyAttempts,
         NativeError::InvalidTrackId => CoreError::InvalidTrack,
         NativeError::Forbidden => CoreError::PermissionDenied,
         NativeError::SearchTooLong | NativeError::InvalidInput => CoreError::InvalidLibraryRequest,
@@ -212,6 +215,26 @@ pub(super) async fn discover(address: String) -> Result<FfiAudiofonyxServer, Cor
         version: server.version,
         api_version: server.api_version,
     })
+}
+
+pub(super) async fn issue_token(
+    address: String,
+    username: String,
+    password: Vec<u8>,
+    totp_code: String,
+    label: String,
+) -> Result<Vec<u8>, CoreError> {
+    let password = credential(password)?;
+    let token = adapter_audiofonyx::issue_token(
+        &endpoint(&address)?,
+        username.trim(),
+        &password,
+        totp_code.trim(),
+        &label,
+    )
+    .await
+    .map_err(public_error)?;
+    Ok(token.expose_secret().as_bytes().to_vec())
 }
 
 pub(super) async fn identify(

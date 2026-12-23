@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="connection_wrong_account">টোকেনটি এই সেভ করা অ্যাকাউন্টের নয়।</string>
+    <string name="connection_wrong_account">এই তথ্য এই সংরক্ষিত অ্যাকাউন্টের নয়।</string>
     <string name="connection_cancel">বাতিল করুন</string>
     <string name="connection_connect">কানেক্ট করুন</string>
     <string name="connection_connecting">কানেক্ট হচ্ছে…</string>
@@ -11,9 +11,6 @@
     <string name="alias_identity_mismatch">এই ঠিকানা সেভ করা সার্ভারের পরিচয় নিশ্চিত করেনি। অ্যাকাউন্টে কিছু বদলায়নি।</string>
     <string name="alias_missing_identity">এই বদলটি করার আগে আপডেট করা সার্ভারে তার সেভ করা ঠিকানায় আবার কানেক্ট করুন।</string>
     <string name="alias_duplicate">ওই ঠিকানায় এই ইউজারের অ্যাকাউন্ট আগে থেকেই আছে। কোনো ডেটা মেশানো হয়নি।</string>
-    <string name="connect_server_heading">সার্ভার কানেক্ট করুন</string>
-    <string name="connect_server_step">1 · সার্ভার</string>
-    <string name="connect_access_step">2 · অ্যাক্সেস</string>
     <string name="connect_address">সার্ভারের ঠিকানা</string>
     <string name="connect_address_help">HTTPS বা প্রাইভেট IP ঠিকানার সঙ্গে HTTP ব্যবহার করুন। সার্ভারের পোর্ট বা পাথও লিখুন।</string>
     <string name="connect_hide_help">সাহায্য লুকান</string>
@@ -25,18 +22,16 @@
     <string name="connect_server_name">সার্ভারের নাম (ঐচ্ছিক)</string>
     <string name="connect_api_token">API টোকেন</string>
     <string name="connect_token_help">Audiofonyx সার্ভারে আপনার প্রোফাইল খুলে “টোকেন”-এ গিয়ে একটি তৈরি করুন।</string>
-    <string name="connect_http_notice">HTTP টোকেন এনক্রিপ্ট করে না। বিশ্বস্ত প্রাইভেট নেটওয়ার্ক বা এনক্রিপ্টেড VPN ব্যবহার করুন।</string>
+    <string name="connect_http_notice">HTTP আপনার পাসওয়ার্ড বা টোকেন এনক্রিপ্ট করে না। বিশ্বস্ত ব্যক্তিগত নেটওয়ার্ক বা এনক্রিপ্টেড VPN ব্যবহার করুন।</string>
     <string name="connect_trust">আমি এই প্রাইভেট নেটওয়ার্ক বিশ্বাস করি</string>
     <string name="connect_confirm_private">প্রাইভেট নেটওয়ার্ক নিশ্চিত করুন</string>
-    <string name="connect_failed">কানেক্ট করা যায়নি। ঠিকানা, সার্টিফিকেট ও AudioFonyx টোকেন দেখে নিন।</string>
+    <string name="connect_failed">সংযোগ করা যায়নি। ঠিকানা, সার্টিফিকেট ও সাইন-ইন তথ্য যাচাই করুন।</string>
     <string name="connect_app">AudioFonyx-এর সঙ্গে কানেক্ট হচ্ছে…</string>
     <string name="nav_home">হোম</string>
     <string name="nav_library">লাইব্রেরি</string>
     <string name="nav_search">খুঁজুন</string>
     <string name="nav_servers">সার্ভার</string>
     <string name="nav_opening_library">আপনার লাইব্রেরি খোলা হচ্ছে…</string>
-    <string name="connect_welcome">আপনার গান, যেখানেই থাকুন</string>
-    <string name="connect_welcome_help">আপনার লাইব্রেরি খুলতে সার্ভার কানেক্ট করুন।</string>
     <string name="nav_sign_in">সাইন ইন করুন</string>
     <string name="nav_sign_in_again">আবার সাইন ইন করুন</string>
     <string name="nav_rename">নাম বদলান</string>
@@ -66,4 +61,24 @@
     <string name="app_theme_light">লাইট</string>
     <string name="app_theme_dark">ডার্ক</string>
     <string name="app_settings_open">AudioFonyx সেটিংস</string>
+    <string name="welcome_tagline">আপনার নিজের সার্ভার থেকে আপনার গান ও পডকাস্ট।</string>
+    <string name="welcome_library">আপনার পুরো লাইব্রেরি</string>
+    <string name="welcome_offline">অফলাইনে শুনুন</string>
+    <string name="welcome_car">গাড়িতেও</string>
+    <string name="welcome_start">শুরু করুন</string>
+    <string name="connect_title">আপনার সার্ভার সংযুক্ত করুন</string>
+    <string name="connect_method">কীভাবে সাইন ইন করতে চান?</string>
+    <string name="connect_method_user">ব্যবহারকারী</string>
+    <string name="connect_method_token">টোকেন</string>
+    <string name="connect_username">ব্যবহারকারীর নাম</string>
+    <string name="connect_password">পাসওয়ার্ড</string>
+    <string name="connect_show_password">পাসওয়ার্ড দেখান</string>
+    <string name="connect_hide_password">পাসওয়ার্ড লুকান</string>
+    <string name="connect_password_note">পাসওয়ার্ড এই ফোনে সংরক্ষণ করা হয় না।</string>
+    <string name="connect_code">যাচাই কোড</string>
+    <string name="connect_code_needed">আপনার অথেনটিকেটর অ্যাপের কোডটি লিখুন।</string>
+    <string name="connect_rejected">ব্যবহারকারীর নাম, পাসওয়ার্ড বা কোড ভুল।</string>
+    <string name="connect_too_many">অনেকবার চেষ্টা হয়েছে। কয়েক মিনিট পরে আবার চেষ্টা করুন।</string>
+    <string name="connect_sign_in">সাইন ইন</string>
+    <string name="connect_back">ফিরে যান</string>
 </resources>

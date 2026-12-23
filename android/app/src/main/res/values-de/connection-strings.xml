@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="connection_wrong_account">Das Token gehört nicht zu diesem gespeicherten Konto.</string>
+    <string name="connection_wrong_account">Diese Daten gehören nicht zu diesem gespeicherten Konto.</string>
     <string name="connection_cancel">Abbrechen</string>
     <string name="connection_connect">Verbinden</string>
     <string name="connection_connecting">Wird verbunden…</string>
@@ -11,9 +11,6 @@
     <string name="alias_identity_mismatch">Die Adresse hat die Identität des gespeicherten Servers nicht bestätigt. Das Konto wurde nicht verschoben.</string>
     <string name="alias_missing_identity">Verbinde dich unter der gespeicherten Adresse neu mit einem aktualisierten Server, bevor du das änderst.</string>
     <string name="alias_duplicate">Unter dieser Adresse gibt es für diesen Benutzernamen schon ein Konto. Es wurden keine Daten zusammengeführt.</string>
-    <string name="connect_server_heading">Server verbinden</string>
-    <string name="connect_server_step">1 · Server</string>
-    <string name="connect_access_step">2 · Zugang</string>
     <string name="connect_address">Serveradresse</string>
     <string name="connect_address_help">Verwende HTTPS oder eine private IP-Adresse mit HTTP. Gib auch den Port oder Pfad des Servers an.</string>
     <string name="connect_hide_help">Hilfe ausblenden</string>
@@ -25,18 +22,16 @@
     <string name="connect_server_name">Name des Servers (optional)</string>
     <string name="connect_api_token">API-Token</string>
     <string name="connect_token_help">Öffne auf dem Audiofonyx-Server dein Profil und erstelle unter „Token“ ein neues.</string>
-    <string name="connect_http_notice">HTTP verschlüsselt das Token nicht. Nutze ein vertrauenswürdiges privates Netzwerk oder ein verschlüsseltes VPN.</string>
+    <string name="connect_http_notice">HTTP verschlüsselt weder Passwort noch Token. Nutze ein vertrauenswürdiges privates Netzwerk oder ein verschlüsseltes VPN.</string>
     <string name="connect_trust">Ich vertraue diesem privaten Netzwerk</string>
     <string name="connect_confirm_private">Privates Netzwerk bestätigen</string>
-    <string name="connect_failed">Verbindung fehlgeschlagen. Prüfe die Adresse, das Zertifikat und das AudioFonyx-Token.</string>
+    <string name="connect_failed">Verbindung fehlgeschlagen. Prüfe Adresse, Zertifikat und Anmeldedaten.</string>
     <string name="connect_app">Verbindung zu AudioFonyx wird hergestellt…</string>
     <string name="nav_home">Startseite</string>
     <string name="nav_library">Bibliothek</string>
     <string name="nav_search">Suchen</string>
     <string name="nav_servers">Server</string>
     <string name="nav_opening_library">Deine Bibliothek wird geöffnet…</string>
-    <string name="connect_welcome">Deine Musik, überall</string>
-    <string name="connect_welcome_help">Verbinde deinen Server, um deine Bibliothek zu öffnen.</string>
     <string name="nav_sign_in">Anmelden</string>
     <string name="nav_sign_in_again">Neu anmelden</string>
     <string name="nav_rename">Umbenennen</string>
@@ -66,4 +61,24 @@
     <string name="app_theme_light">Hell</string>
     <string name="app_theme_dark">Dunkel</string>
     <string name="app_settings_open">AudioFonyx-Einstellungen</string>
+    <string name="welcome_tagline">Deine Musik und Podcasts von deinem eigenen Server.</string>
+    <string name="welcome_library">Deine ganze Bibliothek</string>
+    <string name="welcome_offline">Offline hören</string>
+    <string name="welcome_car">Auch im Auto</string>
+    <string name="welcome_start">Los geht\'s</string>
+    <string name="connect_title">Server verbinden</string>
+    <string name="connect_method">Wie möchtest du dich anmelden?</string>
+    <string name="connect_method_user">Benutzer</string>
+    <string name="connect_method_token">Token</string>
+    <string name="connect_username">Benutzername</string>
+    <string name="connect_password">Passwort</string>
+    <string name="connect_show_password">Passwort anzeigen</string>
+    <string name="connect_hide_password">Passwort verbergen</string>
+    <string name="connect_password_note">Das Passwort wird nicht auf diesem Telefon gespeichert.</string>
+    <string name="connect_code">Bestätigungscode</string>
+    <string name="connect_code_needed">Gib den Code aus deiner Authenticator-App ein.</string>
+    <string name="connect_rejected">Benutzername, Passwort oder Code falsch.</string>
+    <string name="connect_too_many">Zu viele Versuche. Warte ein paar Minuten und versuche es erneut.</string>
+    <string name="connect_sign_in">Anmelden</string>
+    <string name="connect_back">Zurück</string>
 </resources>

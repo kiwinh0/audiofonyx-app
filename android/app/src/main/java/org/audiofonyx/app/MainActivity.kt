@@ -19,6 +19,9 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.lifecycleScope
+import androidx.compose.foundation.background
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -35,6 +38,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.material3.LinearProgressIndicator
@@ -43,7 +47,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.key
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -341,14 +344,20 @@ class MainActivity : ComponentActivity() {
         }, MoreExecutors.directExecutor())
     }
 
-    private fun connectAudioFonyx(endpoint: String, alias: String, token: String, saved: SavedAudioAccount?, privateHttpConfirmed: Boolean, changeAddress: Boolean) {
+    private fun connectAudioFonyx(endpoint: String, alias: String, secret: SignInSecret, saved: SavedAudioAccount?, privateHttpConfirmed: Boolean, changeAddress: Boolean) {
         val app = application as AudiofonyxApplication
         accountState = accountState.copy(busy = true, message = getString(R.string.connect_app))
         lifecycleScope.launch {
             accountState = try {
-                app.detached { signInAudioFonyx(endpoint, alias, token, saved, privateHttpConfirmed, changeAddress) }
+                app.detached { signInAudioFonyx(endpoint, alias, secret, saved, privateHttpConfirmed, changeAddress) }
             } catch (cancelled: CancellationException) {
                 throw cancelled
+            } catch (_: CoreException.TotpRequired) {
+                app.state().copy(busy = false, needsCode = true, message = getString(R.string.connect_code_needed))
+            } catch (_: CoreException.SignInRejected) {
+                app.state().copy(busy = false, needsCode = accountState.needsCode, message = getString(R.string.connect_rejected))
+            } catch (_: CoreException.TooManyAttempts) {
+                app.state().copy(busy = false, needsCode = accountState.needsCode, message = getString(R.string.connect_too_many))
             } catch (_: AccountIdentityMismatch) {
                 app.state().copy(busy = false, message = getString(R.string.connection_wrong_account))
             } catch (_: ServerIdentityMismatch) {
@@ -657,7 +666,7 @@ private fun AudiofonyxHome(
     accountState: AudioConnectionState,
     app: AudiofonyxApplication,
     onProbeServer: suspend (String) -> String,
-    onConnect: (String, String, String, SavedAudioAccount?, Boolean, Boolean) -> Unit,
+    onConnect: (String, String, SignInSecret, SavedAudioAccount?, Boolean, Boolean) -> Unit,
     onSelectLibrary: (String) -> Unit,
     onSelectAccount: (String) -> Unit,
     onRenameAccount: (String, String) -> Unit,
@@ -693,6 +702,16 @@ private fun AudiofonyxHome(
     var checkRequested by remember { mutableStateOf(false) }
     var serverName by rememberSaveable { mutableStateOf("") }
     val password = remember(accountState.account?.accountId) { TextFieldState() }
+    val token = remember(accountState.account?.accountId) { TextFieldState() }
+    var useToken by rememberSaveable { mutableStateOf(false) }
+    var username by rememberSaveable { mutableStateOf("") }
+    var code by remember { mutableStateOf("") }
+    var welcomed by rememberSaveable { mutableStateOf(false) }
+    fun forgetSecrets() {
+        password.clearText()
+        token.clearText()
+        code = ""
+    }
     var showAddAccount by rememberSaveable { mutableStateOf(false) }
     var destination by rememberSaveable(accountState.account?.credentialReference) { mutableStateOf(HomeDestination.Home) }
     var selectedAlbum by rememberSaveable(accountState.account?.credentialReference, accountState.selectedLibraryId,
@@ -757,7 +776,8 @@ private fun AudiofonyxHome(
         endpoint = ""
         serverName = ""
         showServerHelp = false
-        password.clearText()
+        forgetSecrets()
+        username = ""
         showAddAccount = true
     }
     val reconnect: (SavedAudioAccount, Boolean) -> Unit = { saved, changeAddress ->
@@ -766,7 +786,8 @@ private fun AudiofonyxHome(
         confirmAddressChange = false
         endpoint = saved.endpoint
         serverName = saved.displayName
-        password.clearText()
+        forgetSecrets()
+        username = saved.username
         checkRequested = false
         connectionFeedback = null
         showServerHelp = false
@@ -800,11 +821,24 @@ private fun AudiofonyxHome(
         target = null
         editingAddress = false
         confirmAddressChange = false
-        password.clearText()
+        forgetSecrets()
         showAddAccount = false
         checkRequested = false
         connectionFeedback = null
         showServerHelp = false
+    }
+    LaunchedEffect(showConnection) { if (!showConnection) forgetSecrets() }
+    // A token is used once and cleared; a password stays for the code or a retry.
+    fun submit(changeAddress: Boolean) {
+        val secret = if (useToken) SignInSecret.Token(token.text.toString())
+            else SignInSecret.Password(username.trim(), password.text.toString(), code)
+        onConnect(endpoint, serverName, secret, savedTarget, privateHttpConfirmed, changeAddress)
+        token.clearText()
+        code = ""
+    }
+    if (!hasAccounts && !welcomed) {
+        WelcomeScreen { welcomed = true }
+        return
     }
     if (confirmAddressChange && editingAddress && savedTarget != null) {
         AlertDialog(
@@ -819,8 +853,7 @@ private fun AudiofonyxHome(
             confirmButton = {
                 TextButton(onClick = {
                     confirmAddressChange = false
-                    onConnect(endpoint, serverName, password.text.toString(), savedTarget, privateHttpConfirmed, true)
-                    password.clearText()
+                    submit(changeAddress = true)
                 }) { Text(stringResource(R.string.alias_confirm)) }
             },
             dismissButton = {
@@ -830,6 +863,7 @@ private fun AudiofonyxHome(
     }
 
     BackHandler(showAddAccount && hasAccounts, onBack = ::leaveConnection)
+    BackHandler(!hasAccounts) { welcomed = false }
     BackHandler(!showConnection && !showPlayer && destination != HomeDestination.Home) {
         destination = HomeDestination.Home
     }
@@ -845,12 +879,12 @@ private fun AudiofonyxHome(
             coverCache, if (state.artworkId == null) org.audiofonyx.app.playback.CarArtKind.Track
             else org.audiofonyx.app.playback.CarArtKind.Album, maxPixels = 800)
     } else null
-    ListeningAtmosphere(picture) {
+    ConnectionTheme(active = showConnection) { ListeningAtmosphere(picture) {
         CompositionLocalProvider(
             LocalListeningAccount provides accountState.account?.let { app to it },
             LocalTrackCovers provides thumbnails,
         ) {
-            Column(Modifier.fillMaxSize().libraryLight().safeDrawingPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(Modifier.fillMaxSize().then(if (showConnection) Modifier.background(ConnectionBackground) else Modifier.libraryLight()).safeDrawingPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
                 Column(
                     modifier = Modifier
                         .weight(1f)
@@ -865,17 +899,19 @@ private fun AudiofonyxHome(
                 ) {
                     if (showConnection) {
                         val focus = LocalFocusManager.current
-                        if (!hasAccounts) WelcomeHeader()
-                        else if (savedTarget != null) SavedServerHeader(savedTarget, editingAddress)
-                        else ScreenHeading(stringResource(R.string.connect_server_heading), null)
-                        SectionHeading(stringResource(R.string.connect_server_step))
+                        IconButton(
+                            onClick = { if (hasAccounts) leaveConnection() else welcomed = false },
+                            enabled = !accountState.busy, modifier = Modifier.align(Alignment.Start),
+                        ) { Icon(painterResource(R.drawable.ic_back), stringResource(R.string.connect_back)) }
+                        if (savedTarget != null) SavedServerHeader(savedTarget, editingAddress)
+                        else ScreenHeading(stringResource(R.string.connect_title), null)
                         OutlinedTextField(
                             value = endpoint,
                             readOnly = savedTarget != null && !editingAddress,
                             enabled = !accountState.busy,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Next),
                             onValueChange = {
-                                if (endpoint != it) password.clearText()
+                                if (endpoint != it) forgetSecrets()
                                 endpoint = it
                                 checkRequested = false
                                 connectionFeedback = null
@@ -904,13 +940,10 @@ private fun AudiofonyxHome(
                         connectionFeedback?.let { Notice(it, busy = checkRequested, error = probeFailed && !checkRequested) }
                         if (savedTarget == null) OutlinedTextField(serverName, { serverName = it }, label = { Text(stringResource(R.string.connect_server_name)) },
                             enabled = !accountState.busy, singleLine = true, modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
-                        SectionHeading(stringResource(R.string.connect_access_step))
-                        OutlinedSecureTextField(
-                            state = password, enabled = !accountState.busy,
-                            label = { Text(stringResource(R.string.connect_api_token)) },
-                            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                        AccessFields(
+                            useToken, { useToken = it }, username, { username = it }, password, token,
+                            code, { code = it }, accountState.needsCode, !accountState.busy,
                         )
-                        Notice(stringResource(R.string.connect_token_help))
                         if (privateHttp) {
                             Notice(stringResource(R.string.connect_http_notice))
                             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -927,12 +960,12 @@ private fun AudiofonyxHome(
                                 focus.clearFocus()
                                 if (editingAddress) confirmAddressChange = true
                                 else {
-                                    onConnect(endpoint, serverName, password.text.toString(), savedTarget, privateHttpConfirmed, false)
-                                    password.clearText()
+                                    submit(changeAddress = false)
                                 }
                             },
                             enabled = !accountState.busy && !checkRequested && endpoint.isNotBlank() &&
-                                password.text.isNotBlank() && (!privateHttp || privateHttpConfirmed) &&
+                                (if (useToken) token.text.isNotBlank() else username.isNotBlank() && password.text.isNotEmpty()) &&
+                                (!privateHttp || privateHttpConfirmed) &&
                                 (!editingAddress || runCatching { app.core.validateServerEndpoint(endpoint) }.getOrNull()
                                     ?.let { it != savedTarget?.endpoint } == true),
                             modifier = Modifier.fillMaxWidth().padding(top = 16.dp).heightIn(min = 52.dp),
@@ -940,11 +973,8 @@ private fun AudiofonyxHome(
                             Text(when {
                                 accountState.busy -> stringResource(R.string.connection_connecting)
                                 editingAddress -> stringResource(R.string.alias_change)
-                                else -> stringResource(R.string.connection_connect)
+                                else -> stringResource(R.string.connect_sign_in)
                             })
-                        }
-                        if (hasAccounts) TextButton(onClick = ::leaveConnection, enabled = !accountState.busy) {
-                            Text(uiText(R.string.ui_cancel))
                         }
                     }
                     val account = accountState.account
@@ -1115,5 +1145,5 @@ private fun AudiofonyxHome(
                 onSeek, onSpeed, onQueueAction, onRepeat, onShuffle,
             )
         }
-    }
+    } }
 }

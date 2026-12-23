@@ -120,6 +120,8 @@ internal data class AudioConnectionState(
     val offlineOnly: Boolean = false,
     val message: String? = null,
     val busy: Boolean = false,
+    /** The last sign-in stopped to ask for a two-step code. */
+    val needsCode: Boolean = false,
 )
 
 internal val SavedAudioAccount.isAudioFonyx: Boolean get() = provider == "audiofonyx"
@@ -312,7 +314,7 @@ class AudiofonyxApplication : Application() {
     }
 
     internal suspend fun signInAudioFonyx(
-        address: String, alias: String, secret: String, saved: SavedAudioAccount? = null, privateHttpConfirmed: Boolean = false,
+        address: String, alias: String, secret: SignInSecret, saved: SavedAudioAccount? = null, privateHttpConfirmed: Boolean = false,
         changeAddress: Boolean = false,
     ): AudioConnectionState = operationLock.withLock {
         withContext(Dispatchers.IO) {
@@ -333,7 +335,18 @@ class AudiofonyxApplication : Application() {
             val privateNetwork = if (endpoint.startsWith("http://")) checkNotNull(activeNetwork()) else null
             val server = core.discoverAudiofonyx(endpoint)
             if (privateNetwork != null) check(activeNetwork() == privateNetwork)
-            val token = secret.trim().toByteArray(Charsets.UTF_8)
+            val token = when (secret) {
+                is SignInSecret.Token -> secret.value.trim().toByteArray(Charsets.UTF_8)
+                is SignInSecret.Password -> {
+                    val password = secret.password.toByteArray(Charsets.UTF_8)
+                    try {
+                        core.issueAudiofonyxToken(endpoint, secret.username, password, secret.code,
+                            "AudioFonyx Android · ${android.os.Build.MODEL}")
+                    } finally {
+                        password.fill(0)
+                    }
+                }
+            }
             val reference = UUID.randomUUID().toString()
             var selectionChanged = false
             var catalog: FfiAudiofonyxCatalog? = null

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="connection_wrong_account">Het token hoort niet bij dit opgeslagen account.</string>
+    <string name="connection_wrong_account">Deze gegevens horen niet bij dit bewaarde account.</string>
     <string name="connection_cancel">Annuleren</string>
     <string name="connection_connect">Verbinden</string>
     <string name="connection_connecting">Verbinden…</string>
@@ -11,9 +11,6 @@
     <string name="alias_identity_mismatch">Het adres heeft de identiteit van de opgeslagen server niet bevestigd. Het account is niet verplaatst.</string>
     <string name="alias_missing_identity">Maak eerst via het opgeslagen adres opnieuw verbinding met een bijgewerkte server voordat je dit wijzigt.</string>
     <string name="alias_duplicate">Op dat adres bestaat al een account voor deze gebruiker. Er zijn geen gegevens samengevoegd.</string>
-    <string name="connect_server_heading">Server verbinden</string>
-    <string name="connect_server_step">1 · Server</string>
-    <string name="connect_access_step">2 · Toegang</string>
     <string name="connect_address">Serveradres</string>
     <string name="connect_address_help">Gebruik HTTPS, of een privé-IP-adres met HTTP. Vermeld ook de poort of het pad van de server.</string>
     <string name="connect_hide_help">Hulp verbergen</string>
@@ -25,18 +22,16 @@
     <string name="connect_server_name">Naam van de server (optioneel)</string>
     <string name="connect_api_token">API-token</string>
     <string name="connect_token_help">Open op de Audiofonyx-server je profiel en maak bij Tokens een token aan.</string>
-    <string name="connect_http_notice">HTTP versleutelt het token niet. Gebruik een vertrouwd privénetwerk of een versleutelde VPN.</string>
+    <string name="connect_http_notice">HTTP versleutelt je wachtwoord of token niet. Gebruik een vertrouwd privénetwerk of een versleutelde VPN.</string>
     <string name="connect_trust">Ik vertrouw dit privénetwerk</string>
     <string name="connect_confirm_private">Privénetwerk bevestigen</string>
-    <string name="connect_failed">Verbinden is niet gelukt. Controleer het adres, het certificaat en het AudioFonyx-token.</string>
+    <string name="connect_failed">Kan geen verbinding maken. Controleer het adres, het certificaat en de inloggegevens.</string>
     <string name="connect_app">Verbinden met AudioFonyx…</string>
     <string name="nav_home">Home</string>
     <string name="nav_library">Bibliotheek</string>
     <string name="nav_search">Zoeken</string>
     <string name="nav_servers">Servers</string>
     <string name="nav_opening_library">Je bibliotheek openen…</string>
-    <string name="connect_welcome">Je muziek, waar je ook bent</string>
-    <string name="connect_welcome_help">Verbind je server om je bibliotheek te openen.</string>
     <string name="nav_sign_in">Inloggen</string>
     <string name="nav_sign_in_again">Opnieuw inloggen</string>
     <string name="nav_rename">Naam wijzigen</string>
@@ -66,4 +61,24 @@
     <string name="app_theme_light">Licht</string>
     <string name="app_theme_dark">Donker</string>
     <string name="app_settings_open">Instellingen van AudioFonyx</string>
+    <string name="welcome_tagline">Je muziek en podcasts, vanaf je eigen server.</string>
+    <string name="welcome_library">Je hele bibliotheek</string>
+    <string name="welcome_offline">Offline luisteren</string>
+    <string name="welcome_car">Ook in de auto</string>
+    <string name="welcome_start">Aan de slag</string>
+    <string name="connect_title">Verbind je server</string>
+    <string name="connect_method">Hoe wil je inloggen?</string>
+    <string name="connect_method_user">Gebruiker</string>
+    <string name="connect_method_token">Token</string>
+    <string name="connect_username">Gebruikersnaam</string>
+    <string name="connect_password">Wachtwoord</string>
+    <string name="connect_show_password">Wachtwoord tonen</string>
+    <string name="connect_hide_password">Wachtwoord verbergen</string>
+    <string name="connect_password_note">Het wachtwoord wordt niet op deze telefoon bewaard.</string>
+    <string name="connect_code">Verificatiecode</string>
+    <string name="connect_code_needed">Voer de code uit je authenticatie-app in.</string>
+    <string name="connect_rejected">Gebruikersnaam, wachtwoord of code onjuist.</string>
+    <string name="connect_too_many">Te veel pogingen. Wacht een paar minuten en probeer opnieuw.</string>
+    <string name="connect_sign_in">Inloggen</string>
+    <string name="connect_back">Terug</string>
 </resources>

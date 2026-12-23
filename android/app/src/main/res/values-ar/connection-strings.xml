@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="connection_wrong_account">رمز الوصول لا يخص هذا الحساب المحفوظ.</string>
+    <string name="connection_wrong_account">هذه البيانات لا تخص هذا الحساب المحفوظ.</string>
     <string name="connection_cancel">إلغاء</string>
     <string name="connection_connect">اتصال</string>
     <string name="connection_connecting">جارٍ الاتصال…</string>
@@ -11,9 +11,6 @@
     <string name="alias_identity_mismatch">لم يؤكد العنوان هوية الخادم المحفوظ. لم يُنقل الحساب.</string>
     <string name="alias_missing_identity">أعد الاتصال بخادم محدّث على عنوانه المحفوظ قبل إجراء هذا التغيير.</string>
     <string name="alias_duplicate">يوجد حساب محفوظ لهذا المستخدم على ذلك العنوان. لم تُدمج أي بيانات.</string>
-    <string name="connect_server_heading">توصيل خادم</string>
-    <string name="connect_server_step">1 · الخادم</string>
-    <string name="connect_access_step">2 · الوصول</string>
     <string name="connect_address">عنوان الخادم</string>
     <string name="connect_address_help">استخدم HTTPS، أو عنوان IP خاصًا مع HTTP. أضف منفذ الخادم أو مساره.</string>
     <string name="connect_hide_help">إخفاء المساعدة</string>
@@ -25,18 +22,16 @@
     <string name="connect_server_name">اسم الخادم (اختياري)</string>
     <string name="connect_api_token">رمز وصول API</string>
     <string name="connect_token_help">على خادم Audiofonyx، افتح ملفك الشخصي وانتقل إلى رموز الوصول لإنشاء واحد.</string>
-    <string name="connect_http_notice">لا يشفّر HTTP رمز الوصول. استخدم شبكة خاصة موثوقة أو VPN مشفّرة.</string>
+    <string name="connect_http_notice">لا يشفّر HTTP كلمة المرور أو الرمز. استخدم شبكة خاصة موثوقة أو VPN مشفّرة.</string>
     <string name="connect_trust">أثق بهذه الشبكة الخاصة</string>
     <string name="connect_confirm_private">تأكيد الشبكة الخاصة</string>
-    <string name="connect_failed">تعذّر الاتصال. تحقق من العنوان والشهادة ورمز وصول AudioFonyx.</string>
+    <string name="connect_failed">تعذّر الاتصال. تحقق من العنوان والشهادة وبيانات الدخول.</string>
     <string name="connect_app">جارٍ الاتصال بـ AudioFonyx…</string>
     <string name="nav_home">الرئيسية</string>
     <string name="nav_library">المكتبة</string>
     <string name="nav_search">بحث</string>
     <string name="nav_servers">الخوادم</string>
     <string name="nav_opening_library">جارٍ فتح مكتبتك…</string>
-    <string name="connect_welcome">موسيقاك، أينما كنت</string>
-    <string name="connect_welcome_help">وصّل خادمك لفتح مكتبتك.</string>
     <string name="nav_sign_in">تسجيل الدخول</string>
     <string name="nav_sign_in_again">تسجيل الدخول من جديد</string>
     <string name="nav_rename">إعادة التسمية</string>
@@ -66,4 +61,24 @@
     <string name="app_theme_light">فاتح</string>
     <string name="app_theme_dark">داكن</string>
     <string name="app_settings_open">إعدادات AudioFonyx</string>
+    <string name="welcome_tagline">موسيقاك وبودكاستاتك من خادمك الخاص.</string>
+    <string name="welcome_library">مكتبتك كاملة</string>
+    <string name="welcome_offline">استمع دون اتصال</string>
+    <string name="welcome_car">وفي السيارة أيضًا</string>
+    <string name="welcome_start">ابدأ</string>
+    <string name="connect_title">اتصل بخادمك</string>
+    <string name="connect_method">كيف تريد تسجيل الدخول؟</string>
+    <string name="connect_method_user">مستخدم</string>
+    <string name="connect_method_token">رمز</string>
+    <string name="connect_username">اسم المستخدم</string>
+    <string name="connect_password">كلمة المرور</string>
+    <string name="connect_show_password">إظهار كلمة المرور</string>
+    <string name="connect_hide_password">إخفاء كلمة المرور</string>
+    <string name="connect_password_note">لا تُحفظ كلمة المرور على هذا الهاتف.</string>
+    <string name="connect_code">رمز التحقق</string>
+    <string name="connect_code_needed">أدخل الرمز من تطبيق المصادقة.</string>
+    <string name="connect_rejected">اسم المستخدم أو كلمة المرور أو الرمز غير صحيح.</string>
+    <string name="connect_too_many">محاولات كثيرة. انتظر بضع دقائق ثم أعد المحاولة.</string>
+    <string name="connect_sign_in">تسجيل الدخول</string>
+    <string name="connect_back">رجوع</string>
 </resources>

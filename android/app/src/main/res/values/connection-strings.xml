@@ -1,5 +1,5 @@
 <resources>
-    <string name="connection_wrong_account">The token does not belong to this saved account.</string>
+    <string name="connection_wrong_account">These details do not belong to this saved account.</string>
     <string name="connection_cancel">Cancel</string>
     <string name="connection_connect">Connect</string>
     <string name="connection_connecting">Connecting…</string>
@@ -10,9 +10,6 @@
     <string name="alias_identity_mismatch">The address did not confirm the saved server identity. The account was not moved.</string>
     <string name="alias_missing_identity">Reconnect to an updated server at its saved address before making this change.</string>
     <string name="alias_duplicate">An account already exists at that address for this user. No data has been merged.</string>
-    <string name="connect_server_heading">Connect server</string>
-    <string name="connect_server_step">1 · Server</string>
-    <string name="connect_access_step">2 · Access</string>
     <string name="connect_address">Server address</string>
     <string name="connect_address_help">Use HTTPS or a private IP address with HTTP. Include the server port or path.</string>
     <string name="connect_hide_help">Hide help</string>
@@ -24,18 +21,16 @@
     <string name="connect_server_name">Server name (optional)</string>
     <string name="connect_api_token">API token</string>
     <string name="connect_token_help">On Audiofonyx Server, open your profile and go to Tokens to create one.</string>
-    <string name="connect_http_notice">HTTP does not encrypt the token. Use a trusted private network or encrypted VPN.</string>
+    <string name="connect_http_notice">HTTP does not encrypt your password or token. Use a trusted private network or encrypted VPN.</string>
     <string name="connect_trust">I trust this private network</string>
     <string name="connect_confirm_private">Confirm private network</string>
-    <string name="connect_failed">Could not connect. Check the address, certificate and AudioFonyx token.</string>
+    <string name="connect_failed">Could not connect. Check the address, certificate and sign-in details.</string>
     <string name="connect_app">Connecting to AudioFonyx…</string>
     <string name="nav_home">Home</string>
     <string name="nav_library">Library</string>
     <string name="nav_search">Search</string>
     <string name="nav_servers">Servers</string>
     <string name="nav_opening_library">Opening your library…</string>
-    <string name="connect_welcome">Your music, anywhere</string>
-    <string name="connect_welcome_help">Connect your server to open your library.</string>
     <string name="nav_sign_in">Sign in</string>
     <string name="nav_sign_in_again">Sign in again</string>
     <string name="nav_rename">Rename</string>
@@ -65,4 +60,24 @@
     <string name="app_theme_light">Light</string>
     <string name="app_theme_dark">Dark</string>
     <string name="app_settings_open">AudioFonyx settings</string>
+    <string name="welcome_tagline">Your music and podcasts, from your own server.</string>
+    <string name="welcome_library">Your whole library</string>
+    <string name="welcome_offline">Listen offline</string>
+    <string name="welcome_car">In the car too</string>
+    <string name="welcome_start">Get started</string>
+    <string name="connect_title">Connect your server</string>
+    <string name="connect_method">How do you want to sign in?</string>
+    <string name="connect_method_user">User</string>
+    <string name="connect_method_token">Token</string>
+    <string name="connect_username">Username</string>
+    <string name="connect_password">Password</string>
+    <string name="connect_show_password">Show password</string>
+    <string name="connect_hide_password">Hide password</string>
+    <string name="connect_password_note">The password is not stored on this phone.</string>
+    <string name="connect_code">Verification code</string>
+    <string name="connect_code_needed">Enter the code from your authenticator app.</string>
+    <string name="connect_rejected">Wrong username, password or code.</string>
+    <string name="connect_too_many">Too many attempts. Wait a few minutes and try again.</string>
+    <string name="connect_sign_in">Sign in</string>
+    <string name="connect_back">Back</string>
 </resources>

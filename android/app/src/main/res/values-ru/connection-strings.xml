@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="connection_wrong_account">Токен не относится к этой сохранённой учётной записи.</string>
+    <string name="connection_wrong_account">Эти данные не относятся к этой сохранённой учётной записи.</string>
     <string name="connection_cancel">Отмена</string>
     <string name="connection_connect">Подключиться</string>
     <string name="connection_connecting">Подключение…</string>
@@ -11,9 +11,6 @@
     <string name="alias_identity_mismatch">По этому адресу не удалось подтвердить сохранённый сервер. Учётная запись не перенесена.</string>
     <string name="alias_missing_identity">Прежде чем менять адрес, подключитесь к обновлённому серверу по сохранённому адресу.</string>
     <string name="alias_duplicate">Для этого пользователя уже есть учётная запись по этому адресу. Данные не объединялись.</string>
-    <string name="connect_server_heading">Подключить сервер</string>
-    <string name="connect_server_step">1 · Сервер</string>
-    <string name="connect_access_step">2 · Доступ</string>
     <string name="connect_address">Адрес сервера</string>
     <string name="connect_address_help">Используйте HTTPS или частный IP-адрес с HTTP. Укажите порт или путь сервера.</string>
     <string name="connect_hide_help">Скрыть справку</string>
@@ -25,18 +22,16 @@
     <string name="connect_server_name">Название сервера (необязательно)</string>
     <string name="connect_api_token">API-токен</string>
     <string name="connect_token_help">На сервере Audiofonyx откройте свой профиль и создайте токен в разделе «Токены».</string>
-    <string name="connect_http_notice">HTTP не шифрует токен. Используйте надёжную частную сеть или VPN с шифрованием.</string>
+    <string name="connect_http_notice">HTTP не шифрует пароль и токен. Используйте доверенную частную сеть или зашифрованный VPN.</string>
     <string name="connect_trust">Я доверяю этой частной сети</string>
     <string name="connect_confirm_private">Подтвердить частную сеть</string>
-    <string name="connect_failed">Не удалось подключиться. Проверьте адрес, сертификат и токен AudioFonyx.</string>
+    <string name="connect_failed">Не удалось подключиться. Проверьте адрес, сертификат и данные для входа.</string>
     <string name="connect_app">Подключение к AudioFonyx…</string>
     <string name="nav_home">Главная</string>
     <string name="nav_library">Медиатека</string>
     <string name="nav_search">Поиск</string>
     <string name="nav_servers">Серверы</string>
     <string name="nav_opening_library">Открываем медиатеку…</string>
-    <string name="connect_welcome">Ваша музыка — где угодно</string>
-    <string name="connect_welcome_help">Подключите сервер, чтобы открыть медиатеку.</string>
     <string name="nav_sign_in">Войти</string>
     <string name="nav_sign_in_again">Войти снова</string>
     <string name="nav_rename">Переименовать</string>
@@ -66,4 +61,24 @@
     <string name="app_theme_light">Светлая</string>
     <string name="app_theme_dark">Тёмная</string>
     <string name="app_settings_open">Настройки AudioFonyx</string>
+    <string name="welcome_tagline">Ваша музыка и подкасты с вашего собственного сервера.</string>
+    <string name="welcome_library">Вся ваша библиотека</string>
+    <string name="welcome_offline">Слушайте офлайн</string>
+    <string name="welcome_car">И в машине тоже</string>
+    <string name="welcome_start">Начать</string>
+    <string name="connect_title">Подключите сервер</string>
+    <string name="connect_method">Как вы хотите войти?</string>
+    <string name="connect_method_user">Пользователь</string>
+    <string name="connect_method_token">Токен</string>
+    <string name="connect_username">Имя пользователя</string>
+    <string name="connect_password">Пароль</string>
+    <string name="connect_show_password">Показать пароль</string>
+    <string name="connect_hide_password">Скрыть пароль</string>
+    <string name="connect_password_note">Пароль не сохраняется на этом телефоне.</string>
+    <string name="connect_code">Код подтверждения</string>
+    <string name="connect_code_needed">Введите код из приложения-аутентификатора.</string>
+    <string name="connect_rejected">Неверное имя пользователя, пароль или код.</string>
+    <string name="connect_too_many">Слишком много попыток. Подождите несколько минут и попробуйте снова.</string>
+    <string name="connect_sign_in">Войти</string>
+    <string name="connect_back">Назад</string>
 </resources>

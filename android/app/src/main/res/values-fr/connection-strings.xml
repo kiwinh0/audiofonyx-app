@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="connection_wrong_account">Le jeton n’appartient pas à ce compte enregistré.</string>
+    <string name="connection_wrong_account">Ces informations n\'appartiennent pas à ce compte enregistré.</string>
     <string name="connection_cancel">Annuler</string>
     <string name="connection_connect">Se connecter</string>
     <string name="connection_connecting">Connexion…</string>
@@ -11,9 +11,6 @@
     <string name="alias_identity_mismatch">L’adresse n’a pas confirmé l’identité du serveur enregistré. Le compte n’a pas été déplacé.</string>
     <string name="alias_missing_identity">Reconnectez-vous à un serveur à jour, à son adresse enregistrée, avant de faire ce changement.</string>
     <string name="alias_duplicate">Un compte existe déjà à cette adresse pour cet utilisateur. Aucune donnée n’a été fusionnée.</string>
-    <string name="connect_server_heading">Connecter un serveur</string>
-    <string name="connect_server_step">1 · Serveur</string>
-    <string name="connect_access_step">2 · Accès</string>
     <string name="connect_address">Adresse du serveur</string>
     <string name="connect_address_help">Utilisez HTTPS, ou une adresse IP privée avec HTTP. Indiquez le port ou le chemin du serveur.</string>
     <string name="connect_hide_help">Masquer l’aide</string>
@@ -25,18 +22,16 @@
     <string name="connect_server_name">Nom du serveur (facultatif)</string>
     <string name="connect_api_token">Jeton d’API</string>
     <string name="connect_token_help">Sur le serveur Audiofonyx, ouvrez votre profil et allez dans Jetons pour en créer un.</string>
-    <string name="connect_http_notice">HTTP ne chiffre pas le jeton. Utilisez un réseau privé de confiance ou un VPN chiffré.</string>
+    <string name="connect_http_notice">HTTP ne chiffre ni le mot de passe ni le jeton. Utilisez un réseau privé de confiance ou un VPN chiffré.</string>
     <string name="connect_trust">Je fais confiance à ce réseau privé</string>
     <string name="connect_confirm_private">Confirmer le réseau privé</string>
-    <string name="connect_failed">Connexion impossible. Vérifiez l’adresse, le certificat et le jeton AudioFonyx.</string>
+    <string name="connect_failed">Connexion impossible. Vérifiez l\'adresse, le certificat et vos identifiants.</string>
     <string name="connect_app">Connexion à AudioFonyx…</string>
     <string name="nav_home">Accueil</string>
     <string name="nav_library">Bibliothèque</string>
     <string name="nav_search">Rechercher</string>
     <string name="nav_servers">Serveurs</string>
     <string name="nav_opening_library">Ouverture de votre bibliothèque…</string>
-    <string name="connect_welcome">Votre musique, partout</string>
-    <string name="connect_welcome_help">Connectez votre serveur pour ouvrir votre bibliothèque.</string>
     <string name="nav_sign_in">Se connecter</string>
     <string name="nav_sign_in_again">Se reconnecter</string>
     <string name="nav_rename">Renommer</string>
@@ -66,4 +61,24 @@
     <string name="app_theme_light">Clair</string>
     <string name="app_theme_dark">Sombre</string>
     <string name="app_settings_open">Paramètres d’AudioFonyx</string>
+    <string name="welcome_tagline">Votre musique et vos podcasts, depuis votre propre serveur.</string>
+    <string name="welcome_library">Toute votre bibliothèque</string>
+    <string name="welcome_offline">Écoute hors ligne</string>
+    <string name="welcome_car">En voiture aussi</string>
+    <string name="welcome_start">Commencer</string>
+    <string name="connect_title">Connectez votre serveur</string>
+    <string name="connect_method">Comment voulez-vous vous connecter ?</string>
+    <string name="connect_method_user">Utilisateur</string>
+    <string name="connect_method_token">Jeton</string>
+    <string name="connect_username">Nom d\'utilisateur</string>
+    <string name="connect_password">Mot de passe</string>
+    <string name="connect_show_password">Afficher le mot de passe</string>
+    <string name="connect_hide_password">Masquer le mot de passe</string>
+    <string name="connect_password_note">Le mot de passe n\'est pas enregistré sur ce téléphone.</string>
+    <string name="connect_code">Code de vérification</string>
+    <string name="connect_code_needed">Saisissez le code de votre application d\'authentification.</string>
+    <string name="connect_rejected">Nom d\'utilisateur, mot de passe ou code incorrect.</string>
+    <string name="connect_too_many">Trop de tentatives. Patientez quelques minutes puis réessayez.</string>
+    <string name="connect_sign_in">Se connecter</string>
+    <string name="connect_back">Retour</string>
 </resources>

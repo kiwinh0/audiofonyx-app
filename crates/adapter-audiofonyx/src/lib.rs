@@ -19,6 +19,9 @@ pub use media_quality::SeekableMp3Capabilities;
 mod extras;
 pub use extras::{Lyrics, Podcast, PodcastEpisode};
 
+mod signin;
+pub use signin::issue_token;
+
 use audiofonyx_auth::SecretString;
 use audiofonyx_models::ServerEndpoint;
 use reqwest::{
@@ -50,6 +53,12 @@ pub enum Error {
     Unauthorized,
     #[error("the server refused access")]
     Forbidden,
+    #[error("the username, password or code was rejected")]
+    SignInRejected,
+    #[error("the account needs a two-step verification code")]
+    TotpRequired,
+    #[error("too many sign-in attempts")]
+    TooManyAttempts,
     #[error("could not reach the AudioFonyx server")]
     Unreachable,
     #[error("AudioFonyx transport failed")]
@@ -548,8 +557,13 @@ mod tests {
                 }
                 write!(
                     socket,
-                    "HTTP/1.1 {status} Fixture\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
-                    body.len()
+                    "HTTP/1.1 {status} Fixture\r\nContent-Type: application/json\r\nContent-Length: {}\r\n{}Connection: close\r\n\r\n{body}",
+                    body.len(),
+                    if target == "POST /music/api/v1/auth/login" && status == 200 {
+                        "Set-Cookie: audiofonyx_session=fixture; Path=/; HttpOnly\r\n"
+                    } else {
+                        ""
+                    }
                 )
                 .unwrap();
             }
@@ -1155,6 +1169,53 @@ mod tests {
             AudioFonyxClient::connect(endpoint, SecretString::new("fixture-token".into())).await;
         assert!(matches!(result, Err(Error::UnsupportedServer)));
         worker.join().unwrap();
+    }
+
+    #[tokio::test]
+    async fn signs_in_with_a_password_and_ends_the_session() {
+        let (endpoint, worker) = fixture(vec![
+            ("/music/api/v1/system/info", 200, INFO, false),
+            ("POST /music/api/v1/auth/login", 200, "{}", false),
+            (
+                "POST /music/api/v1/auth/tokens",
+                201,
+                r#"{"token":"afx_fixture"}"#,
+                false,
+            ),
+            ("POST /music/api/v1/auth/logout", 200, "{}", false),
+        ]);
+        let password = SecretString::new("fixture-password".into());
+        let token = issue_token(&endpoint, "pilot", &password, "", "Phone")
+            .await
+            .unwrap();
+        assert_eq!(token.expose_secret(), "afx_fixture");
+        worker.join().unwrap();
+    }
+
+    #[tokio::test]
+    async fn tells_a_missing_code_from_wrong_credentials() {
+        for (body, status, expected) in [
+            (
+                r#"{"error":{"code":"totp_required"}}"#,
+                401,
+                Error::TotpRequired,
+            ),
+            (
+                r#"{"error":{"code":"invalid_credentials"}}"#,
+                401,
+                Error::SignInRejected,
+            ),
+            ("{}", 429, Error::TooManyAttempts),
+        ] {
+            let (endpoint, worker) = fixture(vec![
+                ("/music/api/v1/system/info", 200, INFO, false),
+                ("POST /music/api/v1/auth/login", status, body, false),
+            ]);
+            let password = SecretString::new("fixture-password".into());
+            let result = issue_token(&endpoint, "pilot", &password, "", "Phone").await;
+            assert_eq!(result.err(), Some(expected));
+            worker.join().unwrap();
+        }
     }
 
     #[tokio::test]
