@@ -25,6 +25,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # Compiled dependencies, so that only what changed is built again. Releases do not use it.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: rust-${{ runner.os }}-${{ hashFiles('Cargo.lock', 'android/**/*.gradle.kts', 'android/gradle/**', 'scripts/setup-ci-toolchain.sh') }}-${{ github.sha }}
+          restore-keys: |
+            rust-${{ runner.os }}-${{ hashFiles('Cargo.lock', 'android/**/*.gradle.kts', 'android/gradle/**', 'scripts/setup-ci-toolchain.sh') }}-
+            rust-${{ runner.os }}-
       - run: scripts/setup-ci-toolchain.sh rust
       - run: python3 scripts/check.py rust
 
@@ -42,6 +52,18 @@ jobs:
         with:
           path: ~/.android-tools
           key: android-tools-${{ runner.os }}-${{ hashFiles('scripts/setup-ci-toolchain.sh') }}
+      # Compiled dependencies, so that only what changed is built again. Releases do not use it.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            target
+          key: android-build-${{ runner.os }}-${{ hashFiles('Cargo.lock', 'android/**/*.gradle.kts', 'android/gradle/**', 'scripts/setup-ci-toolchain.sh') }}-${{ github.sha }}
+          restore-keys: |
+            android-build-${{ runner.os }}-${{ hashFiles('Cargo.lock', 'android/**/*.gradle.kts', 'android/gradle/**', 'scripts/setup-ci-toolchain.sh') }}-
+            android-build-${{ runner.os }}-
       - run: scripts/setup-ci-toolchain.sh
       # A plugin repository that fails to answer once must not fail the run.
       - name: Fetch Gradle and its plugins
