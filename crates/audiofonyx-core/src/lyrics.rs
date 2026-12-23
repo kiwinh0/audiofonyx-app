@@ -43,6 +43,11 @@ fn timestamp(value: &str) -> Option<i64> {
     Some(minutes.parse::<i64>().ok()? * 60_000 + seconds * 1000 + ms)
 }
 
+// The text is copied once per timestamp, so a hostile file could otherwise ask for gigabytes.
+const MAX_TIMES_PER_ROW: usize = 32;
+const MAX_LINES: usize = 5_000;
+const MAX_TEXT_BYTES: usize = 4 * 1024 * 1024;
+
 fn parse_lrc(raw: &str) -> Vec<Line> {
     let raw = raw.trim_start_matches('\u{feff}');
     let offset = raw
@@ -61,15 +66,22 @@ fn parse_lrc(raw: &str) -> Vec<Line> {
         .unwrap_or(0)
         .clamp(-3_600_000, 3_600_000);
     let mut lines = Vec::new();
-    for row in raw.lines() {
+    let mut text_bytes = 0;
+    'rows: for row in raw.lines() {
         let mut text = row.trim();
         let mut times = Vec::new();
         while let Some((tag, rest)) = text.strip_prefix('[').and_then(|s| s.split_once(']')) {
             let Some(time) = timestamp(tag) else { break };
-            times.push((time + offset).max(0) as u64);
+            if times.len() < MAX_TIMES_PER_ROW {
+                times.push((time + offset).max(0) as u64);
+            }
             text = rest.trim_start();
         }
         for start_ms in times {
+            text_bytes += text.len();
+            if lines.len() == MAX_LINES || text_bytes > MAX_TEXT_BYTES {
+                break 'rows;
+            }
             lines.push(Line {
                 text: text.to_owned(),
                 start_ms: Some(start_ms),
@@ -83,6 +95,18 @@ fn parse_lrc(raw: &str) -> Vec<Line> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn repeated_timestamps_cannot_multiply_the_text_without_limit() {
+        let row = format!("{}{}", "[00:00]".repeat(1_000), "x".repeat(1_000));
+        assert_eq!(parse_lrc(&row).len(), MAX_TIMES_PER_ROW);
+        assert_eq!(
+            parse_lrc(&"[00:00]a\n".repeat(MAX_LINES + 10)).len(),
+            MAX_LINES
+        );
+        let large = format!("[00:00]{}\n", "x".repeat(1024 * 1024)).repeat(10);
+        assert_eq!(parse_lrc(&large).len(), 4);
+    }
 
     #[test]
     fn repeated_verses_keep_their_own_timestamps() {
