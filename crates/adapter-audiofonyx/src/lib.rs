@@ -856,9 +856,7 @@ mod tests {
         let address = listener.local_addr().unwrap();
         let worker = thread::spawn(move || {
             let (mut socket, _) = listener.accept().unwrap();
-            socket
-                .write_all(b"HTTP/1.1 400 Not TLS\r\n\r\n")
-                .unwrap();
+            socket.write_all(b"HTTP/1.1 400 Not TLS\r\n\r\n").unwrap();
             // Keep the socket open until the client gives up on the handshake.
             let _ = socket.read_to_end(&mut Vec::new());
         });
