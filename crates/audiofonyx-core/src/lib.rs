@@ -74,7 +74,7 @@ impl PlaybackCoordinator {
     }
 
     pub fn enqueue(&self, item: QueueItem) -> Result<QueueSnapshot, CoreError> {
-        validate_item(&item)?;
+        let item = clean_item(item)?;
         let mut state = self.lock_state();
         ensure_scope(&state, &item.reference)?;
         state.metadata.insert(item.reference.clone(), item.metadata);
@@ -83,7 +83,7 @@ impl PlaybackCoordinator {
     }
 
     pub fn play_next(&self, item: QueueItem) -> Result<QueueSnapshot, CoreError> {
-        validate_item(&item)?;
+        let item = clean_item(item)?;
         let mut state = self.lock_state();
         ensure_scope(&state, &item.reference)?;
         state.metadata.insert(item.reference.clone(), item.metadata);
@@ -106,9 +106,10 @@ impl PlaybackCoordinator {
         if items.iter().any(|item| &item.reference.scope != scope) {
             return Err(CoreError::WrongAccountScope);
         }
-        for item in &items {
-            validate_item(item)?;
-        }
+        let items = items
+            .into_iter()
+            .map(clean_item)
+            .collect::<Result<Vec<_>, _>>()?;
         if (items.is_empty() && current_index != 0)
             || (!items.is_empty() && current_index >= items.len())
         {
@@ -186,12 +187,21 @@ impl PlaybackCoordinator {
     }
 }
 
+/// Tags can carry line breaks or other control characters: one odd title must
+/// not keep the rest of the queue from playing.
+fn clean_item(mut item: QueueItem) -> Result<QueueItem, CoreError> {
+    if item.metadata.title.contains(char::is_control) {
+        item.metadata.title = item.metadata.title.replace(char::is_control, " ");
+    }
+    validate_item(&item)?;
+    Ok(item)
+}
+
 fn validate_item(item: &QueueItem) -> Result<(), CoreError> {
     if item.reference.id.trim().is_empty()
         || item.metadata.title.trim().is_empty()
         || item.metadata.id != item.reference.id
         || item.reference.id.chars().any(char::is_control)
-        || item.metadata.title.chars().any(char::is_control)
         || item
             .metadata
             .duration_seconds
@@ -291,6 +301,29 @@ mod tests {
             core.enqueue(item("server-a", "account-a", "old-track")),
             Err(CoreError::WrongAccountScope)
         );
+    }
+
+    #[test]
+    fn a_control_character_in_one_title_does_not_reject_the_queue() {
+        let core = PlaybackCoordinator::default();
+        core.activate_account(scope("server", "account"));
+        let mut odd = item("server", "account", "odd");
+        odd.metadata.title = "Two\nlines".into();
+        let queue = core
+            .replace_queue(vec![item("server", "account", "one"), odd.clone()], 0)
+            .unwrap();
+        assert_eq!(queue.items[1].metadata.title, "Two lines");
+        assert_eq!(
+            core.enqueue(odd.clone()).unwrap().items[2].metadata.title,
+            "Two lines"
+        );
+        assert_eq!(
+            core.play_next(odd.clone()).unwrap().items[1].metadata.title,
+            "Two lines"
+        );
+        odd.metadata.id = "o\ndd".into();
+        odd.reference.id = "o\ndd".into();
+        assert_eq!(core.enqueue(odd), Err(CoreError::InvalidTrack));
     }
 
     #[test]
