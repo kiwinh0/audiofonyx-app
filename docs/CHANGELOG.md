@@ -10,6 +10,9 @@
 - Interrupted downloads continue when the app opens or reconnects; paused ones stay paused.
 - Rotating the phone no longer interrupts a sign-in or closes the open album, artist, form or request.
 - Recent episodes show their own progress.
+- Android Auto can play an item it remembers from before the app was closed.
+- Streaming keeps the network awake with the screen off, and seeking during a crossfade cancels it.
+- A media button no longer starts the app when there is nothing to play.
 - Playlists of up to 10,000 songs, podcasts with many episodes and titles with control characters work. An unknown server name is reported as unreachable.
 - English and Spanish UI, explicit stream quality changes and guarded position-aware playback.
 - Android development version `0.1.0-dev.44`; see [test evidence](TESTING.md) for what has been verified and [the roadmap](ROADMAP.md) for outstanding acceptance.

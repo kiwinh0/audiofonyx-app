@@ -235,6 +235,7 @@ class AudiofonyxPlaybackService : MediaLibraryService() {
             }
 
             override fun onPositionDiscontinuity(oldPosition: Player.PositionInfo, newPosition: Player.PositionInfo, reason: Int) {
+                crossfade.onSeek(reason)
                 if (oldPosition.mediaItem?.mediaId == listeningMediaId) {
                     sampleListening(listeningMediaId, oldPosition.positionMs, false)
                     listeningClock.rebase(SystemClock.elapsedRealtime(), newPosition.positionMs, false)
@@ -286,7 +287,10 @@ class AudiofonyxPlaybackService : MediaLibraryService() {
                 playlistChanged = false
                 val selectionChanged = changed || events.contains(Player.EVENT_MEDIA_ITEM_TRANSITION)
                 val orderChanged = selectionChanged || events.contains(Player.EVENT_SHUFFLE_MODE_ENABLED_CHANGED)
-                if (events.contains(Player.EVENT_PLAYER_ERROR)) crossfade.reset()
+                if (events.contains(Player.EVENT_PLAYER_ERROR)) {
+                    crossfade.reset()
+                    if (player.playerError != null) app.askForConsentIfMissing()
+                }
                 if (events.containsAny(Player.EVENT_IS_PLAYING_CHANGED, Player.EVENT_MEDIA_ITEM_TRANSITION,
                         Player.EVENT_POSITION_DISCONTINUITY, Player.EVENT_PLAYBACK_PARAMETERS_CHANGED)) {
                     sampleListening()
@@ -473,6 +477,7 @@ class AudiofonyxPlaybackService : MediaLibraryService() {
             .setMediaSourceFactory(DefaultMediaSourceFactory(dataSourceFactory, extractors))
             .setAudioAttributes(AudioAttributes.DEFAULT, manageFocus)
             .setHandleAudioBecomingNoisy(true)
+            .setWakeMode(C.WAKE_MODE_NETWORK)
             .build()
     }
 
@@ -936,6 +941,20 @@ class AudiofonyxPlaybackService : MediaLibraryService() {
             val album: Boolean = false,
         )
 
+        /** Rebuilds a row that the car remembers from before this process started. */
+        private suspend fun findCollectionTrack(mediaId: String): CollectionTrack? {
+            collectionTracks[mediaId]?.let { return it }
+            val row = parseCollectionMediaId(mediaId) ?: return null
+            val track = app.findTrack(row.trackMediaId) ?: return null
+            val account = app.state().account?.takeIf { it.owns(track) } ?: return null
+            val id = scopedId(account, row.parent) ?: return null
+            val branch = if (row.parent.startsWith(BRANCH_PREFIX)) CarBranch.decode(id) else null
+            return CollectionTrack(track, row.parent, row.start, row.position,
+                downloaded = branch?.downloads == true || app.state().offlineOnly,
+                album = branch?.isAlbum ?: row.parent.startsWith(ALBUM_PREFIX),
+            ).also { collectionTracks[mediaId] = it }
+        }
+
         fun catalogChanged(session: MediaLibrarySession) {
             val account = app.state().account
             collectionTracks.entries.removeIf { account?.owns(it.value.track) != true }
@@ -1116,13 +1135,14 @@ class AudiofonyxPlaybackService : MediaLibraryService() {
             val queued = queueIndex(mediaId)?.let { queueItem(it, isCarController(session, browser)) }
                 ?: queueRange(mediaId)?.let(::queueFolder)
             return libraryRequest(null) {
-                if (mediaId.startsWith(DOWNLOAD_ITEM_PREFIX) || mediaId.startsWith("$RESUME_MEDIA_ID:")) {
+                if (mediaId.startsWith(DOWNLOAD_ITEM_PREFIX) || mediaId.startsWith("$RESUME_MEDIA_ID:") ||
+                    isTrackMediaId(mediaId) || parseCollectionMediaId(mediaId) != null) {
                     app.ensureConnected()
                 }
                 val account = app.state().account
                 val tab = CarHomeTab.entries.firstOrNull { it.mediaId == mediaId }
-                val collection = collectionTracks[mediaId]?.takeIf { account?.owns(it.track) == true }
-                val track = app.trackForMediaId(mediaId)
+                val collection = findCollectionTrack(mediaId)?.takeIf { account?.owns(it.track) == true }
+                val track = app.findTrack(mediaId)
                     ?.takeIf { account?.owns(it) == true }
                 val item = when {
                     mediaId == ROOT_ID -> rootItem()
@@ -1343,14 +1363,14 @@ class AudiofonyxPlaybackService : MediaLibraryService() {
                     val match = requireNotNull(searchCollectionFromId(account, singleId))
                     return@future playVoiceTracks(account, voiceSearch.tracks(account, match))
                 }
-                val episode = singleId?.let(app::trackForMediaId)?.takeIf { it.releaseKind == "podcast" }
+                val episode = singleId?.let { app.findTrack(it) }?.takeIf { it.releaseKind == "podcast" }
                 if (episode != null) {
                     val account = checkNotNull(app.state().account)
                     require(account.owns(episode))
                     val resume = episodeProgress.resume(account, episode.id, startPositionMs.coerceAtLeast(0))
                     return@future MediaItemsWithStartPosition(prepareItems(mediaItems), 0, resume)
                 }
-                val collection = singleId?.let(collectionTracks::get)
+                val collection = singleId?.let { findCollectionTrack(it) }
                 if (collection != null) return@future playCollection(collection, startPositionMs)
                 val resolvedItems = prepareItems(mediaItems)
                 val resolvedStart = if (resolvedItems.isEmpty()) C.INDEX_UNSET
@@ -1885,8 +1905,8 @@ class AudiofonyxPlaybackService : MediaLibraryService() {
                     collection != null -> voiceSearch.tracks(account, collection)
                     requested.mediaId.startsWith(DOWNLOAD_ITEM_PREFIX) -> listOfNotNull(downloads[requested.mediaId])
                     else -> listOfNotNull(
-                        app.trackForMediaId(requested.mediaId)
-                            ?: collectionTracks[requested.mediaId]?.track,
+                        app.findTrack(requested.mediaId)
+                            ?: findCollectionTrack(requested.mediaId)?.track,
                     )
                 }.also { require(it.isNotEmpty()) { uiText(R.string.ui_voice_music_not_found) } }
             }
@@ -2269,6 +2289,9 @@ object SharedPlayerRegistry {
             beforeAccountChange = null
         }
     }
+
+    /** Call on the player's thread, which is the main one. */
+    internal fun hasQueue(): Boolean = (player?.mediaItemCount ?: 0) > 0
 
     suspend fun clearQueue() = withContext(Dispatchers.Main.immediate) {
         beforeAccountChange?.invoke()
