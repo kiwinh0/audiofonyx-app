@@ -1116,8 +1116,10 @@ class AudiofonyxPlaybackService : MediaLibraryService() {
                 block()
             } catch (cancelled: CancellationException) {
                 throw cancelled
-            } catch (_: Exception) {
-                LibraryResult.ofError<T>(SessionError.ERROR_IO, params)
+            } catch (failure: Exception) {
+                val cause = app.failureCause(failure)
+                if (cause == null) LibraryResult.ofError<T>(SessionError.ERROR_IO, params)
+                else LibraryResult.ofError<T>(SessionError(SessionError.ERROR_IO, cause), params ?: LibraryParams.Builder().build())
             }
         }
         override fun onGetLibraryRoot(
@@ -1327,7 +1329,8 @@ class AudiofonyxPlaybackService : MediaLibraryService() {
                     R.string.ui_browse_song_download_missing, R.string.ui_voice_music_not_found,
                     R.string.ui_playlist_stale, R.string.ui_download_missing,
                 ).map(::uiText)
-                val message = failure.message?.takeIf { it in known } ?: uiText(R.string.ui_browse_track_play_failed)
+                val message = failure.message?.takeIf { it in known } ?: app.failureCause(failure)
+                    ?: uiText(R.string.ui_browse_track_play_failed)
                 session.sendError(controller, SessionError(SessionError.ERROR_IO, message))
                 app.checkCredential()
                 throw failure

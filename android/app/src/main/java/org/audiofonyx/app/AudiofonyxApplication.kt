@@ -342,6 +342,14 @@ class AudiofonyxApplication : Application() {
         return offline && playbackResume.load(account) == null && downloadFiles.hasTracks(account)
     }
 
+    /** The cause, when it is one the person can do something about. */
+    internal fun failureCause(error: Throwable): String? = when (error) {
+        is PrivateNetworkConsentRequired -> uiText(R.string.ui_browse_private_confirm_again)
+        is CoreException.ServerUnreachable -> uiText(R.string.connect_unreachable)
+        is CoreException.InvalidCredentialInput -> uiText(R.string.ui_browse_token_rejected)
+        else -> null
+    }
+
     private fun openAccountMessage(error: Exception): String = when (error) {
         is PrivateNetworkConsentRequired -> uiText(R.string.ui_browse_private_confirm_again)
         is OfflineMediaUnavailable, is CoreException.ServerUnreachable ->
@@ -935,7 +943,7 @@ class AudiofonyxApplication : Application() {
         account: SavedAudioAccount, id: String, playlist: Boolean, start: UInt, limit: UInt,
     ): FfiTrackPage {
         val catalog = audioFonyxCatalog(account)
-        val all = if (playlist) catalog.playlistEntries(id).map { it.track } else catalog.album(id).tracks
+        val all = if (playlist) pagedPlaylist(account, id, start).map { it.track } else catalog.album(id).tracks
         check(state().account == account && all.all(account::owns))
         val (tracks, next) = all.pageWithNext(start, limit)
         return FfiTrackPage(emptyList(), tracks.onEach(::mediaIdFor), next)
@@ -1011,10 +1019,22 @@ class AudiofonyxApplication : Application() {
     }
 
     internal suspend fun playlistEntries(account: SavedAudioAccount, id: String, start: UInt, limit: UInt): FfiPlaylistEntries {
-        val entries = audioFonyxCatalog(account).playlistEntries(id)
+        val entries = pagedPlaylist(account, id, start)
         check(state().account == account && entries.all { account.owns(it.track) })
         val (rows, next) = entries.pageWithNext(start, limit)
         return FfiPlaylistEntries(rows.onEach { mediaIdFor(it.track) }, next)
+    }
+
+    private class ReadPlaylist(val key: List<Any>, val at: Long, val entries: List<FfiPlaylistEntry>)
+
+    @Volatile private var readPlaylist: ReadPlaylist? = null
+
+    /** The first page always asks the server; the pages after it reuse that answer for a minute. */
+    private suspend fun pagedPlaylist(account: SavedAudioAccount, id: String, start: UInt): List<FfiPlaylistEntry> {
+        val key = listOf(account, id, playlistRevision.value)
+        val now = android.os.SystemClock.elapsedRealtime()
+        readPlaylist?.takeIf { start > 0u && it.key == key && now - it.at < 60_000 }?.let { return it.entries }
+        return audioFonyxCatalog(account).playlistEntries(id).also { readPlaylist = ReadPlaylist(key, now, it) }
     }
 
     private suspend fun <T> changePlaylist(account: SavedAudioAccount, operation: suspend () -> T): T =

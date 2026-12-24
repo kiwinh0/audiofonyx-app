@@ -265,6 +265,10 @@ async fn request_json_up_to<T: DeserializeOwned>(
     body: Option<String>,
 ) -> Result<T, Error> {
     let mut request = http.request(method, url);
+    // A list of thousands of rows takes longer than any other answer.
+    if max_bytes >= MAX_FULL_LIST_BYTES {
+        request = request.timeout(Duration::from_secs(60));
+    }
     if let Some(body) = body {
         if body.len() > MAX_REQUEST_BYTES {
             return Err(Error::InvalidInput);
