@@ -71,6 +71,14 @@ pub struct FfiAudiofonyxPodcastEpisode {
 }
 
 #[derive(uniffi::Record)]
+pub struct FfiAudiofonyxEpisodeProgress {
+    pub episode_id: String,
+    pub position_ms: u64,
+    pub completed: bool,
+    pub updated_at: String,
+}
+
+#[derive(uniffi::Record)]
 pub struct FfiAudiofonyxLibraryFacets {
     pub genres: Vec<String>,
     pub years: Vec<String>,
@@ -764,6 +772,40 @@ impl FfiAudiofonyxCatalog {
                 ready_count: podcast.ready_count,
             })
             .collect())
+    }
+
+    pub async fn episode_progress(&self) -> Result<Vec<FfiAudiofonyxEpisodeProgress>, CoreError> {
+        self.require_scope()?;
+        let rows = self.client.episode_progress().await.map_err(public_error)?;
+        self.require_scope()?;
+        Ok(rows
+            .into_iter()
+            .map(|row| FfiAudiofonyxEpisodeProgress {
+                episode_id: row.episode_id,
+                position_ms: row.position_ms,
+                completed: row.completed,
+                updated_at: row.updated_at,
+            })
+            .collect())
+    }
+
+    /// False means the server no longer has the episode, so there is nothing to retry.
+    pub async fn save_episode_progress(
+        &self,
+        episode_id: String,
+        position_ms: u64,
+        completed: bool,
+    ) -> Result<bool, CoreError> {
+        self.require_scope()?;
+        match self
+            .client
+            .save_episode_progress(&episode_id, position_ms, completed)
+            .await
+        {
+            Ok(_) => Ok(true),
+            Err(NativeError::Http(404)) => Ok(false),
+            Err(error) => Err(public_error(error)),
+        }
     }
 
     pub async fn ready_podcast_episodes(

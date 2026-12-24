@@ -139,6 +139,7 @@ class AudiofonyxApplication : Application() {
     private val listenOutbox by lazy { ListenOutbox(this) }
     private val listenSync = Mutex()
     private val listenScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val episodeSync = Mutex()
 
     /** Finishes an account change even if the screen that asked for it is recreated. */
     internal suspend fun <T> detached(work: suspend AudiofonyxApplication.() -> T): T =
@@ -150,7 +151,10 @@ class AudiofonyxApplication : Application() {
         listenScope.launch {
             while (isActive) {
                 delay(30_000)
-                state().account?.let { account -> flushListens(account) }
+                state().account?.let { account ->
+                    flushListens(account)
+                    syncEpisodeProgress(account)
+                }
             }
         }
         listenScope.launch {
@@ -232,7 +236,10 @@ class AudiofonyxApplication : Application() {
         }
         stateRef.value = state
         if (!state.offlineOnly && (previous.offlineOnly || previous.account != state.account)) {
-            state.account?.let { account -> listenScope.launch { flushListens(account) } }
+            state.account?.let { account ->
+                    listenScope.launch { flushListens(account) }
+                    episodeProgressChanged(account)
+                }
             resumeDownloads()
         }
     }
@@ -946,8 +953,45 @@ class AudiofonyxApplication : Application() {
     internal suspend fun nativePodcastEpisodes(account: SavedAudioAccount, podcastId: String) =
         audioFonyxCatalog(account).readyPodcastEpisodes(podcastId).also { episodes ->
             check(state().account == account && episodes.all { account.owns(it.track) })
-            episodes.forEach { mediaIdFor(it.track) }
+            val progress = LocalEpisodeProgress(this)
+            episodes.forEach {
+                mediaIdFor(it.track)
+                progress.link(account, it.track.id, it.id)
+            }
+            syncEpisodeProgress(account)
         }
+
+    internal fun episodeProgressChanged(account: SavedAudioAccount) {
+        listenScope.launch { syncEpisodeProgress(account) }
+    }
+
+    /** Reads the server's positions first, so only what is newer here gets sent. */
+    private suspend fun syncEpisodeProgress(account: SavedAudioAccount) {
+        episodeSync.withLock {
+            try {
+                if (state().offlineOnly || !hasPlaybackNetwork() || !hasPrivateConsent(account.endpoint)) return
+                val catalog = audioFonyxCatalog(account)
+                val progress = LocalEpisodeProgress(this)
+                val tracks = progress.linked(account)
+                catalog.episodeProgress().forEach { row ->
+                    val id = tracks[row.episodeId] ?: return@forEach
+                    val updatedAt = runCatching { java.time.Instant.parse(row.updatedAt).toEpochMilli() }.getOrNull()
+                        ?: return@forEach
+                    progress.merge(account, id, row.positionMs.toLong(), row.completed, updatedAt)
+                }
+                for (checkpoint in progress.unsent(account)) {
+                    if (audioFonyxCatalog(account) !== catalog) return
+                    catalog.saveEpisodeProgress(checkpoint.episodeId,
+                        checkpoint.position.coerceAtLeast(0).toULong(), checkpoint.position < 0)
+                    progress.sent(account, checkpoint)
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                // The phone keeps its position and tries again with the next change or connection.
+            }
+        }
+    }
 
     private val playlistChanges = MutableStateFlow(0)
     internal val playlistRevision = playlistChanges.asStateFlow()

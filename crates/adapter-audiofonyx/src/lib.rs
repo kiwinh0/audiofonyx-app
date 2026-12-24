@@ -1550,4 +1550,38 @@ mod tests {
         ));
         worker.join().unwrap();
     }
+
+    #[tokio::test]
+    async fn episode_progress_is_read_and_written() {
+        const ROW: &str = r#"{"episode_id":"ep_a","position_ms":61000,"completed":false,"revision":2,"updated_at":"2026-12-23T10:00:00Z"}"#;
+        let (endpoint, worker) = fixture(vec![
+            ("/music/api/v1/system/info", 200, INFO, false),
+            ("/music/api/v1/auth/status", 200, AUTHENTICATED, true),
+            (
+                "/music/api/v1/podcasts/progress",
+                200,
+                r#"{"progress":[{"episode_id":"ep_a","position_ms":61000,"completed":false,"revision":2,"updated_at":"2026-12-23T10:00:00Z"}]}"#,
+                true,
+            ),
+            (
+                "PUT /music/api/v1/podcasts/episodes/ep_a/progress",
+                200,
+                ROW,
+                true,
+            ),
+        ]);
+        let client = AudioFonyxClient::connect(endpoint, SecretString::new("fixture-token".into()))
+            .await
+            .unwrap();
+        let rows = client.episode_progress().await.unwrap();
+        assert_eq!(rows.len(), 1);
+        assert_eq!(rows[0].position_ms, 61_000);
+        let saved = client.save_episode_progress("ep_a", 61_000, false).await;
+        assert_eq!(saved.unwrap(), rows[0]);
+        assert_eq!(
+            client.save_episode_progress("../x", 0, false).await,
+            Err(Error::InvalidInput)
+        );
+        worker.join().unwrap();
+    }
 }

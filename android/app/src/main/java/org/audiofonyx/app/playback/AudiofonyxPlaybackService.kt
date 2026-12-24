@@ -246,7 +246,8 @@ class AudiofonyxPlaybackService : MediaLibraryService() {
                     oldTrack.releaseKind == "podcast" && !SharedPlayerRegistry.isClearingForAccountChange) {
                     val finished = reason == Player.DISCONTINUITY_REASON_AUTO_TRANSITION
                     if (finished || oldPosition.positionMs > 0 && oldPosition.mediaItem?.mediaId != newPosition.mediaItem?.mediaId) {
-                        episodeProgress.record(account, oldTrack.id, oldPosition.positionMs, finished)
+                        episodeProgress.record(account, oldTrack.id, oldTrack.episodeId, oldPosition.positionMs, finished)
+                        app.episodeProgressChanged(account)
                         podcastCheckpoint = null
                     }
                 }
@@ -527,7 +528,8 @@ class AudiofonyxPlaybackService : MediaLibraryService() {
             val key = player.getMediaItemAt(index).mediaId to (if (ended) -1L else if (player.isPlaying) position / 15000 else -position - 2)
             if (key != podcastCheckpoint && (ended || position > 0 && player.playbackState == Player.STATE_READY)) {
                 podcastCheckpoint = key
-                episodeProgress.record(account, episode.id, position, ended)
+                episodeProgress.record(account, episode.id, episode.episodeId, position, ended)
+                app.episodeProgressChanged(account)
             }
         } else podcastCheckpoint = null
         if (snapshot != persistedQueue) {

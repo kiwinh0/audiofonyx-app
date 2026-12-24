@@ -36,6 +36,21 @@ pub struct Lyrics {
     pub custom: bool,
 }
 
+/// Where this account is in an episode, as the server keeps it for every client.
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq)]
+pub struct EpisodeProgress {
+    pub episode_id: String,
+    pub position_ms: u64,
+    pub completed: bool,
+    #[serde(default)]
+    pub updated_at: String,
+}
+
+#[derive(Deserialize)]
+struct ProgressList {
+    progress: Option<Vec<EpisodeProgress>>,
+}
+
 #[derive(Deserialize)]
 struct PodcastList {
     podcasts: Option<Vec<Podcast>>,
@@ -108,6 +123,44 @@ impl AudioFonyxClient {
                 }))
             })
             .collect()
+    }
+
+    pub async fn episode_progress(&self) -> Result<Vec<EpisodeProgress>, Error> {
+        let response: ProgressList = request_json_up_to(
+            MAX_FULL_LIST_BYTES,
+            &self.http,
+            Method::GET,
+            api_url(&self.endpoint, &["podcasts", "progress"])?,
+            Some(&self.token),
+            None,
+        )
+        .await?;
+        Ok(response.progress.unwrap_or_default())
+    }
+
+    /// Writes without a revision: the caller has already compared both sides.
+    pub async fn save_episode_progress(
+        &self,
+        episode_id: &str,
+        position_ms: u64,
+        completed: bool,
+    ) -> Result<EpisodeProgress, Error> {
+        if !valid_id(episode_id) {
+            return Err(Error::InvalidInput);
+        }
+        let body = serde_json::json!({ "position_ms": position_ms, "completed": completed });
+        request_json_up_to(
+            MAX_FULL_LIST_BYTES,
+            &self.http,
+            Method::PUT,
+            api_url(
+                &self.endpoint,
+                &["podcasts", "episodes", episode_id, "progress"],
+            )?,
+            Some(&self.token),
+            Some(body.to_string()),
+        )
+        .await
     }
 
     pub async fn lyrics(&self, track_id: &str) -> Result<Lyrics, Error> {
