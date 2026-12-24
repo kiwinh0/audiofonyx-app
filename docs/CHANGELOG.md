@@ -11,6 +11,8 @@
 - After a server outage the app reconnects by itself. A failed attempt no longer breaks a queue that is playing from downloads.
 - Interrupted downloads continue when the app opens or reconnects; paused ones stay paused.
 - Rotating the phone no longer interrupts a sign-in or closes the open album, artist, form or request.
+- A new layout: Home, Library, Discover, Podcasts and Collection in the bottom bar, search and your account at the top, and one style that follows the player.
+- The player no longer shows the next track at its foot.
 - Recent episodes show their own progress.
 - Podcast progress is kept in step with the server, so an episode resumes where it was left on another device.
 - A playlist shows the covers of its records.

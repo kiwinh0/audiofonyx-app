@@ -143,8 +143,6 @@ internal fun NowPlayingDialog(
     onRepeat: () -> Unit,
     onShuffle: () -> Unit,
 ) {
-    val next by app.upcoming.collectAsState()
-    val upcoming = state.upcomingIndex(next)?.let { state.queue[it] }
     val source by app.playingSource.collectAsState()
     val appearance by app.appearance.state.collectAsState()
     val playing = source?.takeIf { it.mediaId == state.mediaId }
@@ -328,16 +326,6 @@ internal fun NowPlayingDialog(
                                         enabled = track != null, active = reading) { showLyrics = !showLyrics }
                                     PlayerAction(R.drawable.ic_sound, uiText(R.string.ui_sound_settings), enabled = account != null) { showSound = true }
                                     PlayerAction(R.drawable.ic_car_playlist, uiText(R.string.ui_playback_queue)) { showQueue = true }
-                                }
-                                if (appearance.upcoming && upcoming != null && !reading && state.error == null) {
-                                    Column(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.large)
-                                        .clickable(onClickLabel = uiText(R.string.ui_open_queue)) { showQueue = true }
-                                        .padding(horizontal = 16.dp, vertical = 10.dp)) {
-                                        Text(uiText(R.string.ui_up_next), style = MaterialTheme.typography.labelSmall, color = Mint)
-                                        Text(listOf(upcoming.title, upcoming.details).filter(String::isNotBlank).joinToString(" · "),
-                                            style = MaterialTheme.typography.bodyMedium, maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis)
-                                    }
                                 }
                                 state.error?.let { Text(it, color = colors.error) }
                             }

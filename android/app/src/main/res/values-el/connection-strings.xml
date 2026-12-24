@@ -46,7 +46,6 @@
     <string name="app_reduce_motion">Λιγότερη κίνηση</string>
     <string name="app_now_playing">Παίζει τώρα</string>
     <string name="app_audio_quality">Εμφάνιση ποιότητας ήχου</string>
-    <string name="app_next_track">Εμφάνιση επόμενου κομματιού</string>
     <string name="app_remaining_time">Εμφάνιση υπόλοιπου χρόνου στο άνοιγμα</string>
     <string name="app_lyric_timing">Συγχρονισμός στίχων</string>
     <string name="app_sound_connection">Ήχος και σύνδεση</string>
@@ -81,4 +80,7 @@
     <string name="connect_too_many">Πάρα πολλές προσπάθειες. Περιμένετε λίγα λεπτά και δοκιμάστε ξανά.</string>
     <string name="connect_sign_in">Σύνδεση</string>
     <string name="connect_back">Πίσω</string>
+    <string name="nav_collection">Συλλογή</string>
+    <string name="nav_account_menu">Ο λογαριασμός σας</string>
+    <string name="nav_catalog">Κατάλογος</string>
 </resources>

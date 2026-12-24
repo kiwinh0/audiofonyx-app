@@ -46,7 +46,6 @@
     <string name="app_reduce_motion">অ্যানিমেশন কমান</string>
     <string name="app_now_playing">এখন চলছে</string>
     <string name="app_audio_quality">অডিও কোয়ালিটি দেখান</string>
-    <string name="app_next_track">পরের ট্র্যাক দেখান</string>
     <string name="app_remaining_time">খোলার সময় বাকি সময় দেখান</string>
     <string name="app_lyric_timing">লিরিক্সের টাইমিং</string>
     <string name="app_sound_connection">সাউন্ড ও কানেকশন</string>
@@ -81,4 +80,7 @@
     <string name="connect_too_many">অনেকবার চেষ্টা হয়েছে। কয়েক মিনিট পরে আবার চেষ্টা করুন।</string>
     <string name="connect_sign_in">সাইন ইন</string>
     <string name="connect_back">ফিরে যান</string>
+    <string name="nav_collection">সংগ্রহ</string>
+    <string name="nav_account_menu">আপনার অ্যাকাউন্ট</string>
+    <string name="nav_catalog">ক্যাটালগ</string>
 </resources>

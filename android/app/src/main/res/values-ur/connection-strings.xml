@@ -46,7 +46,6 @@
     <string name="app_reduce_motion">حرکت کم کریں</string>
     <string name="app_now_playing">ابھی چل رہا ہے</string>
     <string name="app_audio_quality">آڈیو کوالٹی دکھائیں</string>
-    <string name="app_next_track">اگلا گانا دکھائیں</string>
     <string name="app_remaining_time">کھلنے پر باقی وقت دکھائیں</string>
     <string name="app_lyric_timing">بول کی ٹائمنگ</string>
     <string name="app_sound_connection">آواز اور کنکشن</string>
@@ -81,4 +80,7 @@
     <string name="connect_too_many">بہت زیادہ کوششیں۔ چند منٹ انتظار کر کے دوبارہ کوشش کریں۔</string>
     <string name="connect_sign_in">سائن ان</string>
     <string name="connect_back">واپس</string>
+    <string name="nav_collection">مجموعہ</string>
+    <string name="nav_account_menu">آپ کا اکاؤنٹ</string>
+    <string name="nav_catalog">کیٹلاگ</string>
 </resources>

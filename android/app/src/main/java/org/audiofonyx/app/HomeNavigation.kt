@@ -53,11 +53,20 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 internal enum class HomeDestination(val label: Int, val icon: Int) {
     Home(R.string.nav_home, R.drawable.ic_home),
-    Library(R.string.nav_library, R.drawable.ic_library), Search(R.string.nav_search, R.drawable.ic_search),
-    Accounts(R.string.nav_servers, R.drawable.ic_servers),
+    Library(R.string.nav_library, R.drawable.ic_library),
+    Discover(R.string.community_discover, R.drawable.ic_discover),
+    Podcasts(R.string.ui_podcasts, R.drawable.ic_podcast),
+    Collection(R.string.nav_collection, R.drawable.ic_car_playlist),
+    // Reached from the header, not from the bar.
+    Search(R.string.nav_search, R.drawable.ic_search),
+    Notifications(R.string.community_notifications, R.drawable.ic_bell),
+    Accounts(R.string.nav_servers, R.drawable.ic_servers);
+
+    val inBar: Boolean get() = ordinal <= Collection.ordinal
 }
 
 internal enum class LibrarySection(private val labelRes: Int, val icon: Int) {
@@ -72,6 +81,13 @@ internal enum class LibrarySection(private val labelRes: Int, val icon: Int) {
     Downloads(R.string.ui_downloads, R.drawable.ic_car_download),;
 
     val label: String get() = uiText(labelRes)
+
+    /** The destination whose tabs hold this section. */
+    val home: HomeDestination get() = when (this) {
+        Mixes, Albums, Artists, Songs -> HomeDestination.Library
+        Favorites, Playlists, History, Downloads -> HomeDestination.Collection
+        Podcasts -> HomeDestination.Podcasts
+    }
 }
 
 @Composable
@@ -86,8 +102,9 @@ internal fun AudiofonyxTheme(appearance: Appearance, content: @Composable () -> 
         primaryContainer = Color(0xFF005141), onPrimaryContainer = Color(0xFFA0F5DE),
         secondaryContainer = Color(0xFF234640), onSecondaryContainer = Color(0xFFAFF3E1),
         onSurfaceVariant = Color(0xFFB7C9CC), outlineVariant = Color(0xFF3B4D52),
-        surface = Color(0xFF11191F), surfaceContainerLow = Color(0xFF162128), surfaceContainer = Color(0xFF1C272E),
-        surfaceContainerHigh = Color(0xFF253139), onSurface = Color(0xFFE0E9EF),
+        surface = Color(0xFF101926), surfaceContainerLow = Color(0xFF1A2430), surfaceContainer = Color(0xFF1C2733),
+        surfaceContainerHigh = Color(0xFF222D38), surfaceContainerHighest = Color(0xFF2B3742), onSurface = Color.White,
+        background = Color(0xFF101926), onBackground = Color.White,
     ) else lightColorScheme(
         primary = Color(0xFF006B55), onPrimary = Color.White,
         primaryContainer = Color(0xFFAEF2DE), onPrimaryContainer = Color(0xFF002117),
@@ -96,7 +113,11 @@ internal fun AudiofonyxTheme(appearance: Appearance, content: @Composable () -> 
         surface = Color(0xFFF6FAFB), surfaceContainerLow = Color(0xFFEEF5F6), surfaceContainer = Color(0xFFE8F1F4),
         surfaceContainerHigh = Color(0xFFE0EAEE), onSurface = Color(0xFF18252D),
     )
-    MaterialTheme(colorScheme = colors) {
+    val shapes = androidx.compose.material3.Shapes(
+        extraSmall = RoundedCornerShape(8.dp), small = RoundedCornerShape(12.dp), medium = RoundedCornerShape(16.dp),
+        large = RoundedCornerShape(24.dp), extraLarge = RoundedCornerShape(30.dp),
+    )
+    MaterialTheme(colorScheme = colors, shapes = shapes) {
         androidx.compose.runtime.CompositionLocalProvider(LocalReducedMotion provides appearance.reducedMotion) {
             Surface(modifier = Modifier.fillMaxSize(), content = content)
         }
@@ -147,17 +168,20 @@ internal fun ScreenHeading(title: String, subtitle: String?) {
 }
 
 @Composable
-internal fun HomeNavigation(destination: HomeDestination, select: (HomeDestination) -> Unit) {
+internal fun HomeNavigation(destination: HomeDestination, offline: Boolean, select: (HomeDestination) -> Unit) {
     val colors = MaterialTheme.colorScheme
-    NavigationBar(containerColor = colors.surface, tonalElevation = 0.dp) {
-        HomeDestination.entries.forEach { entry ->
+    NavigationBar(containerColor = colors.surfaceContainer, tonalElevation = 0.dp) {
+        // Without the server there is no catalogue and no podcast list to show.
+        HomeDestination.entries.filter {
+            it.inBar && !(offline && (it == HomeDestination.Discover || it == HomeDestination.Podcasts))
+        }.forEach { entry ->
             val selected = entry == destination
             val emphasis by animateFloatAsState(if (selected) 1f else 0f, motion(180), label = uiText(R.string.ui_destination))
             NavigationBarItem(
                 selected = selected,
                 colors = NavigationBarItemDefaults.colors(
-                    selectedIconColor = colors.onPrimaryContainer, selectedTextColor = colors.primary,
-                    indicatorColor = colors.primaryContainer, unselectedIconColor = colors.onSurfaceVariant,
+                    selectedIconColor = colors.onSecondaryContainer, selectedTextColor = colors.onSurface,
+                    indicatorColor = colors.secondaryContainer, unselectedIconColor = colors.onSurfaceVariant,
                     unselectedTextColor = colors.onSurfaceVariant,
                 ),
                 onClick = { select(entry) },
@@ -167,19 +191,25 @@ internal fun HomeNavigation(destination: HomeDestination, select: (HomeDestinati
                         scaleY = scaleX
                     })
                 },
-                label = { Text(stringResource(entry.label)) },
+                label = { Text(stringResource(entry.label), maxLines = 1, overflow = TextOverflow.Ellipsis) },
             )
         }
     }
 }
 
 @Composable
-internal fun LibraryFilters(section: LibrarySection, enabled: Boolean, offline: Boolean, showPodcasts: Boolean, select: (LibrarySection) -> Unit) {
-    val sections = if (offline) listOf(
-        LibrarySection.Downloads, LibrarySection.Artists, LibrarySection.Albums,
-        LibrarySection.Songs, LibrarySection.Favorites, LibrarySection.Mixes, LibrarySection.History,
-    ) + listOfNotNull(LibrarySection.Podcasts.takeIf { showPodcasts })
-        else LibrarySection.entries.filter { showPodcasts || it != LibrarySection.Podcasts }
+internal fun LibraryFilters(
+    destination: HomeDestination, section: LibrarySection, enabled: Boolean, offline: Boolean,
+    select: (LibrarySection) -> Unit,
+) {
+    val sections = when (destination) {
+        HomeDestination.Collection -> if (offline) listOf(
+            LibrarySection.Downloads, LibrarySection.Favorites, LibrarySection.History,
+        ) else listOf(
+            LibrarySection.Playlists, LibrarySection.Favorites, LibrarySection.History, LibrarySection.Downloads,
+        )
+        else -> listOf(LibrarySection.Albums, LibrarySection.Artists, LibrarySection.Songs, LibrarySection.Mixes)
+    }
     SectionFilters(sections, section, enabled, select)
 }
 
@@ -196,19 +226,20 @@ internal fun SectionFilters(
                 it.index == index && it.offset >= 0 && it.offset + it.size <= layout.viewportEndOffset
             }) scroll.revealItem(index, reduced)
     }
-    LazyRow(Modifier.fillMaxWidth(), state = scroll, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        items(sections, key = { it.name }) { entry ->
-            val selected = entry == section
-            val colors = MaterialTheme.colorScheme
-            val background by androidx.compose.animation.animateColorAsState(
-                if (selected) colors.primary else colors.surfaceContainer, motion(180), label = uiText(R.string.ui_library_section))
-            Surface(selected = selected, onClick = { select(entry) }, enabled = enabled,
-                shape = androidx.compose.foundation.shape.CircleShape, color = background,
-                contentColor = if (selected) colors.onPrimary else colors.onSurfaceVariant) {
-                Row(Modifier.padding(horizontal = 16.dp, vertical = 11.dp),
-                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Icon(painterResource(entry.icon), null, Modifier.size(18.dp))
-                    Text(entry.label, style = MaterialTheme.typography.labelLarge)
+    val colors = MaterialTheme.colorScheme
+    // One grouped bar, like the tool bar of the player, instead of loose buttons.
+    Surface(Modifier.fillMaxWidth().padding(bottom = 8.dp), shape = MaterialTheme.shapes.extraLarge,
+        color = colors.surfaceContainerHigh) {
+        LazyRow(Modifier.fillMaxWidth().padding(4.dp), state = scroll, horizontalArrangement = Arrangement.SpaceBetween) {
+            items(sections, key = { it.name }) { entry ->
+                val selected = entry == section
+                val background by androidx.compose.animation.animateColorAsState(
+                    if (selected) colors.primary else Color.Transparent, motion(180), label = uiText(R.string.ui_library_section))
+                Surface(selected = selected, onClick = { select(entry) }, enabled = enabled,
+                    shape = MaterialTheme.shapes.large, color = background,
+                    contentColor = if (selected) colors.onPrimary else colors.onSurfaceVariant) {
+                    Text(entry.label, Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                        style = MaterialTheme.typography.labelLarge, maxLines = 1)
                 }
             }
         }

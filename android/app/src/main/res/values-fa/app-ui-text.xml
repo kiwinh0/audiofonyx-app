@@ -275,7 +275,6 @@
     <string name="ui_track_options">گزینه‌های %1$s</string>
     <string name="ui_tracks">آهنگ‌ها</string>
     <string name="ui_transcode_explanation">شاید سرور صدا را پیش از پخش تبدیل کند.</string>
-    <string name="ui_up_next">آهنگ بعدی</string>
     <string name="ui_up_next_index">آهنگ بعدی · %1$d</string>
     <string name="ui_various_artists">هنرمندان مختلف</string>
     <string name="ui_view_artwork">دیدن کاور</string>

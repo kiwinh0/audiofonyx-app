@@ -275,7 +275,6 @@
     <string name="ui_track_options">%1$s 的选项</string>
     <string name="ui_tracks">歌曲</string>
     <string name="ui_transcode_explanation">服务器可能会先转换音频再传输。</string>
-    <string name="ui_up_next">即将播放</string>
     <string name="ui_up_next_index">即将播放 · %1$d</string>
     <string name="ui_various_artists">群星</string>
     <string name="ui_view_artwork">查看封面</string>

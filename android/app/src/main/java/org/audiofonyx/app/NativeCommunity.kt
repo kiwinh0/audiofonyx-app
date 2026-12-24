@@ -1,5 +1,6 @@
 package org.audiofonyx.app
 
+import androidx.compose.ui.graphics.Color
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -73,11 +74,22 @@ internal val MusicRequestDraftSaver = listSaver<MusicRequestDraft?, String>(
     },
 )
 
+/** The two halves of Discover, grouped like the other tabs. */
 @Composable
-internal fun CommunityNavigation(open: (CommunityPage) -> Unit) {
-    LazyRow(Modifier.fillMaxWidth().padding(bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        items(CommunityPage.entries, key = { it.name }) { page ->
-            FilterChip(selected = false, onClick = { open(page) }, label = { Text(stringResource(page.title)) })
+internal fun CommunityNavigation(selected: CommunityPage, open: (CommunityPage) -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Surface(Modifier.fillMaxWidth().padding(bottom = 8.dp), shape = MaterialTheme.shapes.extraLarge,
+        color = colors.surfaceContainerHigh) {
+        Row(Modifier.padding(4.dp)) {
+            listOf(CommunityPage.Discover, CommunityPage.Requests).forEach { page ->
+                Surface(selected = page == selected, onClick = { open(page) }, modifier = Modifier.weight(1f),
+                    shape = MaterialTheme.shapes.large, color = if (page == selected) colors.primary else Color.Transparent,
+                    contentColor = if (page == selected) colors.onPrimary else colors.onSurfaceVariant) {
+                    Text(stringResource(if (page == CommunityPage.Discover) R.string.nav_catalog else page.title),
+                        Modifier.padding(vertical = 12.dp), maxLines = 1,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center, style = MaterialTheme.typography.labelLarge)
+                }
+            }
         }
     }
 }
@@ -85,12 +97,10 @@ internal fun CommunityNavigation(open: (CommunityPage) -> Unit) {
 @Composable
 internal fun NativeCommunity(
     app: AudiofonyxApplication, account: SavedAudioAccount, page: CommunityPage,
-    requestDraft: MusicRequestDraft?, back: () -> Unit,
+    requestDraft: MusicRequestDraft?,
     request: (MusicRequestDraft) -> Unit, openAlbum: (FfiMusicEntry) -> Unit,
 ) = key(account, page) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        TextButton(onClick = back) { Text(stringResource(R.string.community_back)) }
-        ScreenHeading(stringResource(page.title), account.displayName)
         when (page) {
             CommunityPage.Discover -> NativeDiscovery(app, account, request)
             CommunityPage.Requests -> NativeMusicRequests(app, account, requestDraft)

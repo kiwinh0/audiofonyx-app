@@ -46,7 +46,6 @@
     <string name="app_reduce_motion">Меньше анимации</string>
     <string name="app_now_playing">Сейчас играет</string>
     <string name="app_audio_quality">Показывать качество звука</string>
-    <string name="app_next_track">Показывать следующий трек</string>
     <string name="app_remaining_time">Сразу показывать оставшееся время</string>
     <string name="app_lyric_timing">Синхронизация текста</string>
     <string name="app_sound_connection">Звук и подключение</string>
@@ -81,4 +80,7 @@
     <string name="connect_too_many">Слишком много попыток. Подождите несколько минут и попробуйте снова.</string>
     <string name="connect_sign_in">Войти</string>
     <string name="connect_back">Назад</string>
+    <string name="nav_collection">Коллекция</string>
+    <string name="nav_account_menu">Ваш аккаунт</string>
+    <string name="nav_catalog">Каталог</string>
 </resources>

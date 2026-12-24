@@ -275,7 +275,6 @@
     <string name="ui_track_options">%1$s: অপশন</string>
     <string name="ui_tracks">ট্র্যাক</string>
     <string name="ui_transcode_explanation">স্ট্রিম করার আগে সার্ভার অডিও কনভার্ট করতে পারে।</string>
-    <string name="ui_up_next">এরপর</string>
     <string name="ui_up_next_index">এরপর · %1$d</string>
     <string name="ui_various_artists">বিভিন্ন শিল্পী</string>
     <string name="ui_view_artwork">কভার দেখুন</string>

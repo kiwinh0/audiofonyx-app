@@ -46,7 +46,6 @@
     <string name="app_reduce_motion">Riduci movimento</string>
     <string name="app_now_playing">In riproduzione</string>
     <string name="app_audio_quality">Mostra la qualità audio</string>
-    <string name="app_next_track">Mostra il brano successivo</string>
     <string name="app_remaining_time">Mostra il tempo rimanente all’apertura</string>
     <string name="app_lyric_timing">Sincronizzazione del testo</string>
     <string name="app_sound_connection">Audio e connessione</string>
@@ -81,4 +80,7 @@
     <string name="connect_too_many">Troppi tentativi. Attendi qualche minuto e riprova.</string>
     <string name="connect_sign_in">Accedi</string>
     <string name="connect_back">Indietro</string>
+    <string name="nav_collection">Raccolta</string>
+    <string name="nav_account_menu">Il tuo account</string>
+    <string name="nav_catalog">Catalogo</string>
 </resources>

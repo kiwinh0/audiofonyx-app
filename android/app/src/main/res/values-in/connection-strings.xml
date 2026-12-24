@@ -46,7 +46,6 @@
     <string name="app_reduce_motion">Kurangi gerakan</string>
     <string name="app_now_playing">Sedang diputar</string>
     <string name="app_audio_quality">Tampilkan kualitas audio</string>
-    <string name="app_next_track">Tampilkan lagu berikutnya</string>
     <string name="app_remaining_time">Tampilkan sisa waktu saat dibuka</string>
     <string name="app_lyric_timing">Waktu lirik</string>
     <string name="app_sound_connection">Suara dan koneksi</string>
@@ -81,4 +80,7 @@
     <string name="connect_too_many">Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.</string>
     <string name="connect_sign_in">Masuk</string>
     <string name="connect_back">Kembali</string>
+    <string name="nav_collection">Koleksi</string>
+    <string name="nav_account_menu">Akun Anda</string>
+    <string name="nav_catalog">Katalog</string>
 </resources>

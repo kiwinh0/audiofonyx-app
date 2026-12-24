@@ -46,7 +46,6 @@
     <string name="app_reduce_motion">ऐनिमेशन कम करें</string>
     <string name="app_now_playing">अभी चल रहा है</string>
     <string name="app_audio_quality">ऑडियो क्वालिटी दिखाएँ</string>
-    <string name="app_next_track">अगला ट्रैक दिखाएँ</string>
     <string name="app_remaining_time">खोलने पर बाकी समय दिखाएँ</string>
     <string name="app_lyric_timing">बोल की टाइमिंग</string>
     <string name="app_sound_connection">साउंड और कनेक्शन</string>
@@ -81,4 +80,7 @@
     <string name="connect_too_many">बहुत अधिक प्रयास। कुछ मिनट रुककर फिर कोशिश करें।</string>
     <string name="connect_sign_in">साइन इन करें</string>
     <string name="connect_back">वापस</string>
+    <string name="nav_collection">संग्रह</string>
+    <string name="nav_account_menu">आपका खाता</string>
+    <string name="nav_catalog">कैटलॉग</string>
 </resources>

@@ -8,7 +8,6 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
@@ -72,14 +71,14 @@ internal fun ListeningAtmosphere(picture: ImageBitmap?, content: @Composable () 
 @Composable
 internal fun Modifier.libraryLight(): Modifier {
     val tint = LocalCoverTint.current
-    val strength = if (androidx.compose.material3.MaterialTheme.colorScheme.surface.luminance() < .5f) .16f else .09f
+    val strength = if (androidx.compose.material3.MaterialTheme.colorScheme.surface.luminance() < .5f) .28f else .2f
     return drawWithCache {
-        val glow = Brush.radialGradient(
+        // The colour of the record that is playing falls from the top, as in the player.
+        val wash = Brush.verticalGradient(
             listOf(tint.copy(alpha = strength), Color.Transparent),
-            center = Offset(size.width * .88f, 0f),
-            radius = size.minDimension.coerceAtLeast(1f) * .95f,
+            startY = 0f, endY = size.height * .46f,
         )
-        onDrawBehind { drawRect(glow) }
+        onDrawBehind { drawRect(wash) }
     }
 }
 

@@ -46,7 +46,6 @@
     <string name="app_reduce_motion">Ogranicz animacje</string>
     <string name="app_now_playing">Teraz odtwarzane</string>
     <string name="app_audio_quality">Pokazuj jakość dźwięku</string>
-    <string name="app_next_track">Pokazuj następny utwór</string>
     <string name="app_remaining_time">Pokazuj pozostały czas po otwarciu</string>
     <string name="app_lyric_timing">Synchronizacja tekstu</string>
     <string name="app_sound_connection">Dźwięk i połączenie</string>
@@ -81,4 +80,7 @@
     <string name="connect_too_many">Zbyt wiele prób. Odczekaj kilka minut i spróbuj ponownie.</string>
     <string name="connect_sign_in">Zaloguj się</string>
     <string name="connect_back">Wstecz</string>
+    <string name="nav_collection">Kolekcja</string>
+    <string name="nav_account_menu">Twoje konto</string>
+    <string name="nav_catalog">Katalog</string>
 </resources>

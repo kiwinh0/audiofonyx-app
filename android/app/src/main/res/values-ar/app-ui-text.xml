@@ -275,7 +275,6 @@
     <string name="ui_track_options">خيارات %1$s</string>
     <string name="ui_tracks">الأغاني</string>
     <string name="ui_transcode_explanation">قد يحوّل الخادم الصوت قبل بثه.</string>
-    <string name="ui_up_next">التالي</string>
     <string name="ui_up_next_index">التالي · %1$d</string>
     <string name="ui_various_artists">فنانون متنوعون</string>
     <string name="ui_view_artwork">عرض الغلاف</string>

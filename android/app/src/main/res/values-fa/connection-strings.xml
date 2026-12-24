@@ -46,7 +46,6 @@
     <string name="app_reduce_motion">کاهش پویانمایی</string>
     <string name="app_now_playing">در حال پخش</string>
     <string name="app_audio_quality">نمایش کیفیت صدا</string>
-    <string name="app_next_track">نمایش آهنگ بعدی</string>
     <string name="app_remaining_time">نمایش زمان مانده هنگام باز شدن</string>
     <string name="app_lyric_timing">زمان‌بندی متن آهنگ</string>
     <string name="app_sound_connection">صدا و اتصال</string>
@@ -81,4 +80,7 @@
     <string name="connect_too_many">تلاش‌های زیادی انجام شد. چند دقیقه صبر کنید و دوباره امتحان کنید.</string>
     <string name="connect_sign_in">ورود</string>
     <string name="connect_back">بازگشت</string>
+    <string name="nav_collection">مجموعه</string>
+    <string name="nav_account_menu">حساب شما</string>
+    <string name="nav_catalog">فهرست</string>
 </resources>

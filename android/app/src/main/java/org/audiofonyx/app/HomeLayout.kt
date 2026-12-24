@@ -30,7 +30,9 @@ internal enum class HomeBlock(private val labelRes: Int) {
 internal fun HomeHeader(account: SavedAudioAccount, layout: List<HomeBlock>, save: (List<HomeBlock>) -> Unit) {
     var editing by remember(account) { mutableStateOf(false) }
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.weight(1f)) { ScreenHeading(stringResource(HomeDestination.Home.label), account.displayName) }
+        Text(account.displayName, Modifier.weight(1f), color = MaterialTheme.colorScheme.primary,
+            style = MaterialTheme.typography.labelLarge, maxLines = 1,
+            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
         FilledTonalIconButton(onClick = { editing = true }) {
             Icon(painterResource(R.drawable.ic_tune), uiText(R.string.ui_home_customize))
         }

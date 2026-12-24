@@ -46,7 +46,6 @@
     <string name="app_reduce_motion">動きを減らす</string>
     <string name="app_now_playing">再生中</string>
     <string name="app_audio_quality">音質を表示</string>
-    <string name="app_next_track">次の曲を表示</string>
     <string name="app_remaining_time">開いたときに残り時間を表示</string>
     <string name="app_lyric_timing">歌詞のタイミング</string>
     <string name="app_sound_connection">サウンドと接続</string>
@@ -81,4 +80,7 @@
     <string name="connect_too_many">試行回数が多すぎます。数分待ってからもう一度お試しください。</string>
     <string name="connect_sign_in">ログイン</string>
     <string name="connect_back">戻る</string>
+    <string name="nav_collection">コレクション</string>
+    <string name="nav_account_menu">アカウント</string>
+    <string name="nav_catalog">カタログ</string>
 </resources>

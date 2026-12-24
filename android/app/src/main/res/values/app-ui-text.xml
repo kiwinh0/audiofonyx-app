@@ -274,7 +274,6 @@
     <string name="ui_track_options">Options for %1$s</string>
     <string name="ui_tracks">Tracks</string>
     <string name="ui_transcode_explanation">The server may convert the audio before streaming it.</string>
-    <string name="ui_up_next">UP NEXT</string>
     <string name="ui_up_next_index">UP NEXT · %1$d</string>
     <string name="ui_various_artists">Various artists</string>
     <string name="ui_view_artwork">View artwork</string>

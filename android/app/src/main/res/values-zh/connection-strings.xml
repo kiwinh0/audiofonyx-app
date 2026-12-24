@@ -46,7 +46,6 @@
     <string name="app_reduce_motion">减少动画</string>
     <string name="app_now_playing">正在播放</string>
     <string name="app_audio_quality">显示音质</string>
-    <string name="app_next_track">显示下一首歌曲</string>
     <string name="app_remaining_time">打开时显示剩余时间</string>
     <string name="app_lyric_timing">歌词同步</string>
     <string name="app_sound_connection">声音与连接</string>
@@ -81,4 +80,7 @@
     <string name="connect_too_many">尝试次数过多。请等几分钟后再试。</string>
     <string name="connect_sign_in">登录</string>
     <string name="connect_back">返回</string>
+    <string name="nav_collection">收藏</string>
+    <string name="nav_account_menu">你的账户</string>
+    <string name="nav_catalog">目录</string>
 </resources>

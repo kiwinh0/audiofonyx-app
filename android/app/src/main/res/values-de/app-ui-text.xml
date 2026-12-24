@@ -275,7 +275,6 @@
     <string name="ui_track_options">Optionen für %1$s</string>
     <string name="ui_tracks">Songs</string>
     <string name="ui_transcode_explanation">Der Server kann das Audio vor dem Streamen umwandeln.</string>
-    <string name="ui_up_next">ALS NÄCHSTES</string>
     <string name="ui_up_next_index">ALS NÄCHSTES · %1$d</string>
     <string name="ui_various_artists">Verschiedene Künstler</string>
     <string name="ui_view_artwork">Cover ansehen</string>

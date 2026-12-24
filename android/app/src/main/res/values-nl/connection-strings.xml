@@ -46,7 +46,6 @@
     <string name="app_reduce_motion">Minder beweging</string>
     <string name="app_now_playing">Nu aan het spelen</string>
     <string name="app_audio_quality">Audiokwaliteit tonen</string>
-    <string name="app_next_track">Volgend nummer tonen</string>
     <string name="app_remaining_time">Bij openen resterende tijd tonen</string>
     <string name="app_lyric_timing">Timing van songtekst</string>
     <string name="app_sound_connection">Geluid en verbinding</string>
@@ -81,4 +80,7 @@
     <string name="connect_too_many">Te veel pogingen. Wacht een paar minuten en probeer opnieuw.</string>
     <string name="connect_sign_in">Inloggen</string>
     <string name="connect_back">Terug</string>
+    <string name="nav_collection">Verzameling</string>
+    <string name="nav_account_menu">Je account</string>
+    <string name="nav_catalog">Catalogus</string>
 </resources>

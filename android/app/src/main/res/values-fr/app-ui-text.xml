@@ -275,7 +275,6 @@
     <string name="ui_track_options">Options pour %1$s</string>
     <string name="ui_tracks">Titres</string>
     <string name="ui_transcode_explanation">Le serveur peut convertir l’audio avant de le diffuser.</string>
-    <string name="ui_up_next">À SUIVRE</string>
     <string name="ui_up_next_index">À SUIVRE · %1$d</string>
     <string name="ui_various_artists">Artistes divers</string>
     <string name="ui_view_artwork">Voir la pochette</string>

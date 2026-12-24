@@ -46,7 +46,6 @@
     <string name="app_reduce_motion">تقليل الحركة</string>
     <string name="app_now_playing">يتم التشغيل الآن</string>
     <string name="app_audio_quality">إظهار جودة الصوت</string>
-    <string name="app_next_track">إظهار الأغنية التالية</string>
     <string name="app_remaining_time">إظهار الوقت المتبقي عند الفتح</string>
     <string name="app_lyric_timing">توقيت الكلمات</string>
     <string name="app_sound_connection">الصوت والاتصال</string>
@@ -81,4 +80,7 @@
     <string name="connect_too_many">محاولات كثيرة. انتظر بضع دقائق ثم أعد المحاولة.</string>
     <string name="connect_sign_in">تسجيل الدخول</string>
     <string name="connect_back">رجوع</string>
+    <string name="nav_collection">المجموعة</string>
+    <string name="nav_account_menu">حسابك</string>
+    <string name="nav_catalog">الفهرس</string>
 </resources>

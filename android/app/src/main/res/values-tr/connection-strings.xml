@@ -46,7 +46,6 @@
     <string name="app_reduce_motion">Hareketi azalt</string>
     <string name="app_now_playing">Şimdi çalıyor</string>
     <string name="app_audio_quality">Ses kalitesini göster</string>
-    <string name="app_next_track">Sonraki şarkıyı göster</string>
     <string name="app_remaining_time">Açıldığında kalan süreyi göster</string>
     <string name="app_lyric_timing">Söz zamanlaması</string>
     <string name="app_sound_connection">Ses ve bağlantı</string>
@@ -81,4 +80,7 @@
     <string name="connect_too_many">Çok fazla deneme. Birkaç dakika bekleyip tekrar deneyin.</string>
     <string name="connect_sign_in">Giriş yap</string>
     <string name="connect_back">Geri</string>
+    <string name="nav_collection">Koleksiyon</string>
+    <string name="nav_account_menu">Hesabınız</string>
+    <string name="nav_catalog">Katalog</string>
 </resources>

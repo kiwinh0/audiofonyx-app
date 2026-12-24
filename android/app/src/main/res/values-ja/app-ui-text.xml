@@ -275,7 +275,6 @@
     <string name="ui_track_options">%1$sのオプション</string>
     <string name="ui_tracks">曲</string>
     <string name="ui_transcode_explanation">ストリーミングの前に、サーバーが音声を変換することがあります。</string>
-    <string name="ui_up_next">次に再生</string>
     <string name="ui_up_next_index">次に再生 · %1$d</string>
     <string name="ui_various_artists">さまざまなアーティスト</string>
     <string name="ui_view_artwork">アートワークを見る</string>

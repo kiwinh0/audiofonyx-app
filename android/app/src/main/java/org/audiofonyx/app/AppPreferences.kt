@@ -33,7 +33,6 @@ internal data class Appearance(
     val theme: ThemeMode,
     val reducedMotion: Boolean,
     val audioSummary: Boolean,
-    val upcoming: Boolean,
     val remaining: Boolean,
     val lyricDelayMs: Int,
 )
@@ -44,7 +43,6 @@ internal class AppPreferences(context: Context) {
         ThemeMode.entries.firstOrNull { it.name == file.getString("theme", null) } ?: ThemeMode.System,
         file.getBoolean("reducedMotion", false),
         file.getBoolean("audioSummary", true),
-        file.getBoolean("upcoming", true),
         file.getBoolean("remaining", false),
         file.getInt("lyricDelayMs", 0).takeIf { it in lyricDelays } ?: 0,
     ))
@@ -55,7 +53,6 @@ internal class AppPreferences(context: Context) {
             putString("theme", value.theme.name)
             putBoolean("reducedMotion", value.reducedMotion)
             putBoolean("audioSummary", value.audioSummary)
-            putBoolean("upcoming", value.upcoming)
             putBoolean("remaining", value.remaining)
             putInt("lyricDelayMs", value.lyricDelayMs)
         }
@@ -108,9 +105,6 @@ internal fun AppSettings(app: AudiofonyxApplication, account: SavedAudioAccount,
                     SectionHeading(stringResource(R.string.app_now_playing))
                     DisplayToggle(stringResource(R.string.app_audio_quality), current.audioSummary) {
                         preferences.save(current.copy(audioSummary = it))
-                    }
-                    DisplayToggle(stringResource(R.string.app_next_track), current.upcoming) {
-                        preferences.save(current.copy(upcoming = it))
                     }
                     DisplayToggle(stringResource(R.string.app_remaining_time), current.remaining) {
                         preferences.save(current.copy(remaining = it))

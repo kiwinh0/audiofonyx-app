@@ -770,15 +770,20 @@ private fun AudiofonyxHome(
         selectedAlbum = album
         selectedArtist = null
         collection = section
-        destination = HomeDestination.Library
+        destination = section.home
+    }
+    // The section shown always belongs to the open destination.
+    val section = if (collection.home == destination) collection else when {
+        destination == HomeDestination.Podcasts -> LibrarySection.Podcasts
+        destination == HomeDestination.Collection ->
+            if (accountState.offlineOnly) LibrarySection.Downloads else LibrarySection.Playlists
+        else -> LibrarySection.Albums
     }
     var communityPage by rememberSaveable(accountState.account, accountState.offlineOnly) { mutableStateOf<CommunityPage?>(null) }
     var communityDraft by rememberSaveable(accountState.account, accountState.offlineOnly, stateSaver = MusicRequestDraftSaver) { mutableStateOf<MusicRequestDraft?>(null) }
     var notificationAlbum by rememberSaveable(accountState.account, accountState.offlineOnly) { mutableStateOf(false) }
-    fun closeCommunity() {
-        communityPage = if (communityPage == CommunityPage.Requests && communityDraft != null) CommunityPage.Discover else null
-        communityDraft = null
-    }
+    var showAccountMenu by remember(accountState.account) { mutableStateOf(false) }
+    var settingsOpen by rememberSaveable(accountState.account?.credentialReference) { mutableStateOf(false) }
     val searchSession = remember(accountState.account, accountState.selectedLibraryId, accountState.offlineOnly) { SearchSession() }
     var showServerHelp by remember { mutableStateOf(false) }
     val signedIn = accountState.account?.credentialReference
@@ -899,9 +904,12 @@ private fun AudiofonyxHome(
     BackHandler(!showConnection && !showPlayer && destination != HomeDestination.Home) {
         destination = HomeDestination.Home
     }
-    BackHandler(!showConnection && !showPlayer && destination == HomeDestination.Home && communityPage != null, onBack = ::closeCommunity)
     val screenScroll = rememberScrollState()
-    LaunchedEffect(destination, showConnection, collection, selectedAlbum, communityPage) { screenScroll.scrollTo(0) }
+    LaunchedEffect(destination, showConnection, section, selectedAlbum, communityPage) { screenScroll.scrollTo(0) }
+    LaunchedEffect(accountState.offlineOnly) {
+        if (accountState.offlineOnly && destination in listOf(HomeDestination.Discover, HomeDestination.Podcasts,
+                HomeDestination.Notifications)) destination = HomeDestination.Home
+    }
     val thumbnails = remember(accountState.account) { android.util.LruCache<String, androidx.compose.ui.graphics.ImageBitmap>(20) }
     val accountForArt = accountState.account
     val coverCache = remember(accountForArt) { android.util.LruCache<String, androidx.compose.ui.graphics.ImageBitmap>(4) }
@@ -917,15 +925,22 @@ private fun AudiofonyxHome(
             LocalTrackCovers provides thumbnails,
         ) {
             Column(Modifier.fillMaxSize().then(if (showConnection) Modifier.background(ConnectionBackground) else Modifier.libraryLight()).safeDrawingPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
+                val shell = accountState.account?.takeIf { !showConnection }
+                if (shell != null) AppHeader(
+                    stringResource(destination.label), shell,
+                    back = if (destination.inBar) null else ({ destination = HomeDestination.Home }),
+                    search = { destination = HomeDestination.Search },
+                    menu = { showAccountMenu = true },
+                )
                 Column(
                     modifier = Modifier
                         .weight(1f)
                         .widthIn(max = if (accountState.account == null || showConnection || destination == HomeDestination.Accounts) 560.dp else 1040.dp)
                         .fillMaxWidth()
                         .pageEntrance(if (showConnection) "connect" else destination.name,
-                            if (destination == HomeDestination.Library) selectedAlbum?.id ?: collection.name else null)
+                            if (destination.inBar) selectedAlbum?.id ?: section.name else null)
                         .verticalScroll(screenScroll)
-                        .padding(horizontal = 16.dp, vertical = 20.dp),
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
                     verticalArrangement = Arrangement.Top,
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
@@ -1011,7 +1026,6 @@ private fun AudiofonyxHome(
                     }
                     val account = accountState.account
                     if (account != null && !showAddAccount) {
-                        if (destination != HomeDestination.Home) ScreenHeading(stringResource(destination.label), if (destination == HomeDestination.Accounts) null else account.displayName)
                         if (accountState.offlineOnly) {
                             OutlinedButton(onClick = onReconnect, enabled = !accountState.busy, modifier = Modifier.fillMaxWidth()) {
                                 Text(if (accountState.busy) uiText(R.string.ui_browse_offline_wait) else uiText(R.string.ui_browse_offline_reconnect))
@@ -1019,51 +1033,45 @@ private fun AudiofonyxHome(
                         }
                         when (destination) {
                             HomeDestination.Home -> key(account) {
-                                val page = communityPage
-                                if (page != null && !accountState.offlineOnly) {
-                                    NativeCommunity(
-                                        app, account, page, communityDraft, ::closeCommunity,
-                                        request = { draft -> communityDraft = draft; communityPage = CommunityPage.Requests },
-                                        openAlbum = { album ->
-                                            openSection(LibrarySection.Albums, album)
-                                            notificationAlbum = true
-                                        },
-                                    )
-                                } else {
-                                    if (!accountState.offlineOnly) {
-                                        CommunityNavigation { communityPage = it }
-                                        if (deviceQueueAvailable || deviceQueueCanPublish) DeviceQueueResume(
-                                            app, account, deviceQueuePaused, sendDeviceQueueCommand,
-                                            canImport = deviceQueueAvailable, canPublish = deviceQueueCanPublish,
-                                            share = QueueShareView(state.queueRevision, state.mediaId, state.currentIndex, state.title, state.queue.size),
-                                        )
-                                    }
-                                    ListeningHome(app, account, accountState, state.canEditQueue, onPlayCollection,
-                                        open = { openSection(it) }, openMix = { openSection(LibrarySection.Mixes, mix = it) },
-                                        openAlbum = { openSection(LibrarySection.Albums, it) })
-                                }
+                                if (!accountState.offlineOnly &&
+                                    (deviceQueueAvailable || deviceQueueCanPublish)) DeviceQueueResume(
+                                    app, account, deviceQueuePaused, sendDeviceQueueCommand,
+                                    canImport = deviceQueueAvailable, canPublish = deviceQueueCanPublish,
+                                    share = QueueShareView(state.queueRevision, state.mediaId, state.currentIndex, state.title, state.queue.size),
+                                )
+                                ListeningHome(app, account, accountState, state.canEditQueue, onPlayCollection,
+                                    open = { openSection(it) }, openMix = { openSection(LibrarySection.Mixes, mix = it) },
+                                    openAlbum = { openSection(LibrarySection.Albums, it) })
                             }
-                            HomeDestination.Accounts -> {
-                                AccountRows(accountState, onSelectAccount, reconnect, onRenameAccount, onRemoveAccount, addAccount)
-                                var settingsOpen by rememberSaveable(account.credentialReference) { mutableStateOf(false) }
-                                OutlinedButton(onClick = { settingsOpen = true }, modifier = Modifier.fillMaxWidth()) {
-                                    Text(stringResource(R.string.app_settings_open))
-                                }
-                                if (settingsOpen) AppSettings(app, account) { settingsOpen = false }
-                                if (!accountState.offlineOnly && accountState.selectedLibraryId != null) {
-                                    TextButton(onClick = onRefresh, enabled = !accountState.busy) { Text(uiText(R.string.ui_browse_sync_library)) }
-                                }
+                            HomeDestination.Discover -> if (!accountState.offlineOnly) {
+                                val page = communityPage.takeIf { it == CommunityPage.Requests } ?: CommunityPage.Discover
+                                CommunityNavigation(page) { communityDraft = null; communityPage = it }
+                                NativeCommunity(
+                                    app, account, page, communityDraft,
+                                    request = { draft -> communityDraft = draft; communityPage = CommunityPage.Requests },
+                                    openAlbum = { openSection(LibrarySection.Albums, it) },
+                                )
                             }
+                            HomeDestination.Notifications -> if (!accountState.offlineOnly) NativeCommunity(
+                                app, account, CommunityPage.Notifications, null, request = {},
+                                openAlbum = { album ->
+                                    openSection(LibrarySection.Albums, album)
+                                    notificationAlbum = true
+                                },
+                            )
+                            HomeDestination.Accounts -> AccountRows(
+                                accountState, onSelectAccount, reconnect, onRenameAccount, onRemoveAccount, addAccount)
                             HomeDestination.Search -> LibrarySearch(
                                 app, account, accountState, searchSession, state.canEditQueue,
                                 onPlayTrack, onPlayCollection, onQueueTrack,
                             )
-                            HomeDestination.Library -> {
-                                LibraryFilters(collection, !accountState.busy, accountState.offlineOnly, !accountState.offlineOnly) {
+                            HomeDestination.Library, HomeDestination.Collection, HomeDestination.Podcasts -> {
+                                if (destination != HomeDestination.Podcasts) LibraryFilters(
+                                    destination, section, !accountState.busy, accountState.offlineOnly) {
                                     notificationAlbum = false
                                     openSection(it)
                                 }
-                                when (collection) {
+                                when (section) {
                                     LibrarySection.Podcasts -> key(account, accountState.offlineOnly) {
                                         NativePodcastBrowser(app, account, state.canEditQueue, onPlayEpisode)
                                     }
@@ -1076,7 +1084,7 @@ private fun AudiofonyxHome(
                                     }
                                     LibrarySection.Downloads -> key(account) { DownloadsLibrary(app, account, accountState.offlineOnly, onPlayCollection) }
                                     LibrarySection.Albums, LibrarySection.Artists, LibrarySection.Songs -> if (accountState.offlineOnly) {
-                                        DownloadedBrowser(app, account, collection, "", state.canEditQueue, onPlayCollection, onQueueTrack)
+                                        DownloadedBrowser(app, account, section, "", state.canEditQueue, onPlayCollection, onQueueTrack)
                                     } else {
                                         LibraryPicker(accountState, onSelectLibrary)
                                         if (accountState.libraryLoadFailed) {
@@ -1085,7 +1093,7 @@ private fun AudiofonyxHome(
                                                 enabled = !accountState.busy,
                                             ) { Text(uiText(R.string.ui_browse_retry_load)) }
                                         }
-                                        when (collection) {
+                                        when (section) {
                                             LibrarySection.Albums -> key(accountState.libraryRevision) {
                                                 val backLabel = if (notificationAlbum) stringResource(R.string.community_back_notifications)
                                                     else stringResource(R.string.browse_back_albums)
@@ -1094,8 +1102,7 @@ private fun AudiofonyxHome(
                                                     selectedAlbum = entry
                                                     if (entry == null && notificationAlbum) {
                                                         notificationAlbum = false
-                                                        destination = HomeDestination.Home
-                                                        communityPage = CommunityPage.Notifications
+                                                        destination = HomeDestination.Notifications
                                                     }
                                                 }
                                             }
@@ -1160,7 +1167,7 @@ private fun AudiofonyxHome(
                     MiniPlayer(state, picture, { showPlayer = true }, onPlayPause, onPrevious, onNext)
                 }
                 if (!showConnection && accountState.account != null) {
-                    HomeNavigation(destination) {
+                    HomeNavigation(destination, accountState.offlineOnly) {
                         if (it == HomeDestination.Home) {
                             communityPage = null
                             communityDraft = null
@@ -1170,6 +1177,18 @@ private fun AudiofonyxHome(
                     }
                 }
             }
+        }
+        accountState.account?.let { account ->
+            if (showAccountMenu) AccountSheet(
+                account, accountState.offlineOnly,
+                notifications = { showAccountMenu = false; destination = HomeDestination.Notifications },
+                settings = { showAccountMenu = false; settingsOpen = true },
+                servers = { showAccountMenu = false; destination = HomeDestination.Accounts },
+                sync = if (accountState.offlineOnly || accountState.selectedLibraryId == null) null
+                    else ({ showAccountMenu = false; onRefresh() }),
+                close = { showAccountMenu = false },
+            )
+            if (settingsOpen) AppSettings(app, account) { settingsOpen = false }
         }
         if (showPlayer) {
             NowPlayingDialog(
