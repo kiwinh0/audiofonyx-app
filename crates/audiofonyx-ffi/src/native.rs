@@ -1143,6 +1143,13 @@ impl FfiAudiofonyxCatalog {
         Ok(stream_request(request))
     }
 
+    pub fn artist_image(&self, id: String) -> Result<FfiStreamRequest, CoreError> {
+        self.require_scope()?;
+        let request = self.client.artist_image(&id).map_err(public_error)?;
+        self.require_scope()?;
+        Ok(stream_request(request))
+    }
+
     pub fn stream(&self, track: FfiTrack) -> Result<FfiStreamRequest, CoreError> {
         self.media(track, false)
     }

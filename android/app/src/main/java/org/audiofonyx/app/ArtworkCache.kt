@@ -64,7 +64,7 @@ internal class ArtworkCache(private val root: File) {
         val started = generation
         val folder = folder(account)
         val alias = portraitName?.trim()?.takeIf(String::isNotEmpty)?.let {
-            folder.resolve(hash(it.lowercase()) + ".portrait")
+            folder.resolve(hash(it.lowercase()) + ".photo")
         }
         val digest = if (offline && alias != null) linkedDigest(alias) ?: return@withContext null else hash(key)
         val file = folder.resolve(digest)
@@ -79,7 +79,7 @@ internal class ArtworkCache(private val root: File) {
             if (offline) return@withContext cached
             if (alias != null && (ambiguous || cached != null)) rememberPortrait(alias, file, started, ambiguous)
             val refresh = portraitRefresh
-            val stalePortrait = key.startsWith("Artist:") && refresh != null &&
+            val stalePortrait = key.startsWith("ArtistPhoto:") && refresh != null &&
                 refresh.first == folder.name && modified < refresh.second
             if (cached != null && !stalePortrait && age in 0 until lifetime) return@withContext cached
             val bytes = try {

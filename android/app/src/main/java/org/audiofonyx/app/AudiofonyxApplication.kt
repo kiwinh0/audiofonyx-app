@@ -926,7 +926,9 @@ class AudiofonyxApplication : Application() {
         val offline = cacheOnly || state().offlineOnly
         // Downloads only know the artist's name, so the cache links it to the picture.
         val portrait = artistName.takeIf { kind == CarArtKind.Artist }
-        val bytes = artworkCache.load(account, "$kind:$revision:$id", offline, portrait, false) {
+        // Entries cached before artists had photos hold record covers: they keep their old name.
+        val key = if (kind == CarArtKind.Artist) "ArtistPhoto:$id" else "$kind:$revision:$id"
+        val bytes = artworkCache.load(account, key, offline, portrait, false) {
             if (state().account != account || state().offlineOnly) null else fetchArtwork(account, kind, id)
         }
         if (state().account != account) return null
@@ -960,12 +962,8 @@ class AudiofonyxApplication : Application() {
                     ?: return null
                 catalog.cover(track)
             }
-            CarArtKind.Artist -> {
-                // The server has no artist photos: like the web, show the cover of one of their records.
-                val track = catalog.artistTracks(id, 0u, 50u).firstOrNull { account.owns(it) && it.hasCover }
-                    ?: return null
-                catalog.cover(track)
-            }
+            // Never a record cover: without a photo the caller draws the initial.
+            CarArtKind.Artist -> catalog.artistImage(id)
         }.toNativeRequest(rejectRedirects = true, trustedNetwork = requirePrivateConsent(account.endpoint))
         return try {
             coverRequests.withPermit { withContext(Dispatchers.IO) { request.readBoundedArtwork() } }

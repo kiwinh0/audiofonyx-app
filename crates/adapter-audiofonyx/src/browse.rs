@@ -307,6 +307,18 @@ impl AudioFonyxClient {
         })
     }
 
+    /// The photo of an artist; the server answers 404 when it has none.
+    pub fn artist_image(&self, id: &str) -> Result<MediaRequest, Error> {
+        validate_id(id)?;
+        Ok(MediaRequest {
+            url: super::cover_size(api_url(
+                &self.endpoint,
+                &["library", "artists", id, "image"],
+            )?),
+            authorization: auth_header(&self.token)?,
+        })
+    }
+
     pub fn cover_album(&self, id: &str) -> Result<MediaRequest, Error> {
         validate_id(id)?;
         Ok(MediaRequest {
