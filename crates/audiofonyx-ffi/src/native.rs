@@ -600,14 +600,7 @@ impl FfiAudiofonyxCatalog {
         self.require_scope()?;
         let playlists = self.client.playlists().await.map_err(public_error)?;
         self.require_scope()?;
-        Ok(playlists
-            .into_iter()
-            .map(|playlist| FfiMusicPlaylist {
-                id: playlist.id,
-                name: playlist.name,
-                track_ids: Vec::new(),
-            })
-            .collect())
+        Ok(playlists.into_iter().map(playlist_metadata).collect())
     }
 
     pub async fn playlist_entries(
@@ -1096,6 +1089,7 @@ fn playlist_metadata(playlist: Playlist) -> FfiMusicPlaylist {
         id: playlist.id,
         name: playlist.name,
         track_ids: Vec::new(),
+        cover_track_ids: playlist.cover_track_ids,
     }
 }
 

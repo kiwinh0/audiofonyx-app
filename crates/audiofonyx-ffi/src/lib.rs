@@ -129,6 +129,8 @@ pub struct FfiMusicPlaylist {
     pub name: String,
     /// Native listings return summaries; fetch entries separately.
     pub track_ids: Vec<String>,
+    /// Up to four tracks whose covers stand for the list.
+    pub cover_track_ids: Vec<String>,
 }
 
 #[derive(uniffi::Record)]

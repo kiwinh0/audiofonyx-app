@@ -32,6 +32,9 @@ pub struct Playlist {
     pub description: String,
     pub track_count: u32,
     pub duration_ms: u64,
+    /// One track for each of up to four records in the list; newer servers only.
+    #[serde(default)]
+    pub cover_track_ids: Vec<String>,
 }
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq)]

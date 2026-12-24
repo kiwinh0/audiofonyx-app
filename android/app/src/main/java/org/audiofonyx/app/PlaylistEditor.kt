@@ -13,6 +13,8 @@ import org.audiofonyx.app.playback.voiceKey
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.lazy.LazyColumn
@@ -39,6 +41,29 @@ import org.audiofonyx.core.FfiMusicPlaylist
 import org.audiofonyx.core.FfiPlaylistEntry
 import org.audiofonyx.core.FfiPlaylistPermissions
 import org.audiofonyx.core.FfiTrack
+
+/** Four record covers in a square when the list spans enough of them, like the web. */
+@Composable
+private fun PlaylistCover(
+    app: AudiofonyxApplication, account: SavedAudioAccount, playlist: FfiMusicPlaylist,
+    covers: LruCache<String, ImageBitmap>, modifier: Modifier, maxPixels: Int,
+) {
+    val tracks = playlist.coverTrackIds
+    if (tracks.size < 4) {
+        AlbumCover(app, account, playlist.id, covers, modifier, CarArtKind.Playlist, maxPixels)
+        return
+    }
+    Column(modifier.aspectRatio(1f)) {
+        tracks.take(4).chunked(2).forEach { pair ->
+            Row(Modifier.weight(1f)) {
+                pair.forEach { id ->
+                    AlbumCover(app, account, id, covers, Modifier.weight(1f).fillMaxHeight(),
+                        CarArtKind.Track, maxPixels / 2)
+                }
+            }
+        }
+    }
+}
 
 @Composable
 internal fun PlaylistLibrary(
@@ -69,14 +94,14 @@ internal fun PlaylistLibrary(
         }
     }
 
-    val covers = remember(account, revision) { LruCache<String, ImageBitmap>(20) }
+    val covers = remember(account, revision) { LruCache<String, ImageBitmap>(48) }
     val playlist = selected
     BackHandler(playlist != null) { selected = null }
     if (playlist != null) {
         TextButton(onClick = { selected = null }) { Text(uiText(R.string.ui_back_to_playlists)) }
         key(revision) {
             CollectionHeader(uiText(R.string.ui_playlist).uppercase(AppUiText.locale()), playlist.name, artwork = { modifier ->
-                AlbumCover(app, account, playlist.id, covers, modifier, CarArtKind.Playlist)
+                PlaylistCover(app, account, playlist, covers, modifier, 400)
             })
         }
         CollectionDownload(app, account, "playlist:${playlist.id}", uiText(R.string.ui_download_playlist)) { start, limit ->
@@ -113,8 +138,8 @@ internal fun PlaylistLibrary(
                 Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     key(revision) {
-                        AlbumCover(app, account, item.id, covers, Modifier.size(62.dp).clip(MaterialTheme.shapes.medium),
-                            CarArtKind.Playlist, maxPixels = 180)
+                        PlaylistCover(app, account, item, covers,
+                            Modifier.size(62.dp).clip(MaterialTheme.shapes.medium), 180)
                     }
                     Column(Modifier.weight(1f)) {
                         Text(item.name, style = MaterialTheme.typography.titleMedium, maxLines = 2,
@@ -129,7 +154,7 @@ internal fun PlaylistLibrary(
     if (creating) {
         CreatePlaylistDialog(app, account, emptyList(), "") { created, name, _ ->
             creating = false
-            if (created != null) selected = FfiMusicPlaylist(created, name, emptyList())
+            if (created != null) selected = FfiMusicPlaylist(created, name, emptyList(), emptyList())
         }
     }
 }
