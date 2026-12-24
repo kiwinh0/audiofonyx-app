@@ -12,6 +12,11 @@
 - Interrupted downloads continue when the app opens or reconnects; paused ones stay paused.
 - Rotating the phone no longer interrupts a sign-in or closes the open album, artist, form or request.
 - Recent episodes show their own progress.
+- Podcast progress is kept in step with the server, so an episode resumes where it was left on another device.
+- A playlist shows the covers of its records.
+- The app asks to show notifications on the first download, and a failed download says why.
+- Android Auto says what is wrong instead of showing a generic error, and long lists are read once.
+- Opening the podcasts, or an album with several discs, no longer closes the app.
 - Android Auto can play an item it remembers from before the app was closed.
 - Streaming keeps the network awake with the screen off, and seeking during a crossfade cancels it.
 - A media button no longer starts the app when there is nothing to play.
