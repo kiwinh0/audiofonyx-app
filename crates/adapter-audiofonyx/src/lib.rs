@@ -19,6 +19,8 @@ pub use media_quality::SeekableMp3Capabilities;
 mod extras;
 pub use extras::{Lyrics, Podcast, PodcastEpisode};
 
+mod manage;
+pub use manage::{AccountSession, Reply};
 mod signin;
 pub use signin::issue_token;
 
@@ -1193,6 +1195,45 @@ mod tests {
             .await
             .unwrap();
         assert_eq!(token.expose_secret(), "afx_fixture");
+        worker.join().unwrap();
+    }
+
+    #[tokio::test]
+    async fn an_account_session_reports_why_the_server_refused() {
+        let (endpoint, worker) = fixture(vec![
+            ("/music/api/v1/system/info", 200, INFO, false),
+            (
+                "POST /music/api/v1/auth/login",
+                200,
+                r#"{"user":{"id":"u1","username":"pilot","role":"admin"}}"#,
+                false,
+            ),
+            ("/music/api/v1/users", 200, r#"{"users":[]}"#, false),
+            (
+                "DELETE /music/api/v1/users/u1",
+                400,
+                r#"{"error":{"code":"cannot_delete_self"}}"#,
+                false,
+            ),
+            ("POST /music/api/v1/auth/logout", 200, "{}", false),
+        ]);
+        let password = SecretString::new("fixture-password".into());
+        let session = AccountSession::open(&endpoint, "pilot", &password, "")
+            .await
+            .unwrap();
+        assert_eq!(session.user.role, "admin");
+        let users = session.call("GET", "users", "", Vec::new()).await.unwrap();
+        assert_eq!((users.status, users.code.as_str()), (200, ""));
+        assert_eq!(users.body, br#"{"users":[]}"#);
+        let refused = session
+            .call("DELETE", "users/u1", "", Vec::new())
+            .await
+            .unwrap();
+        assert_eq!(
+            (refused.status, refused.code.as_str()),
+            (400, "cannot_delete_self")
+        );
+        session.close().await;
         worker.join().unwrap();
     }
 

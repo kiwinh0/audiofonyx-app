@@ -246,6 +246,74 @@ pub(super) async fn issue_token(
     Ok(token.expose_secret().as_bytes().to_vec())
 }
 
+/// A session opened with the password, kept only while the app runs.
+#[derive(uniffi::Object)]
+pub struct FfiAccountSession(adapter_audiofonyx::AccountSession);
+
+#[derive(uniffi::Record)]
+pub struct FfiServerReply {
+    pub status: u16,
+    pub code: String,
+    pub body: Vec<u8>,
+}
+
+#[uniffi::export(async_runtime = "tokio")]
+impl FfiAccountSession {
+    pub fn username(&self) -> String {
+        self.0.user.username.clone()
+    }
+
+    pub fn role(&self) -> String {
+        self.0.user.role.clone()
+    }
+
+    pub async fn call(
+        &self,
+        method: String,
+        path: String,
+        content_type: String,
+        body: Vec<u8>,
+    ) -> Result<FfiServerReply, CoreError> {
+        let reply = self
+            .0
+            .call(&method, &path, &content_type, body)
+            .await
+            .map_err(public_error)?;
+        Ok(FfiServerReply {
+            status: reply.status,
+            code: reply.code,
+            body: reply.body,
+        })
+    }
+
+    pub async fn close_session(&self) {
+        self.0.close().await;
+    }
+}
+
+pub(super) async fn open_session(
+    address: String,
+    username: String,
+    password: Vec<u8>,
+    totp_code: String,
+    expected_user_id: String,
+) -> Result<Arc<FfiAccountSession>, CoreError> {
+    let password = credential(password)?;
+    let session = adapter_audiofonyx::AccountSession::open(
+        &endpoint(&address)?,
+        username.trim(),
+        &password,
+        totp_code.trim(),
+    )
+    .await
+    .map_err(public_error)?;
+    if session.user.id != expected_user_id {
+        session.close().await;
+        return Err(CoreError::WrongAccountScope);
+    }
+    Ok(Arc::new(FfiAccountSession(session)))
+}
+
 pub(super) async fn identify(
     address: String,
     token: Vec<u8>,

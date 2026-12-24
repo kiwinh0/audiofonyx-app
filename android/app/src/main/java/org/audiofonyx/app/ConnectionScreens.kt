@@ -131,10 +131,18 @@ internal fun AccessFields(
         keyboardOptions = KeyboardOptions(autoCorrectEnabled = false),
         modifier = Modifier.fillMaxWidth().padding(top = 8.dp).semantics { contentType = ContentType.Username },
     )
+    PasswordField(password, stringResource(R.string.connect_password), enabled)
+    if (needsCode) CodeField(code, enabled, onCode)
+    Text(stringResource(R.string.connect_password_note), Modifier.fillMaxWidth().padding(top = 8.dp),
+        color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+}
+
+@Composable
+internal fun PasswordField(state: TextFieldState, label: String, enabled: Boolean = true, fresh: Boolean = false) {
     var visible by remember { mutableStateOf(false) }
     OutlinedSecureTextField(
-        state = password, enabled = enabled,
-        label = { Text(stringResource(R.string.connect_password)) },
+        state = state, enabled = enabled,
+        label = { Text(label) },
         textObfuscationMode = if (visible) TextObfuscationMode.Visible else TextObfuscationMode.RevealLastTyped,
         trailingIcon = {
             IconButton(onClick = { visible = !visible }) {
@@ -142,14 +150,16 @@ internal fun AccessFields(
                     stringResource(if (visible) R.string.connect_hide_password else R.string.connect_show_password))
             }
         },
-        modifier = Modifier.fillMaxWidth().padding(top = 8.dp).semantics { contentType = ContentType.Password },
+        modifier = Modifier.fillMaxWidth().padding(top = 8.dp).semantics {
+            contentType = if (fresh) ContentType.NewPassword else ContentType.Password
+        },
     )
-    if (needsCode) OutlinedTextField(
-        value = code, onValueChange = { onCode(it.filter(Char::isDigit).take(8)) }, enabled = enabled, singleLine = true,
-        label = { Text(stringResource(R.string.connect_code)) },
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
-        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-    )
-    Text(stringResource(R.string.connect_password_note), Modifier.fillMaxWidth().padding(top = 8.dp),
-        color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
 }
+
+@Composable
+internal fun CodeField(code: String, enabled: Boolean, change: (String) -> Unit) = OutlinedTextField(
+    value = code, onValueChange = { change(it.filter(Char::isDigit).take(8)) }, enabled = enabled, singleLine = true,
+    label = { Text(stringResource(R.string.connect_code)) },
+    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
+    modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+)

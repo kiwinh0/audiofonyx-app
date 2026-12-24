@@ -375,6 +375,18 @@ impl AudiofonyxCore {
         native::issue_token(endpoint, username, password, totp_code, label).await
     }
 
+    /// Sign in for the account and administration pages.
+    pub async fn open_account_session(
+        &self,
+        endpoint: String,
+        username: String,
+        password: Vec<u8>,
+        totp_code: String,
+        expected_user_id: String,
+    ) -> Result<Arc<native::FfiAccountSession>, CoreError> {
+        native::open_session(endpoint, username, password, totp_code, expected_user_id).await
+    }
+
     pub async fn identify_audiofonyx(
         &self,
         endpoint: String,

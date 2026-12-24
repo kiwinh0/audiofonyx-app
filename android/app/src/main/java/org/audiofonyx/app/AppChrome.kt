@@ -72,7 +72,7 @@ private fun SavedAudioAccount.initial() =
     username.ifBlank { displayName }.take(1).uppercase(AppUiText.locale())
 
 @Composable
-private fun Avatar(account: SavedAudioAccount, size: Int) {
+internal fun Avatar(account: SavedAudioAccount, size: Int) {
     Box(Modifier.size(size.dp).clip(RoundedCornerShape(13.dp)).background(MaterialTheme.colorScheme.secondaryContainer),
         contentAlignment = Alignment.Center) {
         Text(account.initial(), color = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -120,7 +120,8 @@ internal fun Dock(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun AccountSheet(
-    account: SavedAudioAccount, offline: Boolean, notifications: () -> Unit, settings: () -> Unit,
+    account: SavedAudioAccount, offline: Boolean, profile: () -> Unit, server: (() -> Unit)?,
+    notifications: () -> Unit, settings: () -> Unit,
     servers: () -> Unit, sync: (() -> Unit)?, close: () -> Unit,
 ) {
     ModalBottomSheet(onDismissRequest = close, containerColor = MaterialTheme.colorScheme.surfaceContainerLow, shape = SheetShape) {
@@ -134,6 +135,10 @@ internal fun AccountSheet(
                     Text(account.displayName, style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
+            }
+            if (!offline) RowGroup {
+                MenuRow(R.drawable.ic_person, stringResource(R.string.srv_account_profile), action = profile)
+                server?.let { MenuRow(R.drawable.ic_shield, stringResource(R.string.srv_nav_admin), action = it) }
             }
             RowGroup {
                 if (!offline) MenuRow(R.drawable.ic_bell, stringResource(R.string.community_notifications), action = notifications)

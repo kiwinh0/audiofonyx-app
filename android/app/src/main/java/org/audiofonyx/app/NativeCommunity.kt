@@ -98,7 +98,7 @@ internal fun CommunityNavigation(selected: CommunityPage, open: (CommunityPage) 
 
 /** A cover of the public catalogue. The colours of the app stand in while it loads or when there is none. */
 @Composable
-private fun CatalogCover(url: String?, icon: Int, modifier: Modifier, maxPixels: Int = 400) {
+internal fun CatalogCover(url: String?, icon: Int, modifier: Modifier, maxPixels: Int = 400) {
     val (app, account) = LocalListeningAccount.current ?: return
     val image by produceState<androidx.compose.ui.graphics.ImageBitmap?>(null, account, url) {
         value = try {

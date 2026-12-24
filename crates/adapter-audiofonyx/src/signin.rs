@@ -21,7 +21,7 @@ struct Issued {
     token: String,
 }
 
-async fn post(
+pub(crate) async fn post(
     http: &Client,
     url: Url,
     cookie: Option<&HeaderValue>,
@@ -41,7 +41,7 @@ async fn post(
     request.send().await.map_err(request_error)
 }
 
-async fn bounded_body(mut response: Response) -> Result<Vec<u8>, Error> {
+pub(crate) async fn bounded_body(mut response: Response) -> Result<Vec<u8>, Error> {
     let mut body = Vec::new();
     while let Some(chunk) = response.chunk().await.map_err(|_| Error::Network)? {
         if chunk.len() > MAX_JSON_BYTES - body.len() {
@@ -52,14 +52,19 @@ async fn bounded_body(mut response: Response) -> Result<Vec<u8>, Error> {
     Ok(body)
 }
 
-async fn accepted(response: Response) -> Result<Response, Error> {
+/// The reason the server gives for a refusal, if it gave one.
+pub(crate) fn failure_code(body: &[u8]) -> String {
+    serde_json::from_slice::<Failure>(body)
+        .map(|failure| failure.error.code)
+        .unwrap_or_default()
+}
+
+pub(crate) async fn accepted(response: Response) -> Result<Response, Error> {
     let status = response.status();
     if status.is_success() {
         return Ok(response);
     }
-    let code = serde_json::from_slice::<Failure>(&bounded_body(response).await?)
-        .map(|failure| failure.error.code)
-        .unwrap_or_default();
+    let code = failure_code(&bounded_body(response).await?);
     Err(match (status, code.as_str()) {
         (StatusCode::UNAUTHORIZED, "totp_required") => Error::TotpRequired,
         (StatusCode::UNAUTHORIZED, _) => Error::SignInRejected,
@@ -69,7 +74,7 @@ async fn accepted(response: Response) -> Result<Response, Error> {
     })
 }
 
-fn session_cookie(response: &Response) -> Result<HeaderValue, Error> {
+pub(crate) fn session_cookie(response: &Response) -> Result<HeaderValue, Error> {
     let pair = response
         .headers()
         .get_all(header::SET_COOKIE)

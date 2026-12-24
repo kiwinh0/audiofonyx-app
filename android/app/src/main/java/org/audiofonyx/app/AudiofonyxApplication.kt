@@ -17,9 +17,11 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.getAndUpdate
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.sync.Mutex
@@ -139,6 +141,35 @@ class AudiofonyxApplication : Application() {
     private val listenOutbox by lazy { ListenOutbox(this) }
     private val listenSync = Mutex()
     private val listenScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    private val openSession = MutableStateFlow<ServerSession?>(null)
+
+    /** Open only after the password, for the account and administration pages. Never saved. */
+    internal val serverSession: StateFlow<ServerSession?> = openSession
+
+    internal suspend fun openServerSession(account: SavedAudioAccount, password: String, code: String) {
+        requirePrivateConsent(account.endpoint)
+        val secret = password.toByteArray(Charsets.UTF_8)
+        val link = try {
+            core.openAccountSession(account.endpoint, account.username, secret, code, account.userId)
+        } finally {
+            secret.fill(0)
+        }
+        val session = ServerSession(account, link) { lost -> openSession.compareAndSet(lost, null) }
+        if (state().account != account) {
+            session.end()
+            throw CancellationException()
+        }
+        openSession.getAndUpdate { session }?.let { previous -> listenScope.launch { runCatching { previous.end() } } }
+    }
+
+    internal fun closeServerSession(session: ServerSession? = openSession.value) {
+        if (session != null && openSession.compareAndSet(session, null)) listenScope.launch { runCatching { session.end() } }
+    }
+
+    /** Whether the open account administers the server. The server decides again on every request. */
+    internal fun administers(account: SavedAudioAccount): Boolean =
+        runCatching { audioFonyxCatalog(account).identity().role == "admin" }.getOrDefault(false)
     private val episodeSync = Mutex()
 
     /** Finishes an account change even if the screen that asked for it is recreated. */
@@ -233,6 +264,7 @@ class AudiofonyxApplication : Application() {
         if (state.account != previous.account) {
             source.value = null
             downloadedIndex.clear()
+            closeServerSession()
         }
         stateRef.value = state
         if (!state.offlineOnly && (previous.offlineOnly || previous.account != state.account)) {
