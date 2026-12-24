@@ -315,7 +315,7 @@ internal fun DownloadsLibrary(
                 DownloadStatus.Queued -> uiText(R.string.ui_download_queued)
                 DownloadStatus.WaitingForWifi -> uiText(R.string.ui_download_waiting_wifi)
                 DownloadStatus.QualityUnavailable -> uiText(R.string.ui_download_unsupported_quality)
-                DownloadStatus.Failed -> uiText(R.string.ui_browse_download_interrupted)
+                is DownloadStatus.Failed -> downloadFailureText(status.reason, R.string.ui_browse_download_interrupted)
                 else -> uiText(R.string.ui_browse_download_paused)
             }
             Surface(Modifier.fillMaxWidth().padding(vertical = 4.dp), shape = MaterialTheme.shapes.large,
@@ -336,7 +336,7 @@ internal fun DownloadsLibrary(
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(detail, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall,
-                            color = if (status == DownloadStatus.Failed) MaterialTheme.colorScheme.error
+                            color = if (status is DownloadStatus.Failed) MaterialTheme.colorScheme.error
                             else MaterialTheme.colorScheme.onSurfaceVariant)
                         if (active) {
                             TextButton(onClick = { app.downloads.cancel(account, track) }) { Text(uiText(R.string.ui_pause)) }

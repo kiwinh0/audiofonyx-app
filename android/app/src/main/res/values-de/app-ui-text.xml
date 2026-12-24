@@ -53,6 +53,9 @@
     <string name="ui_download">Herunterladen</string>
     <string name="ui_download_available">Offline verfügbar</string>
     <string name="ui_download_failed">Download fehlgeschlagen</string>
+    <string name="ui_download_failed_space">Nicht genug Speicherplatz auf dem Telefon</string>
+    <string name="ui_download_failed_network">Die Verbindung wurde unterbrochen</string>
+    <string name="ui_download_failed_server">Der Server konnte die Datei nicht senden</string>
     <string name="ui_download_missing">Der Download ist nicht mehr verfügbar.</string>
     <string name="ui_download_paused">Download pausiert</string>
     <string name="ui_download_percent">Wird heruntergeladen · %1$s %%</string>

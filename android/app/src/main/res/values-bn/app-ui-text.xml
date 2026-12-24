@@ -53,6 +53,9 @@
     <string name="ui_download">ডাউনলোড করুন</string>
     <string name="ui_download_available">অফলাইনে শোনা যাবে</string>
     <string name="ui_download_failed">ডাউনলোড ব্যর্থ</string>
+    <string name="ui_download_failed_space">ফোনে যথেষ্ট জায়গা নেই</string>
+    <string name="ui_download_failed_network">সংযোগ বিচ্ছিন্ন হয়েছে</string>
+    <string name="ui_download_failed_server">সার্ভার ফাইলটি পাঠাতে পারেনি</string>
     <string name="ui_download_missing">ডাউনলোডটি আর নেই।</string>
     <string name="ui_download_paused">ডাউনলোড পজ করা আছে</string>
     <string name="ui_download_percent">ডাউনলোড হচ্ছে · %1$s%%</string>

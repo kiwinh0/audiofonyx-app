@@ -53,6 +53,9 @@
     <string name="ui_download">ڈاؤن لوڈ کریں</string>
     <string name="ui_download_available">آف لائن دستیاب</string>
     <string name="ui_download_failed">ڈاؤن لوڈ ناکام رہا</string>
+    <string name="ui_download_failed_space">فون میں کافی جگہ نہیں</string>
+    <string name="ui_download_failed_network">کنکشن منقطع ہو گیا</string>
+    <string name="ui_download_failed_server">سرور فائل نہیں بھیج سکا</string>
     <string name="ui_download_missing">یہ ڈاؤن لوڈ اب دستیاب نہیں۔</string>
     <string name="ui_download_paused">ڈاؤن لوڈ رکا ہوا ہے</string>
     <string name="ui_download_percent">ڈاؤن لوڈ ہو رہا ہے · %1$s%%</string>

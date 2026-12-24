@@ -30,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import org.audiofonyx.core.FfiTrack
 import org.audiofonyx.app.playback.CarArtKind
+import org.audiofonyx.app.playback.DownloadFailure
 import org.audiofonyx.app.playback.DownloadStatus
 import org.audiofonyx.app.playback.isInProgress
 import org.audiofonyx.app.playback.owns
@@ -44,6 +45,14 @@ internal fun TrackThumbnail(app: AudiofonyxApplication, account: SavedAudioAccou
         Modifier.size(48.dp).clip(MaterialTheme.shapes.medium),
         if (album == null) CarArtKind.Track else CarArtKind.Album, maxPixels = 160)
 }
+
+/** Says why when it is known, and falls back to the general message. */
+internal fun downloadFailureText(reason: DownloadFailure, general: Int): String = uiText(when (reason) {
+    DownloadFailure.Space -> R.string.ui_download_failed_space
+    DownloadFailure.Network -> R.string.ui_download_failed_network
+    DownloadFailure.Server -> R.string.ui_download_failed_server
+    DownloadFailure.Unknown -> general
+})
 
 @Composable
 internal fun TrackActions(
@@ -83,7 +92,7 @@ internal fun TrackActions(
                 DownloadStatus.Paused -> Text(uiText(R.string.ui_download_paused))
                 is DownloadStatus.Running -> Text(download.percent?.let { uiText(R.string.ui_download_percent, it) } ?: uiText(R.string.ui_downloading))
                 DownloadStatus.Complete -> Text(uiText(R.string.ui_download_available), style = MaterialTheme.typography.labelSmall)
-                DownloadStatus.Failed -> Text(uiText(R.string.ui_download_failed), color = MaterialTheme.colorScheme.error)
+                is DownloadStatus.Failed -> Text(downloadFailureText(download.reason, R.string.ui_download_failed), color = MaterialTheme.colorScheme.error)
                 null -> Unit
             }
         }
@@ -111,7 +120,7 @@ internal fun TrackActions(
                         val (app, account) = local
                         val label = when (download) {
                             DownloadStatus.Queued, DownloadStatus.WaitingForWifi, is DownloadStatus.Running -> uiText(R.string.ui_pause_download)
-                            DownloadStatus.Failed, DownloadStatus.QualityUnavailable, DownloadStatus.Paused -> uiText(R.string.ui_resume_download)
+                            is DownloadStatus.Failed, DownloadStatus.QualityUnavailable, DownloadStatus.Paused -> uiText(R.string.ui_resume_download)
                             else -> uiText(R.string.ui_download)
                         }
                         DropdownMenuItem(text = { Text(label) }, onClick = {

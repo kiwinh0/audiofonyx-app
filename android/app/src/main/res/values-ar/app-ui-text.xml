@@ -53,6 +53,9 @@
     <string name="ui_download">تنزيل</string>
     <string name="ui_download_available">متاح دون اتصال</string>
     <string name="ui_download_failed">فشل التنزيل</string>
+    <string name="ui_download_failed_space">لا توجد مساحة كافية على الهاتف</string>
+    <string name="ui_download_failed_network">انقطع الاتصال</string>
+    <string name="ui_download_failed_server">تعذّر على الخادم إرسال الملف</string>
     <string name="ui_download_missing">لم يعد التنزيل متاحًا.</string>
     <string name="ui_download_paused">التنزيل متوقف مؤقتًا</string>
     <string name="ui_download_percent">جارٍ التنزيل · %1$s%%</string>

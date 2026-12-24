@@ -53,6 +53,9 @@
     <string name="ui_download">Télécharger</string>
     <string name="ui_download_available">Disponible hors connexion</string>
     <string name="ui_download_failed">Échec du téléchargement</string>
+    <string name="ui_download_failed_space">Espace insuffisant sur le téléphone</string>
+    <string name="ui_download_failed_network">La connexion a été perdue</string>
+    <string name="ui_download_failed_server">Le serveur n’a pas pu envoyer le fichier</string>
     <string name="ui_download_missing">Le téléchargement n’est plus disponible.</string>
     <string name="ui_download_paused">Téléchargement en pause</string>
     <string name="ui_download_percent">Téléchargement · %1$s %%</string>

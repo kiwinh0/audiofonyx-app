@@ -53,6 +53,9 @@
     <string name="ui_download">Λήψη</string>
     <string name="ui_download_available">Διαθέσιμο εκτός σύνδεσης</string>
     <string name="ui_download_failed">Η λήψη απέτυχε</string>
+    <string name="ui_download_failed_space">Δεν υπάρχει αρκετός χώρος στο τηλέφωνο</string>
+    <string name="ui_download_failed_network">Η σύνδεση χάθηκε</string>
+    <string name="ui_download_failed_server">Ο διακομιστής δεν μπόρεσε να στείλει το αρχείο</string>
     <string name="ui_download_missing">Η λήψη δεν είναι πια διαθέσιμη.</string>
     <string name="ui_download_paused">Λήψη σε παύση</string>
     <string name="ui_download_percent">Λήψη · %1$s%%</string>

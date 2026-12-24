@@ -53,6 +53,9 @@
     <string name="ui_download">ダウンロード</string>
     <string name="ui_download_available">オフラインで再生可能</string>
     <string name="ui_download_failed">ダウンロード失敗</string>
+    <string name="ui_download_failed_space">端末の空き容量が足りません</string>
+    <string name="ui_download_failed_network">接続が切れました</string>
+    <string name="ui_download_failed_server">サーバーがファイルを送信できませんでした</string>
     <string name="ui_download_missing">このダウンロードはもうありません。</string>
     <string name="ui_download_paused">ダウンロードを一時停止中</string>
     <string name="ui_download_percent">ダウンロード中 · %1$s%%</string>

@@ -53,6 +53,9 @@
     <string name="ui_download">Unduh</string>
     <string name="ui_download_available">Tersedia offline</string>
     <string name="ui_download_failed">Unduhan gagal</string>
+    <string name="ui_download_failed_space">Ruang di ponsel tidak cukup</string>
+    <string name="ui_download_failed_network">Koneksi terputus</string>
+    <string name="ui_download_failed_server">Server tidak dapat mengirim berkas</string>
     <string name="ui_download_missing">Unduhan ini sudah tidak tersedia.</string>
     <string name="ui_download_paused">Unduhan dijeda</string>
     <string name="ui_download_percent">Mengunduh · %1$s%%</string>

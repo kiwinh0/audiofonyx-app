@@ -53,6 +53,9 @@
     <string name="ui_download">İndir</string>
     <string name="ui_download_available">Çevrimdışı dinlenebilir</string>
     <string name="ui_download_failed">İndirme başarısız</string>
+    <string name="ui_download_failed_space">Telefonda yeterli alan yok</string>
+    <string name="ui_download_failed_network">Bağlantı kesildi</string>
+    <string name="ui_download_failed_server">Sunucu dosyayı gönderemedi</string>
     <string name="ui_download_missing">İndirilen dosya artık yok.</string>
     <string name="ui_download_paused">İndirme duraklatıldı</string>
     <string name="ui_download_percent">İndiriliyor · %%%1$s</string>

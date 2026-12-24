@@ -53,6 +53,9 @@
     <string name="ui_download">Скачать</string>
     <string name="ui_download_available">Доступно офлайн</string>
     <string name="ui_download_failed">Ошибка загрузки</string>
+    <string name="ui_download_failed_space">На телефоне недостаточно места</string>
+    <string name="ui_download_failed_network">Соединение прервано</string>
+    <string name="ui_download_failed_server">Сервер не смог отправить файл</string>
     <string name="ui_download_missing">Загрузка больше недоступна.</string>
     <string name="ui_download_paused">Загрузка на паузе</string>
     <string name="ui_download_percent">Загружается · %1$s%%</string>

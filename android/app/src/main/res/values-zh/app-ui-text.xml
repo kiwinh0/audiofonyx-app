@@ -53,6 +53,9 @@
     <string name="ui_download">下载</string>
     <string name="ui_download_available">可离线收听</string>
     <string name="ui_download_failed">下载失败</string>
+    <string name="ui_download_failed_space">手机空间不足</string>
+    <string name="ui_download_failed_network">连接已中断</string>
+    <string name="ui_download_failed_server">服务器无法发送文件</string>
     <string name="ui_download_missing">此下载内容已不可用。</string>
     <string name="ui_download_paused">下载已暂停</string>
     <string name="ui_download_percent">正在下载 · %1$s%%</string>

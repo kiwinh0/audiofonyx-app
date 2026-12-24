@@ -53,6 +53,9 @@
     <string name="ui_download">Downloaden</string>
     <string name="ui_download_available">Offline beschikbaar</string>
     <string name="ui_download_failed">Download mislukt</string>
+    <string name="ui_download_failed_space">Niet genoeg ruimte op de telefoon</string>
+    <string name="ui_download_failed_network">De verbinding is verbroken</string>
+    <string name="ui_download_failed_server">De server kon het bestand niet verzenden</string>
     <string name="ui_download_missing">De download is niet meer beschikbaar.</string>
     <string name="ui_download_paused">Download gepauzeerd</string>
     <string name="ui_download_percent">Downloaden · %1$s%%</string>

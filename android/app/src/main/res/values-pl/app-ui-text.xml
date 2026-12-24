@@ -53,6 +53,9 @@
     <string name="ui_download">Pobierz</string>
     <string name="ui_download_available">Dostępne offline</string>
     <string name="ui_download_failed">Pobieranie nie powiodło się</string>
+    <string name="ui_download_failed_space">Za mało miejsca w telefonie</string>
+    <string name="ui_download_failed_network">Utracono połączenie</string>
+    <string name="ui_download_failed_server">Serwer nie mógł wysłać pliku</string>
     <string name="ui_download_missing">Pobrany plik nie jest już dostępny.</string>
     <string name="ui_download_paused">Pobieranie wstrzymane</string>
     <string name="ui_download_percent">Pobieranie · %1$s%%</string>

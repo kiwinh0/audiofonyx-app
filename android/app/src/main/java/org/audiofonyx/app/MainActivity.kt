@@ -1,5 +1,7 @@
 package org.audiofonyx.app
 
+import org.audiofonyx.app.playback.DownloadStatus
+import kotlinx.coroutines.flow.first
 import android.app.SearchManager
 import android.content.ComponentName
 import android.content.Context
@@ -182,10 +184,24 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    /** Android 13 hides the download notice until the person allows it, so ask when there is one to show. */
+    private fun askForNotificationsOnFirstDownload() {
+        if (android.os.Build.VERSION.SDK_INT < 33) return
+        val permission = android.Manifest.permission.POST_NOTIFICATIONS
+        if (checkSelfPermission(permission) == android.content.pm.PackageManager.PERMISSION_GRANTED) return
+        val app = application as AudiofonyxApplication
+        lifecycleScope.launch {
+            app.downloads.status.first { statuses -> statuses.values.any { it == DownloadStatus.Queued } }
+            // Android shows the question at most twice and then answers by itself.
+            requestPermissions(arrayOf(permission), 0)
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) receiveVoiceSearch(intent)
         enableEdgeToEdge()
+        askForNotificationsOnFirstDownload()
         setContent {
             val app = application as AudiofonyxApplication
             val appearance by app.appearance.state.collectAsState()

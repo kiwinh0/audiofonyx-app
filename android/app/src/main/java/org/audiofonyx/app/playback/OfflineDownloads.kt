@@ -20,13 +20,27 @@ import org.audiofonyx.core.FfiTrack
 import org.audiofonyx.core.FfiTrackPage
 import java.io.File
 
+internal enum class DownloadFailure { Space, Network, Server, Unknown }
+
+/** Below this, a write that failed did so for lack of room. */
+private const val MINIMUM_FREE_BYTES = 8L * 1024 * 1024
+
+private fun downloadFailure(problem: Exception, folder: File): DownloadFailure = when (problem) {
+    is java.io.IOException ->
+        if (problem.message?.contains("ENOSPC") == true || folder.usableSpace in 1 until MINIMUM_FREE_BYTES) DownloadFailure.Space
+        else DownloadFailure.Network
+    // The transfer refuses an answer that is not the expected audio.
+    is IllegalStateException -> DownloadFailure.Server
+    else -> DownloadFailure.Unknown
+}
+
 internal sealed interface DownloadStatus {
     data object WaitingForWifi : DownloadStatus
     data object QualityUnavailable : DownloadStatus
     data object Queued : DownloadStatus
     data class Running(val percent: Int?) : DownloadStatus
     data object Complete : DownloadStatus
-    data object Failed : DownloadStatus
+    data class Failed(val reason: DownloadFailure = DownloadFailure.Unknown) : DownloadStatus
     data object Paused : DownloadStatus
 }
 
@@ -196,8 +210,8 @@ internal class OfflineDownloads(
                 throw cancelled
             } catch (_: DownloadQualityUnavailable) {
                 update(key, DownloadStatus.QualityUnavailable)
-            } catch (_: Exception) {
-                update(key, DownloadStatus.Failed)
+            } catch (problem: Exception) {
+                update(key, DownloadStatus.Failed(downloadFailure(problem, folder)))
                 onFailure()
             } finally {
                 storageChanged()
