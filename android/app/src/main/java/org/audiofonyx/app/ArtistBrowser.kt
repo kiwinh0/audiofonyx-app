@@ -1,31 +1,21 @@
 package org.audiofonyx.app
 
+import androidx.compose.foundation.shape.RoundedCornerShape
 import android.util.LruCache
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.lazy.grid.*
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items as rowItems
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.CancellationException
 import org.audiofonyx.app.playback.CarArtKind
 import org.audiofonyx.core.FfiAudiofonyxAlbum
 import org.audiofonyx.core.FfiAudiofonyxArtist
@@ -72,24 +62,14 @@ internal fun ArtistBrowser(
             emptyMessage = stringResource(R.string.browse_no_artists),
         ) { entries, more ->
             LazyVerticalGrid(
-                GridCells.Adaptive(116.dp), Modifier.fillMaxWidth().heightIn(max = 540.dp),
-                state = directoryGrid, horizontalArrangement = Arrangement.spacedBy(14.dp),
-                verticalArrangement = Arrangement.spacedBy(18.dp), contentPadding = PaddingValues(vertical = 12.dp),
+                GridCells.Adaptive(140.dp), Modifier.fillMaxWidth().heightIn(max = LocalPageHeight.current),
+                state = directoryGrid, horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 items(entries.distinctBy { it.id }, key = { it.id }) { entry ->
-                    Surface(onClick = { visit(FfiMusicEntry(entry.id, entry.name)) }, shape = MaterialTheme.shapes.extraLarge,
-                        color = MaterialTheme.colorScheme.surfaceContainerLow) {
-                        Column(Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(
-                            MaterialTheme.colorScheme.primary.copy(alpha = .09f), Color.Transparent,
-                        ))).padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                            AlbumCover(app, account, entry.id, portraits, Modifier.widthIn(max = 164.dp)
-                                .fillMaxWidth().border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = .24f), CircleShape)
-                                .clip(CircleShape), CarArtKind.Artist, artistName = entry.name)
-                            Text(entry.name, Modifier.padding(top = 10.dp), style = MaterialTheme.typography.titleSmall,
-                                minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
-                            Text(pluralStringResource(R.plurals.browse_album_count, entry.albumCount.toInt(), entry.albumCount.toInt()),
-                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
+                    CoverTile(entry.name, pluralStringResource(R.plurals.browse_album_count, entry.albumCount.toInt(), entry.albumCount.toInt()),
+                        { visit(FfiMusicEntry(entry.id, entry.name)) }) { modifier ->
+                        AlbumCover(app, account, entry.id, portraits, modifier, CarArtKind.Artist, artistName = entry.name)
                     }
                 }
                 if (more != null) item(span = { GridItemSpan(maxLineSpan) }) {
@@ -113,23 +93,22 @@ internal fun ArtistBrowser(
                 }) { release = it }
         } else {
             val previous = visits.getOrNull(visits.lastIndex - 1)
-            TextButton(onClick = ::leaveArtist) {
-                Text(when {
-                    previous != null -> stringResource(R.string.browse_back_named, previous.name)
-                    onExit != null -> exitLabel
-                    else -> stringResource(R.string.browse_back_artists)
-                }, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
-            CollectionHeader(stringResource(R.string.browse_artist_category), artist.name, artwork = { modifier ->
-                AlbumCover(app, account, artist.id, portraits, modifier, CarArtKind.Artist, artistName = artist.name)
-            }, artworkShape = CircleShape)
-            CollectionFavoriteButton(app, account, org.audiofonyx.core.FfiMusicCollection.ARTIST, artist.id)
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(selected = content == ArtistContent.Albums, onClick = { content = ArtistContent.Albums },
-                    label = { Text(stringResource(R.string.browse_albums)) })
-                FilterChip(selected = content == ArtistContent.Songs, onClick = { content = ArtistContent.Songs },
-                    label = { Text(stringResource(R.string.browse_songs)) })
-            }
+            PageFrame(artist.name, when {
+                previous != null -> stringResource(R.string.browse_back_named, previous.name)
+                onExit != null -> exitLabel
+                else -> stringResource(R.string.browse_back_artists)
+            }, cover = true, back = ::leaveArtist)
+            val favorite = rememberCollectionFavorite(app, account, org.audiofonyx.core.FfiMusicCollection.ARTIST, artist.id)
+            CoverPage(artist.name, null, cover = { modifier ->
+                AlbumCover(app, account, artist.id, portraits, modifier, CarArtKind.Artist, maxPixels = 800, artistName = artist.name)
+            }, play = null) {
+            ConnectedActions { FavoriteAction(favorite, 0, 1, named = true) }
+            FavoriteProblem(favorite)
+            Spacer(Modifier.height(10.dp))
+            ConnectedTabs(listOf(
+                TabItem(ArtistContent.Albums, stringResource(R.string.browse_albums), R.drawable.ic_library),
+                TabItem(ArtistContent.Songs, stringResource(R.string.browse_songs), R.drawable.ic_car_music),
+            ), content) { content = it }
             if (content == ArtistContent.Albums) key("artist-albums") {
                 PagedCatalog(
                     load = { start ->
@@ -138,8 +117,8 @@ internal fun ArtistBrowser(
                     initial = albumRows, initialNext = albumNext, onLoaded = { albumRows = it },
                     emptyMessage = stringResource(R.string.browse_no_artist_albums),
                 ) { entries, more ->
-                    LazyVerticalGrid(GridCells.Adaptive(132.dp), Modifier.fillMaxWidth().heightIn(max = 520.dp),
-                        state = albumsGrid, horizontalArrangement = Arrangement.spacedBy(14.dp),
+                    LazyVerticalGrid(GridCells.Adaptive(140.dp), Modifier.fillMaxWidth().heightIn(max = LocalPageHeight.current),
+                        state = albumsGrid, horizontalArrangement = Arrangement.spacedBy(10.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         items(entries.distinctBy { it.id }, key = { it.id }) { row ->
                             val detail = listOf(row.year, pluralStringResource(R.plurals.browse_song_count, row.trackCount.toInt(), row.trackCount.toInt()))
@@ -166,25 +145,6 @@ internal fun ArtistBrowser(
                     }, enqueue)
                 }
             }
-        }
-    }
-}
-
-@Composable
-internal fun ArtistLinks(
-    app: AudiofonyxApplication, account: SavedAudioAccount, entries: List<FfiMusicEntry>,
-    portraits: LruCache<String, ImageBitmap>, onOpen: (FfiMusicEntry) -> Unit,
-) {
-    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        rowItems(entries, key = { it.id }) { guest ->
-            val action = stringResource(R.string.browse_open_artist)
-            FilledTonalButton(onClick = { onOpen(guest) },
-                modifier = Modifier.semantics { onClick(label = action, action = null) },
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)) {
-                AlbumCover(app, account, guest.id, portraits, Modifier.size(32.dp).clip(CircleShape),
-                    CarArtKind.Artist, maxPixels = 96, artistName = guest.name)
-                Spacer(Modifier.width(8.dp))
-                Text(guest.name, Modifier.widthIn(max = 190.dp), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -199,7 +159,7 @@ internal fun ReleaseCover(
         AlbumCover(app, account, id, cache, Modifier.fillMaxWidth())
         if (year != null && year > 0) {
             Text(year.toString(), Modifier.align(Alignment.BottomEnd).padding(7.dp)
-                .background(Color.Black.copy(alpha = .78f), CircleShape)
+                .background(Color.Black.copy(alpha = .78f), RoundedCornerShape(8.dp))
                 .padding(horizontal = 8.dp, vertical = 3.dp),
                 color = Color.White, style = MaterialTheme.typography.labelSmall)
         }

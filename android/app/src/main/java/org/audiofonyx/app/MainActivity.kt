@@ -1,5 +1,6 @@
 package org.audiofonyx.app
 
+import androidx.compose.runtime.derivedStateOf
 import org.audiofonyx.app.playback.DownloadStatus
 import kotlinx.coroutines.flow.first
 import android.app.SearchManager
@@ -31,12 +32,28 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.platform.LocalFocusManager
@@ -51,7 +68,6 @@ import androidx.compose.runtime.key
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
@@ -775,8 +791,7 @@ private fun AudiofonyxHome(
     // The section shown always belongs to the open destination.
     val section = if (collection.home == destination) collection else when {
         destination == HomeDestination.Podcasts -> LibrarySection.Podcasts
-        destination == HomeDestination.Collection ->
-            if (accountState.offlineOnly) LibrarySection.Downloads else LibrarySection.Playlists
+        destination == HomeDestination.Collection -> LibrarySection.Playlists
         else -> LibrarySection.Albums
     }
     var communityPage by rememberSaveable(accountState.account, accountState.offlineOnly) { mutableStateOf<CommunityPage?>(null) }
@@ -904,7 +919,14 @@ private fun AudiofonyxHome(
     BackHandler(!showConnection && !showPlayer && destination != HomeDestination.Home) {
         destination = HomeDestination.Home
     }
+    val inCollection = destination == HomeDestination.Collection && section != LibrarySection.Playlists
+    BackHandler(!showConnection && !showPlayer && inCollection) { openSection(LibrarySection.Playlists) }
+    val stage = remember { PageStage() }
     val screenScroll = rememberScrollState()
+    var viewport by remember { mutableIntStateOf(0) }
+    var dockHeight by remember { mutableIntStateOf(0) }
+    val page = stage.header
+    LaunchedEffect(page?.cover, page?.backLabel) { screenScroll.scrollTo(0) }
     LaunchedEffect(destination, showConnection, section, selectedAlbum, communityPage) { screenScroll.scrollTo(0) }
     LaunchedEffect(accountState.offlineOnly) {
         if (accountState.offlineOnly && destination in listOf(HomeDestination.Discover, HomeDestination.Podcasts,
@@ -924,23 +946,42 @@ private fun AudiofonyxHome(
             LocalListeningAccount provides accountState.account?.let { app to it },
             LocalTrackCovers provides thumbnails,
         ) {
-            Column(Modifier.fillMaxSize().then(if (showConnection) Modifier.background(ConnectionBackground) else Modifier.libraryLight()).safeDrawingPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
-                val shell = accountState.account?.takeIf { !showConnection }
-                if (shell != null) AppHeader(
-                    stringResource(destination.label), shell,
-                    back = if (destination.inBar) null else ({ destination = HomeDestination.Home }),
-                    search = { destination = HomeDestination.Search },
-                    menu = { showAccountMenu = true },
-                )
+            val shell = accountState.account?.takeIf { !showConnection }
+            val density = LocalDensity.current
+            val keyboard = WindowInsets.ime.getBottom(density) > 0
+            val overCover = shell != null && page?.cover == true
+            // Past the cover the header becomes the usual one, so nothing slides under its buttons.
+            val onCover by remember(density) { derivedStateOf { screenScroll.value < with(density) { 165.dp.toPx() } } }
+            if (shell != null) StatusBarIcons(overCover && onCover)
+            val room = with(density) { (viewport - if (keyboard) 0 else dockHeight).toDp() }
+            CompositionLocalProvider(
+                LocalPageStage provides stage,
+                LocalPageHeight provides if (viewport == 0) 480.dp else room.coerceAtLeast(240.dp),
+            ) { Box(Modifier.fillMaxSize().then(if (showConnection) Modifier.background(ConnectionBackground) else Modifier.libraryLight()).imePadding()) {
+            Column(Modifier.fillMaxSize().then(if (shell == null) Modifier.safeDrawingPadding()
+                else Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))),
+                horizontalAlignment = Alignment.CenterHorizontally) {
+                val leave = page?.back ?: if (destination.inBar) null else ({ destination = HomeDestination.Home })
+                val header: @Composable () -> Unit = {
+                    if (shell != null) AppHeader(
+                        page?.title ?: stringResource(destination.label), shell, leave, page?.backLabel, overCover && onCover,
+                        (if (overCover && !onCover) Modifier.background(headerWash()) else Modifier).statusBarsPadding(),
+                        search = { destination = HomeDestination.Search },
+                        menu = { showAccountMenu = true },
+                    )
+                }
+                if (!overCover) header()
+                Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
                 Column(
                     modifier = Modifier
-                        .weight(1f)
                         .widthIn(max = if (accountState.account == null || showConnection || destination == HomeDestination.Accounts) 560.dp else 1040.dp)
-                        .fillMaxWidth()
+                        .fillMaxSize()
                         .pageEntrance(if (showConnection) "connect" else destination.name,
                             if (destination.inBar) selectedAlbum?.id ?: section.name else null)
+                        .onSizeChanged { viewport = it.height }
+                        .nestedScroll(remember(screenScroll) { PageFirstScroll(screenScroll) })
                         .verticalScroll(screenScroll)
-                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                        .padding(horizontal = PageMargin),
                     verticalArrangement = Arrangement.Top,
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
@@ -1026,22 +1067,26 @@ private fun AudiofonyxHome(
                     }
                     val account = accountState.account
                     if (account != null && !showAddAccount) {
-                        if (accountState.offlineOnly) {
-                            OutlinedButton(onClick = onReconnect, enabled = !accountState.busy, modifier = Modifier.fillMaxWidth()) {
+                        val offlineNotice: @Composable () -> Unit = {
+                            if (accountState.offlineOnly) FilledTonalButton(onClick = onReconnect, enabled = !accountState.busy,
+                                modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
                                 Text(if (accountState.busy) uiText(R.string.ui_browse_offline_wait) else uiText(R.string.ui_browse_offline_reconnect))
                             }
                         }
+                        if (destination != HomeDestination.Home && page?.cover != true) offlineNotice()
                         when (destination) {
                             HomeDestination.Home -> key(account) {
-                                if (!accountState.offlineOnly &&
-                                    (deviceQueueAvailable || deviceQueueCanPublish)) DeviceQueueResume(
-                                    app, account, deviceQueuePaused, sendDeviceQueueCommand,
-                                    canImport = deviceQueueAvailable, canPublish = deviceQueueCanPublish,
-                                    share = QueueShareView(state.queueRevision, state.mediaId, state.currentIndex, state.title, state.queue.size),
-                                )
-                                ListeningHome(app, account, accountState, state.canEditQueue, onPlayCollection,
+                                ListeningHome(app, account, accountState, state, picture, onPlayPause, { showPlayer = true }, onPlayCollection,
                                     open = { openSection(it) }, openMix = { openSection(LibrarySection.Mixes, mix = it) },
-                                    openAlbum = { openSection(LibrarySection.Albums, it) })
+                                    openAlbum = { openSection(LibrarySection.Albums, it) }) {
+                                    offlineNotice()
+                                    if (!accountState.offlineOnly &&
+                                        (deviceQueueAvailable || deviceQueueCanPublish)) DeviceQueueResume(
+                                        app, account, deviceQueuePaused, sendDeviceQueueCommand,
+                                        canImport = deviceQueueAvailable, canPublish = deviceQueueCanPublish,
+                                        share = QueueShareView(state.queueRevision, state.mediaId, state.currentIndex, state.title, state.queue.size),
+                                    )
+                                }
                             }
                             HomeDestination.Discover -> if (!accountState.offlineOnly) {
                                 val page = communityPage.takeIf { it == CommunityPage.Requests } ?: CommunityPage.Discover
@@ -1066,11 +1111,17 @@ private fun AudiofonyxHome(
                                 onPlayTrack, onPlayCollection, onQueueTrack,
                             )
                             HomeDestination.Library, HomeDestination.Collection, HomeDestination.Podcasts -> {
-                                if (destination != HomeDestination.Podcasts) LibraryFilters(
-                                    destination, section, !accountState.busy, accountState.offlineOnly) {
-                                    notificationAlbum = false
-                                    openSection(it)
+                                if (inCollection) PageFrame(section.label, stringResource(R.string.nav_collection)) {
+                                    openSection(LibrarySection.Playlists)
                                 }
+                                // An open record, artist or mix is a page of its own, without the tabs over it.
+                                val tabs: @Composable () -> Unit = {
+                                    if (destination == HomeDestination.Library && page?.back == null) LibraryTabs(section, !accountState.busy) {
+                                        notificationAlbum = false
+                                        openSection(it)
+                                    }
+                                }
+                                if (selectedAlbum == null || section != LibrarySection.Albums) tabs()
                                 when (section) {
                                     LibrarySection.Podcasts -> key(account, accountState.offlineOnly) {
                                         NativePodcastBrowser(app, account, state.canEditQueue, onPlayEpisode)
@@ -1086,7 +1137,7 @@ private fun AudiofonyxHome(
                                     LibrarySection.Albums, LibrarySection.Artists, LibrarySection.Songs -> if (accountState.offlineOnly) {
                                         DownloadedBrowser(app, account, section, "", state.canEditQueue, onPlayCollection, onQueueTrack)
                                     } else {
-                                        LibraryPicker(accountState, onSelectLibrary)
+                                        if (page?.back == null) LibraryPicker(accountState, onSelectLibrary)
                                         if (accountState.libraryLoadFailed) {
                                             TextButton(
                                                 onClick = onRefresh,
@@ -1145,7 +1196,8 @@ private fun AudiofonyxHome(
                                             }
                                         }
                                     }
-                                    LibrarySection.Playlists -> PlaylistLibrary(app, account, state.canEditQueue, onPlayCollection, onQueueTrack)
+                                    LibrarySection.Playlists -> PlaylistLibrary(app, account, accountState.offlineOnly,
+                                        state.canEditQueue, onPlayCollection, onQueueTrack) { openSection(it) }
                                 }
                             }
                         }
@@ -1159,24 +1211,40 @@ private fun AudiofonyxHome(
                     accountState.message?.let { message ->
                         if (message.isNotBlank()) Notice(message)
                     }
+                    if (!keyboard) Spacer(Modifier.height(with(density) { dockHeight.toDp() }))
                 }
-                state.error?.takeIf { !showPlayer }?.let {
-                    Text(it, Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.error)
-                }
-                if (state.hasItem || state.canResume) {
-                    MiniPlayer(state, picture, { showPlayer = true }, onPlayPause, onPrevious, onNext)
-                }
-                if (!showConnection && accountState.account != null) {
-                    HomeNavigation(destination, accountState.offlineOnly) {
-                        if (it == HomeDestination.Home) {
-                            communityPage = null
-                            communityDraft = null
-                            notificationAlbum = false
-                        }
-                        destination = it
-                    }
+                if (overCover) header()
                 }
             }
+            if (!keyboard && (shell != null || state.hasItem || state.canResume)) Column(
+                Modifier.align(Alignment.BottomCenter).fillMaxWidth()
+                    .background(Brush.verticalGradient(listOf(Color.Transparent, dockFade())))
+                    .onSizeChanged { dockHeight = it.height }.navigationBarsPadding().padding(top = 18.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                state.error?.takeIf { !showPlayer }?.let {
+                    Text(it, Modifier.padding(horizontal = 16.dp, vertical = 6.dp), color = MaterialTheme.colorScheme.error)
+                }
+                Dock(
+                    destination, accountState.offlineOnly, sections = shell != null,
+                    player = if (state.hasItem || state.canResume) ({
+                        MiniPlayer(state, picture, { showPlayer = true }, onPlayPause, onPrevious, onNext)
+                    }) else null,
+                ) {
+                    if (it == HomeDestination.Home) {
+                        communityPage = null
+                        communityDraft = null
+                        notificationAlbum = false
+                    }
+                    // Pressing the open section again goes back to its first page.
+                    if (it == destination && it == HomeDestination.Collection) openSection(LibrarySection.Playlists)
+                    if (it == destination && it == HomeDestination.Library) openSection(section)
+                    destination = it
+                }
+            }
+            // The player leaves the system bars see-through: they show its colour, not the page under it.
+            if (showPlayer) Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface).libraryLight())
+            } }
         }
         accountState.account?.let { account ->
             if (showAccountMenu) AccountSheet(

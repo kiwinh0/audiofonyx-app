@@ -5,9 +5,7 @@
     <string name="community_notifications">الإشعارات</string>
     <string name="community_artists">الفنانون</string>
     <string name="community_back">العودة إلى الرئيسية</string>
-    <string name="community_catalog_explain">استكشف الكتالوج الخارجي. لا يمكن تشغيل الأغاني من هذه الشاشة.</string>
     <string name="community_catalog_search">البحث في الكتالوج الخارجي</string>
-    <string name="community_search_action">بحث</string>
     <string name="community_back_trending">عرض الرائج</string>
     <string name="community_trending">الرائج</string>
     <string name="community_results">نتائج %1$s</string>

@@ -1,16 +1,16 @@
 package org.audiofonyx.app
 
+import androidx.compose.ui.res.stringResource
+import androidx.compose.foundation.clickable
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Surface
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
@@ -20,7 +20,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -101,29 +100,27 @@ internal fun SmartLibrary(
             Text(uiText(R.string.ui_smart_lists_title), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
             TextButton(onClick = ::refresh, enabled = !loading) { Text(uiText(R.string.ui_refresh)) }
         }
-        SmartList.entries.forEach { list ->
-            val count = lists.entries[list].orEmpty().size
-            Surface(onClick = { select(list) }, shape = MaterialTheme.shapes.large,
-                color = MaterialTheme.colorScheme.surfaceContainer,
-                modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp)) {
-                Row(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(14.dp),
-                    verticalAlignment = Alignment.CenterVertically) {
+        RowGroup {
+            SmartList.entries.forEach { list ->
+                val count = lists.entries[list].orEmpty().size
+                Row(Modifier.groupedRow().clickable { select(list) }.padding(12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
                     MixCover(list)
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                         Text(list.title, style = MaterialTheme.typography.titleMedium)
                         Text(list.description, style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Text(songCount(count),
                             style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                     }
+                    Chevron()
                 }
             }
         }
         return
     }
 
-    TextButton(onClick = { select(null) }) { Text(uiText(R.string.ui_mixes_back)) }
-    Text(active.title, style = MaterialTheme.typography.headlineSmall)
+    PageFrame(active.title, uiText(R.string.ui_mixes_back)) { select(null) }
     val tracks = lists.entries[active].orEmpty()
     if (tracks.isEmpty()) {
         EmptyState(R.drawable.ic_shuffle, uiText(R.string.ui_songs_empty), when {
@@ -132,9 +129,14 @@ internal fun SmartLibrary(
             else -> uiText(R.string.ui_smart_empty_listen_more)
         })
     } else {
-        Button(onClick = { play(tracks, 0) }, enabled = canEditQueue) { Text(uiText(R.string.ui_play)) }
-        if (app.canManagePlaylists(account)) {
-            TextButton(onClick = { saving = tracks; saved = null }) { Text(uiText(R.string.ui_save_as_playlist)) }
+        val canSave = app.canManagePlaylists(account)
+        val renew = active == SmartList.Mix
+        val count = 2 + (if (canSave) 1 else 0) + (if (renew) 1 else 0)
+        ConnectedActions {
+            ConnectedAction(R.drawable.ic_play, uiText(R.string.ui_play), 0, count, enabled = canEditQueue, named = true) { play(tracks, 0) }
+            ConnectedAction(R.drawable.ic_shuffle, stringResource(R.string.browse_shuffle), 1, count, enabled = canEditQueue) { play(tracks.shuffled(), 0) }
+            if (canSave) ConnectedAction(R.drawable.ic_car_playlist, uiText(R.string.ui_save_as_playlist), 2, count) { saving = tracks; saved = null }
+            if (renew) ConnectedAction(R.drawable.ic_repeat, uiText(R.string.ui_new_mix), count - 1, count, enabled = !loading, action = ::refresh)
         }
         saved?.let { Text(if (incomplete) uiText(R.string.ui_check_saved_tracks, it) else uiText(R.string.ui_playlist_saved, it)) }
         saving?.let { snapshot ->
@@ -149,9 +151,6 @@ internal fun SmartLibrary(
         TrackPage(tracks, null, canEditQueue, { track ->
             play(tracks, tracks.indexOfFirst { it.id == track.id })
         }, enqueue)
-    }
-    if (active == SmartList.Mix) {
-        TextButton(onClick = ::refresh, enabled = !loading) { Text(uiText(R.string.ui_new_mix)) }
     }
 }
 

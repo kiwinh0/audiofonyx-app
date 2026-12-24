@@ -5,9 +5,7 @@
     <string name="community_notifications">নোটিফিকেশন</string>
     <string name="community_artists">শিল্পী</string>
     <string name="community_back">হোমে ফিরে যান</string>
-    <string name="community_catalog_explain">বাইরের ক্যাটালগ এক্সপ্লোর করুন। এই স্ক্রিনে ট্র্যাক চলে না।</string>
     <string name="community_catalog_search">বাইরের ক্যাটালগে খুঁজুন</string>
-    <string name="community_search_action">খুঁজুন</string>
     <string name="community_back_trending">ট্রেন্ডিং দেখান</string>
     <string name="community_trending">ট্রেন্ডিং</string>
     <string name="community_results">%1$s: ফলাফল</string>

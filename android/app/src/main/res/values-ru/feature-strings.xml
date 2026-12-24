@@ -20,7 +20,6 @@
     <string name="browse_detail_error">Не удалось загрузить содержимое.</string>
     <string name="browse_retry">Повторить</string>
     <string name="browse_detail_loading">Загрузка подробностей…</string>
-    <string name="browse_track_count">Треков: %1$d</string>
     <string name="browse_compilation">Сборник</string>
     <string name="browse_play_album">Слушать альбом</string>
     <string name="browse_back_albums">К альбомам</string>
@@ -41,17 +40,9 @@
     <string name="browse_back_artist">К исполнителю</string>
     <string name="browse_back_named">Назад: %1$s</string>
     <string name="browse_back_artists">К исполнителям</string>
-    <string name="browse_artist_category">ИСПОЛНИТЕЛЬ</string>
     <string name="browse_songs">Треки</string>
     <string name="browse_no_artist_albums">В медиатеке нет альбомов этого исполнителя.</string>
     <string name="browse_no_artist_songs">В медиатеке нет треков этого исполнителя.</string>
-    <string name="browse_open_artist">Открыть страницу исполнителя</string>
-    <plurals name="browse_loaded_albums">
-        <item quantity="one">Загружен %1$d альбом</item>
-        <item quantity="few">Загружено %1$d альбома</item>
-        <item quantity="many">Загружено %1$d альбомов</item>
-        <item quantity="other">Загружено %1$d альбомов</item>
-    </plurals>
     <plurals name="browse_album_count">
         <item quantity="one">%1$d альбом</item>
         <item quantity="few">%1$d альбома</item>
@@ -70,4 +61,16 @@
         <item quantity="many">%1$d элементов</item>
         <item quantity="other">%1$d элементов</item>
     </plurals>
+    <string name="browse_apply">Применить</string>
+    <string name="browse_filter_sort">Фильтры и сортировка</string>
+    <string name="browse_list_options">Параметры плейлиста</string>
+    <string name="browse_shuffle">Вперемешку</string>
+    <string name="home_arrivals">Недавно добавлено</string>
+    <string name="home_hours">%1$d ч</string>
+    <string name="home_minutes">%1$d мин</string>
+    <string name="home_stopped_at">Вы остановились на «%1$s»</string>
+    <string name="home_time">Сколько у вас времени?</string>
+    <string name="home_time_empty">Пока нет песен, которые уложатся в это время.</string>
+    <string name="podcast_new_episodes">Новые выпуски</string>
+    <string name="podcast_shows">Передачи</string>
 </resources>

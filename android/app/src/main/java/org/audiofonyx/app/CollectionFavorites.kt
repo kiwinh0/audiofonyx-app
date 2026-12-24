@@ -1,14 +1,16 @@
 package org.audiofonyx.app
 
+import org.audiofonyx.app.playback.CarArtKind
+import androidx.compose.ui.graphics.ImageBitmap
+import android.util.LruCache
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -17,25 +19,24 @@ import kotlinx.coroutines.launch
 import org.audiofonyx.core.FfiMusicCollection
 import org.audiofonyx.core.FfiMusicEntry
 
-internal enum class FavoriteView(private val labelRes: Int) {
-    Tracks(R.string.ui_tracks), Albums(R.string.ui_albums), Artists(R.string.ui_artists),;
+internal enum class FavoriteView(private val labelRes: Int, val icon: Int) {
+    Tracks(R.string.ui_tracks, R.drawable.ic_car_music), Albums(R.string.ui_albums, R.drawable.ic_library),
+    Artists(R.string.ui_artists, R.drawable.ic_car_artist),;
 
     val label: String get() = uiText(labelRes)
 }
 
 @Composable
 internal fun FavoriteViewPicker(current: FavoriteView, select: (FavoriteView) -> Unit) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        FavoriteView.entries.forEach { view ->
-            FilterChip(selected = view == current, onClick = { select(view) }, label = { Text(view.label) })
-        }
-    }
+    ConnectedTabs(FavoriteView.entries.map { TabItem(it, it.label, it.icon) }, current, select = select)
 }
 
+internal class CollectionFavorite(val active: Boolean?, val busy: Boolean, val failed: Boolean, val press: () -> Unit)
+
 @Composable
-internal fun CollectionFavoriteButton(
+internal fun rememberCollectionFavorite(
     app: AudiofonyxApplication, account: SavedAudioAccount, kind: FfiMusicCollection, id: String,
-) {
+): CollectionFavorite {
     val scope = rememberCoroutineScope()
     val revision by app.favoriteRevision.collectAsState()
     var active by remember(account, kind, id) { mutableStateOf<Boolean?>(null) }
@@ -55,12 +56,10 @@ internal fun CollectionFavoriteButton(
             failed = true
         }
     }
-    val observed = active
-    if (failed && observed == null) {
-        TextButton(onClick = { retry++ }) { Text(uiText(R.string.ui_retry_favorites)) }
-    } else {
-        TextButton(enabled = observed != null && !busy, onClick = {
-            val current = active ?: return@TextButton
+    return CollectionFavorite(active, busy, failed) {
+        val current = active
+        if (current == null) retry++
+        else {
             busy = true
             failed = false
             scope.launch {
@@ -75,9 +74,21 @@ internal fun CollectionFavoriteButton(
                     busy = false
                 }
             }
-        }) { Text(if (observed == true) uiText(R.string.ui_remove_favorite) else uiText(R.string.ui_add_favorite)) }
+        }
     }
-    if (failed && observed != null) Notice(uiText(R.string.ui_favorite_change_failed), error = true)
+}
+
+@Composable
+internal fun RowScope.FavoriteAction(favorite: CollectionFavorite, index: Int, count: Int, named: Boolean = false) = ConnectedAction(
+    if (favorite.active == true) R.drawable.ic_car_favorite else R.drawable.ic_heart_outline,
+    uiText(if (favorite.active == true) R.string.ui_remove_favorite else R.string.ui_add_favorite), index, count,
+    enabled = favorite.active != null && !favorite.busy, active = favorite.active == true, named = named, action = favorite.press)
+
+@Composable
+internal fun FavoriteProblem(favorite: CollectionFavorite) {
+    if (!favorite.failed) return
+    if (favorite.active == null) TextButton(onClick = favorite.press) { Text(uiText(R.string.ui_retry_favorites)) }
+    else Notice(uiText(R.string.ui_favorite_change_failed), error = true)
 }
 
 @Composable
@@ -103,6 +114,7 @@ internal fun FavoriteCollectionsList(
     }
     val icon = if (view == FavoriteView.Artists) R.drawable.ic_car_artist else R.drawable.ic_library
     val current = entries
+    val covers = remember(account) { LruCache<String, ImageBitmap>(32) }
     when {
         failed -> {
             Notice(uiText(R.string.ui_favorite_load_failed), error = true)
@@ -110,9 +122,15 @@ internal fun FavoriteCollectionsList(
         }
         current == null -> Notice(uiText(R.string.ui_favorites_loading), busy = true)
         current.isEmpty() -> EmptyState(icon, uiText(R.string.ui_favorites_empty), uiText(R.string.ui_favorites_help))
-        else -> LazyColumn(Modifier.fillMaxWidth().heightIn(max = 480.dp)) {
+        else -> LazyVerticalGrid(GridCells.Adaptive(140.dp),
+            Modifier.fillMaxWidth().heightIn(max = LocalPageHeight.current),
+            horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             items(current, key = { it.id }) { row ->
-                LibraryRow(icon, row.name) { open(row) }
+                val artist = view == FavoriteView.Artists
+                CoverTile(row.name, null, { open(row) }) { modifier ->
+                    AlbumCover(app, account, row.id, covers, modifier, if (artist) CarArtKind.Artist else CarArtKind.Album,
+                        artistName = row.name.takeIf { artist })
+                }
             }
         }
     }

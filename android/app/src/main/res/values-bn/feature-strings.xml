@@ -20,7 +20,6 @@
     <string name="browse_detail_error">কনটেন্টটি লোড করা যায়নি।</string>
     <string name="browse_retry">আবার চেষ্টা করুন</string>
     <string name="browse_detail_loading">বিস্তারিত লোড হচ্ছে…</string>
-    <string name="browse_track_count">গান: %1$d</string>
     <string name="browse_compilation">কম্পাইলেশন</string>
     <string name="browse_play_album">অ্যালবাম চালান</string>
     <string name="browse_back_albums">অ্যালবামের তালিকায় ফিরে যান</string>
@@ -41,15 +40,9 @@
     <string name="browse_back_artist">শিল্পীর পেজে ফিরে যান</string>
     <string name="browse_back_named">ফিরে যান: %1$s</string>
     <string name="browse_back_artists">শিল্পীদের তালিকায় ফিরে যান</string>
-    <string name="browse_artist_category">শিল্পী</string>
     <string name="browse_songs">গান</string>
     <string name="browse_no_artist_albums">লাইব্রেরিতে এই শিল্পীর কোনো অ্যালবাম নেই।</string>
     <string name="browse_no_artist_songs">লাইব্রেরিতে এই শিল্পীর কোনো গান নেই।</string>
-    <string name="browse_open_artist">শিল্পীর পেজ খুলুন</string>
-    <plurals name="browse_loaded_albums">
-        <item quantity="one">%1$dটি অ্যালবাম লোড হয়েছে</item>
-        <item quantity="other">%1$dটি অ্যালবাম লোড হয়েছে</item>
-    </plurals>
     <plurals name="browse_album_count">
         <item quantity="one">%1$dটি অ্যালবাম</item>
         <item quantity="other">%1$dটি অ্যালবাম</item>
@@ -62,4 +55,16 @@
         <item quantity="one">%1$dটি আইটেম</item>
         <item quantity="other">%1$dটি আইটেম</item>
     </plurals>
+    <string name="browse_apply">প্রয়োগ করুন</string>
+    <string name="browse_filter_sort">ফিল্টার ও সাজান</string>
+    <string name="browse_list_options">প্লেলিস্টের বিকল্প</string>
+    <string name="browse_shuffle">শাফল</string>
+    <string name="home_arrivals">সদ্য এসেছে</string>
+    <string name="home_hours">%1$d ঘ</string>
+    <string name="home_minutes">%1$d মি</string>
+    <string name="home_stopped_at">আপনি “%1$s”-এ থেমেছিলেন</string>
+    <string name="home_time">আপনার হাতে কতটা সময় আছে?</string>
+    <string name="home_time_empty">এই সময়ের মধ্যে মানানসই কোনো গান এখনও নেই।</string>
+    <string name="podcast_new_episodes">নতুন পর্ব</string>
+    <string name="podcast_shows">অনুষ্ঠান</string>
 </resources>

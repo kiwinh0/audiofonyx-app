@@ -45,7 +45,6 @@
     <string name="ui_delete_playlist">Çalma listesini sil</string>
     <string name="ui_delete_playlist_confirm">Bu çalma listesi silinsin mi?</string>
     <string name="ui_delete_playlist_failed">Çalma listesi silinemedi.</string>
-    <string name="ui_destination">Hedef</string>
     <string name="ui_disc_and_number">Disk %1$s · %2$s</string>
     <string name="ui_disc_number">Disk %1$d</string>
     <string name="ui_discography">Diskografi</string>
@@ -93,13 +92,10 @@
     <string name="ui_history">Geçmiş</string>
     <string name="ui_home_customize">Ana sayfayı özelleştir</string>
     <string name="ui_home_feature">Öne çıkan</string>
-    <string name="ui_home_links">Kısayollar</string>
     <string name="ui_home_recent">Son çalınanlar</string>
     <string name="ui_home_reset">Sıralamayı ve bölümleri sıfırla</string>
     <string name="ui_jump_current_track">Çalan şarkıya git, konum %1$d</string>
-    <string name="ui_jump_disc">Şu diske git: %1$d, %2$s</string>
     <string name="ui_jump_next_track">Sonraki şarkıyı bul · %1$d</string>
-    <string name="ui_library_section">Kitaplık bölümü</string>
     <string name="ui_list_view">Liste görünümü</string>
     <string name="ui_listen">Dinle</string>
     <string name="ui_lyric_advance">%1$d ms öne al</string>
@@ -157,10 +153,8 @@
     <string name="ui_per_track">Şarkıya göre</string>
     <string name="ui_play">Çal</string>
     <string name="ui_play_again_queue">Sırayı yeniden çal</string>
-    <string name="ui_play_album">Albümü çal</string>
     <string name="ui_play_named">Çal: %1$s</string>
     <string name="ui_play_next">Sonra bunu çal</string>
-    <string name="ui_play_playlist">Çalma listesini çal</string>
     <string name="ui_playback">Çalma</string>
     <string name="ui_playback_position">Çalma konumu</string>
     <string name="ui_playback_queue">Çalma sırası</string>

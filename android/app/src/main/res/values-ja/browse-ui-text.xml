@@ -21,7 +21,6 @@
     <string name="ui_browse_collapsed">折りたたみ</string>
     <string name="ui_browse_complete_songs">完了した曲</string>
     <string name="ui_browse_connect_server_hint">音楽サーバーに接続して始めましょう。</string>
-    <string name="ui_browse_cover_background">アートワークの背景</string>
     <string name="ui_browse_delete_file_failed">ファイルを削除できませんでした。</string>
     <string name="ui_browse_discard_download">未完了のダウンロードを破棄しますか？</string>
     <string name="ui_browse_discard_track_partial">このデバイスにある「%1$s」のダウンロードの進行状況が失われます。</string>
@@ -41,12 +40,10 @@
     <string name="ui_browse_downloads_try_other">別の名前で試すか、ダウンロードを確認してください。</string>
     <string name="ui_browse_enter_name">名前を入力してください。</string>
     <string name="ui_browse_expanded">展開</string>
-    <string name="ui_browse_explore_albums">アルバムを見る</string>
     <string name="ui_browse_explore_library">ライブラリを見る</string>
     <string name="ui_browse_find_downloads_hint">このアカウントのダウンロードからアーティスト、アルバム、曲を探せます。</string>
     <string name="ui_browse_find_music">音楽を探そう</string>
     <string name="ui_browse_find_music_hint">このアカウントの音楽を、曲名、アルバム、アーティストで検索できます。</string>
-    <string name="ui_browse_for_you">あなたへのおすすめ</string>
     <string name="ui_browse_forget_term">%1$sを検索履歴から削除</string>
     <string name="ui_browse_history_cap">このサーバーの場合、アプリに表示されるのは直近100件の再生だけです。</string>
     <string name="ui_browse_history_empty">再生履歴はありません</string>
@@ -76,7 +73,6 @@
     <string name="ui_browse_no_visible_tracks">このライブラリに表示できる曲はありません。</string>
     <string name="ui_browse_offline_items">オフライン · %1$d</string>
     <string name="ui_browse_offline_reconnect">オフライン · 再接続</string>
-    <string name="ui_browse_offline_upper">オフライン</string>
     <string name="ui_browse_offline_wait">オフライン · お待ちください…</string>
     <string name="ui_browse_open_account_failed">アカウントを開けませんでした。アクセス権を確認して、接続し直してください。</string>
     <string name="ui_browse_other_files">その他のファイル</string>
@@ -111,7 +107,6 @@
     <string name="ui_browse_saved_account_unavailable">保存したアカウントはもう利用できません。</string>
     <string name="ui_browse_saved_accounts">保存したアカウント</string>
     <string name="ui_browse_search_downloads">ダウンロードを検索</string>
-    <string name="ui_browse_search_music">音楽を検索</string>
     <string name="ui_browse_search_title_artist">曲名、アルバム、アーティスト</string>
     <string name="ui_browse_secure_credential_missing">このアカウントの認証情報が見つかりません。</string>
     <string name="ui_browse_see_all">すべて見る</string>
@@ -137,7 +132,6 @@
     <string name="ui_browse_trust_and_connect">信頼して接続</string>
     <string name="ui_browse_view_album">アルバムを見る</string>
     <string name="ui_browse_view_downloads">ダウンロードを見る</string>
-    <string name="ui_browse_your_library">マイライブラリ</string>
     <string name="ui_browse_your_mix">あなたのミックス</string>
     <string name="ui_browse_quality_unknown">音質不明</string>
 </resources>

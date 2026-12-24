@@ -44,7 +44,6 @@
     <string name="ui_delete_playlist">Eliminar lista</string>
     <string name="ui_delete_playlist_confirm">¿Eliminar esta lista?</string>
     <string name="ui_delete_playlist_failed">No se pudo eliminar la lista.</string>
-    <string name="ui_destination">Destino</string>
     <string name="ui_disc_and_number">Disco %1$s · %2$s</string>
     <string name="ui_disc_number">Disco %1$d</string>
     <string name="ui_discography">Discografía</string>
@@ -92,13 +91,10 @@
     <string name="ui_history">Historial</string>
     <string name="ui_home_customize">Personalizar inicio</string>
     <string name="ui_home_feature">Destacado</string>
-    <string name="ui_home_links">Accesos rápidos</string>
     <string name="ui_home_recent">Últimas escuchas</string>
     <string name="ui_home_reset">Restablecer orden y secciones</string>
     <string name="ui_jump_current_track">Ir a la pista actual, posición %1$d</string>
-    <string name="ui_jump_disc">Ir al disco %1$d, %2$s</string>
     <string name="ui_jump_next_track">Localizar siguiente · %1$d</string>
-    <string name="ui_library_section">Sección de biblioteca</string>
     <string name="ui_list_view">Vista de lista</string>
     <string name="ui_listen">Escuchar</string>
     <string name="ui_lyric_advance">Adelantar %1$d ms</string>
@@ -156,10 +152,8 @@
     <string name="ui_per_track">Por pista</string>
     <string name="ui_play">Reproducir</string>
     <string name="ui_play_again_queue">Volver a reproducir la cola</string>
-    <string name="ui_play_album">Reproducir álbum</string>
     <string name="ui_play_named">Reproducir %1$s</string>
     <string name="ui_play_next">Reproducir a continuación</string>
-    <string name="ui_play_playlist">Reproducir lista</string>
     <string name="ui_playback">Reproducción</string>
     <string name="ui_playback_position">Posición de reproducción</string>
     <string name="ui_playback_queue">Cola de reproducción</string>

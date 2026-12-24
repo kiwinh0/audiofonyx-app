@@ -1,22 +1,14 @@
 package org.audiofonyx.app
 
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.material3.NavigationBarItemDefaults
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.background
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Box
@@ -28,20 +20,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -168,100 +155,19 @@ internal fun ScreenHeading(title: String, subtitle: String?) {
 }
 
 @Composable
-internal fun HomeNavigation(destination: HomeDestination, offline: Boolean, select: (HomeDestination) -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    NavigationBar(containerColor = colors.surfaceContainer, tonalElevation = 0.dp) {
-        // Without the server there is no catalogue and no podcast list to show.
-        HomeDestination.entries.filter {
-            it.inBar && !(offline && (it == HomeDestination.Discover || it == HomeDestination.Podcasts))
-        }.forEach { entry ->
-            val selected = entry == destination
-            val emphasis by animateFloatAsState(if (selected) 1f else 0f, motion(180), label = uiText(R.string.ui_destination))
-            NavigationBarItem(
-                selected = selected,
-                colors = NavigationBarItemDefaults.colors(
-                    selectedIconColor = colors.onSecondaryContainer, selectedTextColor = colors.onSurface,
-                    indicatorColor = colors.secondaryContainer, unselectedIconColor = colors.onSurfaceVariant,
-                    unselectedTextColor = colors.onSurfaceVariant,
-                ),
-                onClick = { select(entry) },
-                icon = {
-                    Icon(painterResource(entry.icon), null, Modifier.graphicsLayer {
-                        scaleX = 1f + emphasis * .08f
-                        scaleY = scaleX
-                    })
-                },
-                label = { Text(stringResource(entry.label), maxLines = 1, overflow = TextOverflow.Ellipsis) },
-            )
-        }
-    }
-}
+internal fun LibraryTabs(section: LibrarySection, enabled: Boolean, select: (LibrarySection) -> Unit) = SectionTabs(
+    listOf(LibrarySection.Albums, LibrarySection.Artists, LibrarySection.Songs, LibrarySection.Mixes), section, enabled, select)
 
 @Composable
-internal fun LibraryFilters(
-    destination: HomeDestination, section: LibrarySection, enabled: Boolean, offline: Boolean,
-    select: (LibrarySection) -> Unit,
-) {
-    val sections = when (destination) {
-        HomeDestination.Collection -> if (offline) listOf(
-            LibrarySection.Downloads, LibrarySection.Favorites, LibrarySection.History,
-        ) else listOf(
-            LibrarySection.Playlists, LibrarySection.Favorites, LibrarySection.History, LibrarySection.Downloads,
-        )
-        else -> listOf(LibrarySection.Albums, LibrarySection.Artists, LibrarySection.Songs, LibrarySection.Mixes)
-    }
-    SectionFilters(sections, section, enabled, select)
-}
-
-@Composable
-internal fun SectionFilters(
+internal fun SectionTabs(
     sections: List<LibrarySection>, section: LibrarySection, enabled: Boolean, select: (LibrarySection) -> Unit,
-) {
-    val scroll = rememberLazyListState()
-    val reduced = LocalReducedMotion.current
-    LaunchedEffect(section, sections, reduced) {
-        val index = sections.indexOf(section)
-        val layout = scroll.layoutInfo
-        if (index >= 0 && layout.visibleItemsInfo.none {
-                it.index == index && it.offset >= 0 && it.offset + it.size <= layout.viewportEndOffset
-            }) scroll.revealItem(index, reduced)
-    }
-    val colors = MaterialTheme.colorScheme
-    // One grouped bar, like the tool bar of the player, instead of loose buttons.
-    Surface(Modifier.fillMaxWidth().padding(bottom = 8.dp), shape = MaterialTheme.shapes.extraLarge,
-        color = colors.surfaceContainerHigh) {
-        LazyRow(Modifier.fillMaxWidth().padding(4.dp), state = scroll, horizontalArrangement = Arrangement.SpaceBetween) {
-            items(sections, key = { it.name }) { entry ->
-                val selected = entry == section
-                val background by androidx.compose.animation.animateColorAsState(
-                    if (selected) colors.primary else Color.Transparent, motion(180), label = uiText(R.string.ui_library_section))
-                Surface(selected = selected, onClick = { select(entry) }, enabled = enabled,
-                    shape = MaterialTheme.shapes.large, color = background,
-                    contentColor = if (selected) colors.onPrimary else colors.onSurfaceVariant) {
-                    Text(entry.label, Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-                        style = MaterialTheme.typography.labelLarge, maxLines = 1)
-                }
-            }
-        }
-    }
-}
+) = ConnectedTabs(sections.map { TabItem(it, it.label, it.icon) }, section, enabled, select)
 
 @Composable
 internal fun LibraryPicker(state: AudioConnectionState, select: (String) -> Unit) {
     if (state.libraries.size < 2) return
-    Row(
-        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        state.libraries.forEach { (id, name) ->
-            FilterChip(
-                selected = id == state.selectedLibraryId,
-                onClick = { select(id) },
-                enabled = !state.busy,
-                label = { Text(name) },
-            )
-        }
-    }
+    val current = state.libraries.firstOrNull { it.first == state.selectedLibraryId } ?: state.libraries.first()
+    ChoiceButton(current.second, state.libraries, enabled = !state.busy, pick = select)
 }
 
 @Composable

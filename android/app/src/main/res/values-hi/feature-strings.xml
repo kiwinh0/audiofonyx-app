@@ -20,7 +20,6 @@
     <string name="browse_detail_error">यह कॉन्टेंट लोड नहीं हो सका।</string>
     <string name="browse_retry">फिर कोशिश करें</string>
     <string name="browse_detail_loading">जानकारी लोड हो रही है…</string>
-    <string name="browse_track_count">गाने: %1$d</string>
     <string name="browse_compilation">कंपाइलेशन</string>
     <string name="browse_play_album">एल्बम चलाएँ</string>
     <string name="browse_back_albums">एल्बम सूची पर वापस जाएँ</string>
@@ -41,15 +40,9 @@
     <string name="browse_back_artist">कलाकार पर वापस जाएँ</string>
     <string name="browse_back_named">%1$s पर वापस जाएँ</string>
     <string name="browse_back_artists">कलाकारों पर वापस जाएँ</string>
-    <string name="browse_artist_category">कलाकार</string>
     <string name="browse_songs">गाने</string>
     <string name="browse_no_artist_albums">लाइब्रेरी में इस कलाकार का कोई एल्बम नहीं है।</string>
     <string name="browse_no_artist_songs">लाइब्रेरी में इस कलाकार का कोई गाना नहीं है।</string>
-    <string name="browse_open_artist">कलाकार का पेज खोलें</string>
-    <plurals name="browse_loaded_albums">
-        <item quantity="one">%1$d एल्बम लोड हुआ</item>
-        <item quantity="other">%1$d एल्बम लोड हुए</item>
-    </plurals>
     <plurals name="browse_album_count">
         <item quantity="one">%1$d एल्बम</item>
         <item quantity="other">%1$d एल्बम</item>
@@ -62,4 +55,16 @@
         <item quantity="one">%1$d आइटम</item>
         <item quantity="other">%1$d आइटम</item>
     </plurals>
+    <string name="browse_apply">लागू करें</string>
+    <string name="browse_filter_sort">फ़िल्टर करें और क्रम दें</string>
+    <string name="browse_list_options">प्लेलिस्ट के विकल्प</string>
+    <string name="browse_shuffle">शफ़ल</string>
+    <string name="home_arrivals">अभी-अभी आया</string>
+    <string name="home_hours">%1$d घं</string>
+    <string name="home_minutes">%1$d मि</string>
+    <string name="home_stopped_at">आप “%1$s” पर रुके थे</string>
+    <string name="home_time">आपके पास कितना समय है?</string>
+    <string name="home_time_empty">इस समय में आने वाले गाने अभी नहीं हैं।</string>
+    <string name="podcast_new_episodes">नए एपिसोड</string>
+    <string name="podcast_shows">शो</string>
 </resources>

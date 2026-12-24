@@ -45,7 +45,6 @@
     <string name="ui_delete_playlist">Playlist verwijderen</string>
     <string name="ui_delete_playlist_confirm">Deze playlist verwijderen?</string>
     <string name="ui_delete_playlist_failed">Kan de playlist niet verwijderen.</string>
-    <string name="ui_destination">Bestemming</string>
     <string name="ui_disc_and_number">Schijf %1$s · %2$s</string>
     <string name="ui_disc_number">Schijf %1$d</string>
     <string name="ui_discography">Discografie</string>
@@ -93,13 +92,10 @@
     <string name="ui_history">Geschiedenis</string>
     <string name="ui_home_customize">Home aanpassen</string>
     <string name="ui_home_feature">Uitgelicht</string>
-    <string name="ui_home_links">Snelkoppelingen</string>
     <string name="ui_home_recent">Onlangs afgespeeld</string>
     <string name="ui_home_reset">Volgorde en onderdelen herstellen</string>
     <string name="ui_jump_current_track">Naar huidig nummer, positie %1$d</string>
-    <string name="ui_jump_disc">Naar schijf %1$d, %2$s</string>
     <string name="ui_jump_next_track">Volgend nummer zoeken · %1$d</string>
-    <string name="ui_library_section">Bibliotheekonderdeel</string>
     <string name="ui_list_view">Lijstweergave</string>
     <string name="ui_listen">Luisteren</string>
     <string name="ui_lyric_advance">%1$d ms eerder</string>
@@ -157,10 +153,8 @@
     <string name="ui_per_track">Per nummer</string>
     <string name="ui_play">Afspelen</string>
     <string name="ui_play_again_queue">Wachtrij opnieuw afspelen</string>
-    <string name="ui_play_album">Album afspelen</string>
     <string name="ui_play_named">%1$s afspelen</string>
     <string name="ui_play_next">Hierna afspelen</string>
-    <string name="ui_play_playlist">Playlist afspelen</string>
     <string name="ui_playback">Afspelen</string>
     <string name="ui_playback_position">Afspeelpositie</string>
     <string name="ui_playback_queue">Wachtrij</string>

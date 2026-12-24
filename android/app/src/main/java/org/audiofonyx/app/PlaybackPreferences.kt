@@ -1,5 +1,7 @@
 package org.audiofonyx.app
 
+import androidx.compose.ui.res.stringResource
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -8,7 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderState
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -19,7 +20,6 @@ import org.audiofonyx.app.playback.EqualizerPreset
 import org.audiofonyx.app.playback.PlaybackSettings
 import kotlin.math.roundToInt
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -156,7 +156,7 @@ internal fun CollectionPlayback(
     onPlay: (List<FfiTrack>, Int) -> Unit,
     onQueue: (FfiTrack, Boolean) -> Unit,
     readEditableEntries: Boolean = false,
-    artistLinks: (@Composable (List<FfiMusicEntry>) -> Unit)? = null,
+    tools: @Composable RowScope.() -> Unit,
 ) {
     var credits by remember(account, id, playlist) { mutableStateOf(emptyList<FfiMusicEntry>()) }
     var tracks by remember(account, id, playlist, readEditableEntries) { mutableStateOf(emptyList<FfiTrack>()) }
@@ -199,28 +199,17 @@ internal fun CollectionPlayback(
     if (loading) Text(uiText(R.string.ui_songs_loading))
     if (failed) TextButton(onClick = { retry++ }) { Text(uiText(R.string.ui_playlist_load_retry)) }
     if (!loading && !failed && tracks.isEmpty()) Text(uiText(R.string.ui_no_songs_available))
+    ConnectedActions {
+        val ready = canEditQueue && !loading && !failed && tracks.isNotEmpty()
+        ConnectedAction(R.drawable.ic_play, uiText(R.string.ui_play), 0, 4, enabled = ready, named = true) { onPlay(tracks, 0) }
+        ConnectedAction(R.drawable.ic_shuffle, stringResource(R.string.browse_shuffle), 1, 4, enabled = ready) { onPlay(tracks.shuffled(), 0) }
+        tools()
+    }
     if (!loading && !failed && tracks.isNotEmpty()) {
-        if (!playlist) {
-            val summary = remember(tracks) {
-                val names = tracks.mapNotNull { it.artist?.takeIf(String::isNotBlank) }.distinct()
-                val artist = if (names.size > 1) uiText(R.string.ui_various_artists) else names.singleOrNull()
-                val year = tracks.mapNotNull { it.year }.distinct().singleOrNull()
-                val duration = tracks.takeIf { list -> list.all { (it.durationSeconds ?: 0.0) > 0 } }
-                    ?.let { list -> playbackTime((list.sumOf { it.durationSeconds ?: 0.0 } * 1000).toLong()) }
-                listOfNotNull(artist, year?.toString(), songCount(tracks.size), duration).joinToString(" · ")
-            }
-            if (credits.isNotEmpty()) artistLinks?.invoke(credits)
-            Text(summary, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-        androidx.compose.material3.Button(onClick = { onPlay(tracks, 0) }, enabled = canEditQueue,
-            modifier = Modifier.fillMaxWidth()) {
-            androidx.compose.material3.Icon(androidx.compose.ui.res.painterResource(R.drawable.ic_play), null)
-            Text(if (playlist) uiText(R.string.ui_play_playlist) else uiText(R.string.ui_play_album), Modifier.padding(start = 8.dp))
-        }
         val list = key(account, id, playlist) { rememberLazyListState() }
         if (!playlist) DiscNavigation(tracks, list)
         val matches = if (playlist) key(account, id) { PlaylistSearch(tracks) } else null
-        LazyColumn(Modifier.fillMaxWidth().heightIn(max = 480.dp).padding(top = 4.dp), state = list) {
+        LazyColumn(Modifier.fillMaxWidth().heightIn(max = LocalPageHeight.current).padding(top = 4.dp), state = list) {
             items(count = matches?.size ?: tracks.size, key = { matches?.get(it) ?: it }) { row ->
                 val index = matches?.get(row) ?: row
                 TrackActions(tracks[index], canEditQueue, { onPlay(tracks, index) }, onQueue,

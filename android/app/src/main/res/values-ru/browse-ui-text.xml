@@ -21,7 +21,6 @@
     <string name="ui_browse_collapsed">Свёрнуто</string>
     <string name="ui_browse_complete_songs">Полностью скачанные треки</string>
     <string name="ui_browse_connect_server_hint">Чтобы начать, подключите музыкальный сервер.</string>
-    <string name="ui_browse_cover_background">Фон обложки</string>
     <string name="ui_browse_delete_file_failed">Не удалось удалить файл.</string>
     <string name="ui_browse_discard_download">Отменить незавершённую загрузку?</string>
     <string name="ui_browse_discard_track_partial">Уже скачанная на это устройство часть «%1$s» будет потеряна.</string>
@@ -41,12 +40,10 @@
     <string name="ui_browse_downloads_try_other">Попробуйте другое название или проверьте загрузки.</string>
     <string name="ui_browse_enter_name">Введите название.</string>
     <string name="ui_browse_expanded">Развёрнуто</string>
-    <string name="ui_browse_explore_albums">Смотреть альбомы</string>
     <string name="ui_browse_explore_library">Открыть медиатеку</string>
     <string name="ui_browse_find_downloads_hint">Ищите исполнителей, альбомы и треки среди загрузок этой учётной записи.</string>
     <string name="ui_browse_find_music">Найдите свою музыку</string>
     <string name="ui_browse_find_music_hint">Ищите в этой учётной записи по названию, альбому или исполнителю.</string>
-    <string name="ui_browse_for_you">ДЛЯ ВАС</string>
     <string name="ui_browse_forget_term">Забыть «%1$s»</string>
     <string name="ui_browse_history_cap">Этот сервер показывает в приложении только последние 100 прослушиваний.</string>
     <string name="ui_browse_history_empty">История пуста</string>
@@ -76,7 +73,6 @@
     <string name="ui_browse_no_visible_tracks">В этой медиатеке нет видимых треков.</string>
     <string name="ui_browse_offline_items">Офлайн · %1$d</string>
     <string name="ui_browse_offline_reconnect">Офлайн · Подключиться снова</string>
-    <string name="ui_browse_offline_upper">ОФЛАЙН</string>
     <string name="ui_browse_offline_wait">Офлайн · Подождите…</string>
     <string name="ui_browse_open_account_failed">Не удалось открыть учётную запись. Проверьте доступ и подключитесь снова.</string>
     <string name="ui_browse_other_files">Другие файлы</string>
@@ -111,7 +107,6 @@
     <string name="ui_browse_saved_account_unavailable">Сохранённая учётная запись больше недоступна.</string>
     <string name="ui_browse_saved_accounts">Сохранённые учётные записи</string>
     <string name="ui_browse_search_downloads">Поиск в загрузках</string>
-    <string name="ui_browse_search_music">Поиск музыки</string>
     <string name="ui_browse_search_title_artist">Название, альбом или исполнитель</string>
     <string name="ui_browse_secure_credential_missing">Нет защищённых данных для входа в эту учётную запись.</string>
     <string name="ui_browse_see_all">Показать все</string>
@@ -137,7 +132,6 @@
     <string name="ui_browse_trust_and_connect">Доверять и подключиться</string>
     <string name="ui_browse_view_album">Открыть альбом</string>
     <string name="ui_browse_view_downloads">Открыть загрузки</string>
-    <string name="ui_browse_your_library">ВАША МЕДИАТЕКА</string>
     <string name="ui_browse_your_mix">Ваш микс</string>
     <string name="ui_browse_quality_unknown">Качество неизвестно</string>
 </resources>

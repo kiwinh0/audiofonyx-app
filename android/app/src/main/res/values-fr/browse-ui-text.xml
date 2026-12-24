@@ -21,7 +21,6 @@
     <string name="ui_browse_collapsed">Réduit</string>
     <string name="ui_browse_complete_songs">Titres complets</string>
     <string name="ui_browse_connect_server_hint">Connectez un serveur de musique pour commencer.</string>
-    <string name="ui_browse_cover_background">Fond de la pochette</string>
     <string name="ui_browse_delete_file_failed">Impossible de supprimer le fichier.</string>
     <string name="ui_browse_discard_download">Abandonner le téléchargement en attente ?</string>
     <string name="ui_browse_discard_track_partial">La progression de « %1$s » sera perdue sur cet appareil.</string>
@@ -41,12 +40,10 @@
     <string name="ui_browse_downloads_try_other">Essayez un autre nom ou vérifiez vos téléchargements.</string>
     <string name="ui_browse_enter_name">Saisissez un nom.</string>
     <string name="ui_browse_expanded">Développé</string>
-    <string name="ui_browse_explore_albums">Parcourir les albums</string>
     <string name="ui_browse_explore_library">Parcourir la bibliothèque</string>
     <string name="ui_browse_find_downloads_hint">Retrouvez des artistes, des albums et des titres parmi les téléchargements de ce compte.</string>
     <string name="ui_browse_find_music">Trouvez votre musique</string>
     <string name="ui_browse_find_music_hint">Cherchez dans ce compte par titre, album ou artiste.</string>
-    <string name="ui_browse_for_you">POUR VOUS</string>
     <string name="ui_browse_forget_term">Oublier %1$s</string>
     <string name="ui_browse_history_cap">Avec ce serveur, l’application n’affiche que les 100 dernières écoutes.</string>
     <string name="ui_browse_history_empty">Aucun historique d’écoute</string>
@@ -76,7 +73,6 @@
     <string name="ui_browse_no_visible_tracks">Cette bibliothèque ne contient aucun titre visible.</string>
     <string name="ui_browse_offline_items">Hors connexion · %1$d</string>
     <string name="ui_browse_offline_reconnect">Hors connexion · Se reconnecter</string>
-    <string name="ui_browse_offline_upper">HORS CONNEXION</string>
     <string name="ui_browse_offline_wait">Hors connexion · Patientez…</string>
     <string name="ui_browse_open_account_failed">Impossible d’ouvrir le compte. Vérifiez votre accès et reconnectez-vous.</string>
     <string name="ui_browse_other_files">Autres fichiers</string>
@@ -111,7 +107,6 @@
     <string name="ui_browse_saved_account_unavailable">Le compte enregistré n’est plus disponible.</string>
     <string name="ui_browse_saved_accounts">Comptes enregistrés</string>
     <string name="ui_browse_search_downloads">Rechercher dans les téléchargements</string>
-    <string name="ui_browse_search_music">Rechercher de la musique</string>
     <string name="ui_browse_search_title_artist">Titre, album ou artiste</string>
     <string name="ui_browse_secure_credential_missing">L’identifiant sécurisé de ce compte est manquant.</string>
     <string name="ui_browse_see_all">Tout voir</string>
@@ -137,7 +132,6 @@
     <string name="ui_browse_trust_and_connect">Faire confiance et se connecter</string>
     <string name="ui_browse_view_album">Voir l’album</string>
     <string name="ui_browse_view_downloads">Voir les téléchargements</string>
-    <string name="ui_browse_your_library">VOTRE BIBLIOTHÈQUE</string>
     <string name="ui_browse_your_mix">Votre mix</string>
     <string name="ui_browse_quality_unknown">Qualité inconnue</string>
 </resources>

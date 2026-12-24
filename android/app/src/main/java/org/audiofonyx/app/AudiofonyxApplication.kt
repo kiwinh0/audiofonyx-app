@@ -202,7 +202,7 @@ class AudiofonyxApplication : Application() {
         HomeBlock.read(preferences.getString(homeKey(account), null))
 
     internal fun saveHomeLayout(account: SavedAudioAccount, layout: List<HomeBlock>) {
-        preferences.edit().putString(homeKey(account), layout.joinToString(",") { it.name }).apply()
+        preferences.edit().putString(homeKey(account), HomeBlock.write(layout)).apply()
     }
 
     internal fun prefersAlbumList(account: SavedAudioAccount) =
@@ -905,6 +905,14 @@ class AudiofonyxApplication : Application() {
     }
 
     private val artworkCache by lazy { ArtworkCache(cacheDir.resolve("covers-v2")) }
+
+    /** A public picture of the catalogue. The request carries nothing of the account and follows no redirect. */
+    internal suspend fun catalogArtworkBytes(account: SavedAudioAccount, url: String): ByteArray? =
+        artworkCache.load(account, "Catalog:$url", state().offlineOnly, null, false) {
+            coverRequests.withPermit {
+                withContext(Dispatchers.IO) { NativeStreamRequest(url, emptyMap(), rejectRedirects = true).readBoundedArtwork() }
+            }
+        }
 
     private suspend fun fetchArtwork(account: SavedAudioAccount, kind: CarArtKind, id: String): ByteArray? {
         val catalog = audioFonyxCatalog(account)

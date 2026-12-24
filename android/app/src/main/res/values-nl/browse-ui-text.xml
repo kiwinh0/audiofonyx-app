@@ -21,7 +21,6 @@
     <string name="ui_browse_collapsed">Ingeklapt</string>
     <string name="ui_browse_complete_songs">Volledige nummers</string>
     <string name="ui_browse_connect_server_hint">Verbind een muziekserver om te beginnen.</string>
-    <string name="ui_browse_cover_background">Hoes als achtergrond</string>
     <string name="ui_browse_delete_file_failed">Kan het bestand niet verwijderen.</string>
     <string name="ui_browse_discard_download">Openstaande download verwijderen?</string>
     <string name="ui_browse_discard_track_partial">De voortgang van ‘%1$s’ gaat op dit apparaat verloren.</string>
@@ -41,12 +40,10 @@
     <string name="ui_browse_downloads_try_other">Probeer een andere naam of bekijk je downloads.</string>
     <string name="ui_browse_enter_name">Voer een naam in.</string>
     <string name="ui_browse_expanded">Uitgeklapt</string>
-    <string name="ui_browse_explore_albums">Door albums bladeren</string>
     <string name="ui_browse_explore_library">Door de bibliotheek bladeren</string>
     <string name="ui_browse_find_downloads_hint">Vind artiesten, albums en nummers in de downloads van dit account.</string>
     <string name="ui_browse_find_music">Vind je muziek</string>
     <string name="ui_browse_find_music_hint">Zoek in dit account op titel, album of artiest.</string>
-    <string name="ui_browse_for_you">VOOR JOU</string>
     <string name="ui_browse_forget_term">%1$s vergeten</string>
     <string name="ui_browse_history_cap">Deze server toont in de app alleen de laatste 100 keer dat je iets hebt afgespeeld.</string>
     <string name="ui_browse_history_empty">Geen luistergeschiedenis</string>
@@ -76,7 +73,6 @@
     <string name="ui_browse_no_visible_tracks">Deze bibliotheek heeft geen zichtbare nummers.</string>
     <string name="ui_browse_offline_items">Offline · %1$d</string>
     <string name="ui_browse_offline_reconnect">Offline · Opnieuw verbinden</string>
-    <string name="ui_browse_offline_upper">OFFLINE</string>
     <string name="ui_browse_offline_wait">Offline · Even geduld…</string>
     <string name="ui_browse_open_account_failed">Kan het account niet openen. Controleer je toegang en maak opnieuw verbinding.</string>
     <string name="ui_browse_other_files">Andere bestanden</string>
@@ -111,7 +107,6 @@
     <string name="ui_browse_saved_account_unavailable">Het opgeslagen account is niet meer beschikbaar.</string>
     <string name="ui_browse_saved_accounts">Opgeslagen accounts</string>
     <string name="ui_browse_search_downloads">Zoeken in downloads</string>
-    <string name="ui_browse_search_music">Muziek zoeken</string>
     <string name="ui_browse_search_title_artist">Titel, album of artiest</string>
     <string name="ui_browse_secure_credential_missing">De beveiligde inloggegevens van dit account ontbreken.</string>
     <string name="ui_browse_see_all">Alles bekijken</string>
@@ -137,7 +132,6 @@
     <string name="ui_browse_trust_and_connect">Vertrouwen en verbinden</string>
     <string name="ui_browse_view_album">Album bekijken</string>
     <string name="ui_browse_view_downloads">Downloads bekijken</string>
-    <string name="ui_browse_your_library">JE BIBLIOTHEEK</string>
     <string name="ui_browse_your_mix">Je mix</string>
     <string name="ui_browse_quality_unknown">Onbekende kwaliteit</string>
 </resources>

@@ -21,7 +21,6 @@
     <string name="ui_browse_collapsed">গোটানো</string>
     <string name="ui_browse_complete_songs">সম্পূর্ণ ট্র্যাক</string>
     <string name="ui_browse_connect_server_hint">শুরু করতে একটি মিউজিক সার্ভার কানেক্ট করুন।</string>
-    <string name="ui_browse_cover_background">কভার ব্যাকগ্রাউন্ড</string>
     <string name="ui_browse_delete_file_failed">ফাইলটি সরানো যায়নি।</string>
     <string name="ui_browse_discard_download">বাকি থাকা ডাউনলোড বাদ দেবেন?</string>
     <string name="ui_browse_discard_track_partial">এই ডিভাইসে “%1$s” যতটা ডাউনলোড হয়েছিল তা মুছে যাবে।</string>
@@ -41,12 +40,10 @@
     <string name="ui_browse_downloads_try_other">অন্য নাম দিয়ে দেখুন বা আপনার ডাউনলোড দেখুন।</string>
     <string name="ui_browse_enter_name">একটি নাম দিন।</string>
     <string name="ui_browse_expanded">খোলা</string>
-    <string name="ui_browse_explore_albums">অ্যালবাম দেখুন</string>
     <string name="ui_browse_explore_library">লাইব্রেরি দেখুন</string>
     <string name="ui_browse_find_downloads_hint">এই অ্যাকাউন্টের ডাউনলোডে শিল্পী, অ্যালবাম ও গান খুঁজুন।</string>
     <string name="ui_browse_find_music">আপনার গান খুঁজুন</string>
     <string name="ui_browse_find_music_hint">এই অ্যাকাউন্টে গান, অ্যালবাম বা শিল্পীর নাম দিয়ে খুঁজুন।</string>
-    <string name="ui_browse_for_you">আপনার জন্য</string>
     <string name="ui_browse_forget_term">তালিকা থেকে %1$s সরান</string>
     <string name="ui_browse_history_cap">এই সার্ভার অ্যাপে শুধু শেষ 100টি প্লে দেখায়।</string>
     <string name="ui_browse_history_empty">শোনার কোনো ইতিহাস নেই</string>
@@ -76,7 +73,6 @@
     <string name="ui_browse_no_visible_tracks">এই লাইব্রেরিতে দেখানোর মতো কোনো ট্র্যাক নেই।</string>
     <string name="ui_browse_offline_items">অফলাইন · %1$d</string>
     <string name="ui_browse_offline_reconnect">অফলাইন · আবার কানেক্ট করুন</string>
-    <string name="ui_browse_offline_upper">অফলাইন</string>
     <string name="ui_browse_offline_wait">অফলাইন · একটু অপেক্ষা করুন…</string>
     <string name="ui_browse_open_account_failed">অ্যাকাউন্টটি খোলা যায়নি। আপনার অ্যাক্সেস দেখে আবার কানেক্ট করুন।</string>
     <string name="ui_browse_other_files">অন্যান্য ফাইল</string>
@@ -111,7 +107,6 @@
     <string name="ui_browse_saved_account_unavailable">সেভ করা অ্যাকাউন্টটি আর নেই।</string>
     <string name="ui_browse_saved_accounts">সেভ করা অ্যাকাউন্ট</string>
     <string name="ui_browse_search_downloads">ডাউনলোডে খুঁজুন</string>
-    <string name="ui_browse_search_music">গান খুঁজুন</string>
     <string name="ui_browse_search_title_artist">গান, অ্যালবাম বা শিল্পী</string>
     <string name="ui_browse_secure_credential_missing">এই অ্যাকাউন্টের সুরক্ষিত ক্রেডেনশিয়াল পাওয়া যায়নি।</string>
     <string name="ui_browse_see_all">সব দেখুন</string>
@@ -137,7 +132,6 @@
     <string name="ui_browse_trust_and_connect">বিশ্বাস করে কানেক্ট করুন</string>
     <string name="ui_browse_view_album">অ্যালবাম দেখুন</string>
     <string name="ui_browse_view_downloads">ডাউনলোড দেখুন</string>
-    <string name="ui_browse_your_library">আপনার লাইব্রেরি</string>
     <string name="ui_browse_your_mix">আপনার মিক্স</string>
     <string name="ui_browse_quality_unknown">কোয়ালিটি অজানা</string>
 </resources>

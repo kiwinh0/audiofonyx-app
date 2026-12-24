@@ -5,9 +5,7 @@
     <string name="community_notifications">اعلان‌ها</string>
     <string name="community_artists">هنرمندان</string>
     <string name="community_back">بازگشت به خانه</string>
-    <string name="community_catalog_explain">در کاتالوگ بیرونی بگردید. این صفحه آهنگ پخش نمی‌کند.</string>
     <string name="community_catalog_search">جستجو در کاتالوگ بیرونی</string>
-    <string name="community_search_action">جستجو</string>
     <string name="community_back_trending">نمایش داغ‌ترین‌ها</string>
     <string name="community_trending">داغ‌ترین‌ها</string>
     <string name="community_results">نتایج %1$s</string>

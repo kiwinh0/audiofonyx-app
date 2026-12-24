@@ -21,7 +21,6 @@
     <string name="ui_browse_collapsed">Diciutkan</string>
     <string name="ui_browse_complete_songs">Lagu yang selesai diunduh</string>
     <string name="ui_browse_connect_server_hint">Hubungkan server musik untuk memulai.</string>
-    <string name="ui_browse_cover_background">Latar sampul</string>
     <string name="ui_browse_delete_file_failed">Tidak dapat menghapus file.</string>
     <string name="ui_browse_discard_download">Batalkan unduhan yang tertunda?</string>
     <string name="ui_browse_discard_track_partial">Progres unduhan “%1$s” akan hilang dari perangkat ini.</string>
@@ -41,12 +40,10 @@
     <string name="ui_browse_downloads_try_other">Coba nama lain atau periksa unduhan Anda.</string>
     <string name="ui_browse_enter_name">Masukkan nama.</string>
     <string name="ui_browse_expanded">Diperluas</string>
-    <string name="ui_browse_explore_albums">Jelajahi album</string>
     <string name="ui_browse_explore_library">Jelajahi pustaka</string>
     <string name="ui_browse_find_downloads_hint">Cari artis, album, dan lagu di unduhan akun ini.</string>
     <string name="ui_browse_find_music">Temukan musik Anda</string>
     <string name="ui_browse_find_music_hint">Cari di akun ini menurut judul, album, atau artis.</string>
-    <string name="ui_browse_for_you">UNTUK ANDA</string>
     <string name="ui_browse_forget_term">Lupakan %1$s</string>
     <string name="ui_browse_history_cap">Server ini hanya menampilkan 100 pemutaran terakhir di aplikasi.</string>
     <string name="ui_browse_history_empty">Tidak ada riwayat pemutaran</string>
@@ -76,7 +73,6 @@
     <string name="ui_browse_no_visible_tracks">Pustaka ini tidak memiliki lagu yang terlihat.</string>
     <string name="ui_browse_offline_items">Offline · %1$d item</string>
     <string name="ui_browse_offline_reconnect">Offline · Hubungkan lagi</string>
-    <string name="ui_browse_offline_upper">OFFLINE</string>
     <string name="ui_browse_offline_wait">Offline · Mohon tunggu…</string>
     <string name="ui_browse_open_account_failed">Tidak dapat membuka akun. Periksa akses Anda lalu hubungkan lagi.</string>
     <string name="ui_browse_other_files">File lainnya</string>
@@ -111,7 +107,6 @@
     <string name="ui_browse_saved_account_unavailable">Akun tersimpan sudah tidak tersedia.</string>
     <string name="ui_browse_saved_accounts">Akun tersimpan</string>
     <string name="ui_browse_search_downloads">Cari di unduhan</string>
-    <string name="ui_browse_search_music">Cari musik</string>
     <string name="ui_browse_search_title_artist">Judul, album, atau artis</string>
     <string name="ui_browse_secure_credential_missing">Kredensial aman untuk akun ini tidak ada.</string>
     <string name="ui_browse_see_all">Lihat semua</string>
@@ -137,7 +132,6 @@
     <string name="ui_browse_trust_and_connect">Percayai dan hubungkan</string>
     <string name="ui_browse_view_album">Lihat album</string>
     <string name="ui_browse_view_downloads">Lihat unduhan</string>
-    <string name="ui_browse_your_library">PUSTAKA ANDA</string>
     <string name="ui_browse_your_mix">Mix Anda</string>
     <string name="ui_browse_quality_unknown">Kualitas tidak diketahui</string>
 </resources>

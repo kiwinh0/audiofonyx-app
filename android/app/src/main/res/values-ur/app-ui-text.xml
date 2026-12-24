@@ -45,7 +45,6 @@
     <string name="ui_delete_playlist">پلے لسٹ حذف کریں</string>
     <string name="ui_delete_playlist_confirm">یہ پلے لسٹ حذف کریں؟</string>
     <string name="ui_delete_playlist_failed">پلے لسٹ حذف نہیں ہو سکی۔</string>
-    <string name="ui_destination">منزل</string>
     <string name="ui_disc_and_number">ڈسک %1$s · %2$s</string>
     <string name="ui_disc_number">ڈسک %1$d</string>
     <string name="ui_discography">ڈسکوگرافی</string>
@@ -93,13 +92,10 @@
     <string name="ui_history">ہسٹری</string>
     <string name="ui_home_customize">ہوم کو اپنی پسند کا بنائیں</string>
     <string name="ui_home_feature">نمایاں</string>
-    <string name="ui_home_links">شارٹ کٹس</string>
     <string name="ui_home_recent">حال ہی میں سنے گئے</string>
     <string name="ui_home_reset">ترتیب اور حصے ری سیٹ کریں</string>
     <string name="ui_jump_current_track">موجودہ گانے پر جائیں، نمبر %1$d</string>
-    <string name="ui_jump_disc">ڈسک %1$d پر جائیں، %2$s</string>
     <string name="ui_jump_next_track">اگلا گانا ڈھونڈیں · %1$d</string>
-    <string name="ui_library_section">لائبریری کا حصہ</string>
     <string name="ui_list_view">فہرست منظر</string>
     <string name="ui_listen">سنیں</string>
     <string name="ui_lyric_advance">%1$d ms پہلے کریں</string>
@@ -157,10 +153,8 @@
     <string name="ui_per_track">گانے کے لحاظ سے</string>
     <string name="ui_play">چلائیں</string>
     <string name="ui_play_again_queue">قطار دوبارہ چلائیں</string>
-    <string name="ui_play_album">البم چلائیں</string>
     <string name="ui_play_named">%1$s چلائیں</string>
     <string name="ui_play_next">اس کے بعد چلائیں</string>
-    <string name="ui_play_playlist">پلے لسٹ چلائیں</string>
     <string name="ui_playback">پلے بیک</string>
     <string name="ui_playback_position">پلے بیک کی پوزیشن</string>
     <string name="ui_playback_queue">پلے بیک قطار</string>

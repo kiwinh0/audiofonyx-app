@@ -5,9 +5,7 @@
     <string name="community_notifications">Powiadomienia</string>
     <string name="community_artists">Wykonawcy</string>
     <string name="community_back">Wróć na stronę główną</string>
-    <string name="community_catalog_explain">Przeglądaj zewnętrzny katalog. Na tym ekranie nie można odtwarzać utworów.</string>
     <string name="community_catalog_search">Szukaj w zewnętrznym katalogu</string>
-    <string name="community_search_action">Szukaj</string>
     <string name="community_back_trending">Pokaż popularne</string>
     <string name="community_trending">Na czasie</string>
     <string name="community_results">Wyniki dla „%1$s”</string>

@@ -5,9 +5,7 @@
     <string name="community_notifications">Notifikasi</string>
     <string name="community_artists">Artis</string>
     <string name="community_back">Kembali ke Beranda</string>
-    <string name="community_catalog_explain">Jelajahi katalog eksternal. Layar ini tidak memutar lagu.</string>
     <string name="community_catalog_search">Cari di katalog eksternal</string>
-    <string name="community_search_action">Cari</string>
     <string name="community_back_trending">Tampilkan yang tren</string>
     <string name="community_trending">Sedang tren</string>
     <string name="community_results">Hasil untuk %1$s</string>

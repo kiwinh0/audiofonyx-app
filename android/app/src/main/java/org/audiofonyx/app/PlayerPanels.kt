@@ -81,48 +81,40 @@ internal fun MiniPlayer(
     onPrevious: () -> Unit,
     onNext: () -> Unit,
 ) {
-    Surface(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
-        shape = MaterialTheme.shapes.extraLarge,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-        shadowElevation = 4.dp,
-    ) {
-        Column(Modifier.background(Brush.horizontalGradient(listOf(
-            LocalCoverTint.current.copy(alpha = .23f), Color.Transparent)))) {
-            BoxWithConstraints(Modifier.fillMaxWidth()) {
-                val expanded = maxWidth >= 400.dp
-                Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Row(Modifier.weight(1f).clickable(onClickLabel = uiText(R.string.ui_open_player), onClick = onOpen),
-                        verticalAlignment = Alignment.CenterVertically) {
-                        Crossfade(picture, modifier = Modifier.size(52.dp).clip(MaterialTheme.shapes.medium),
-                            animationSpec = motion(280), label = uiText(R.string.ui_thumbnail)) { image ->
-                            if (image != null) Image(image, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-                            else Box(Modifier.fillMaxSize().background(Ink), contentAlignment = Alignment.Center) {
-                                Image(painterResource(R.drawable.audiofonyx_wave), null, Modifier.fillMaxSize())
-                            }
-                        }
-                        Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
-                            Text(state.title, Modifier.scrollingTitle(), maxLines = 1, overflow = TextOverflow.Ellipsis,
-                                style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                            Text(state.artist, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Column {
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val expanded = maxWidth >= 400.dp
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.weight(1f).clip(MaterialTheme.shapes.medium)
+                    .clickable(onClickLabel = uiText(R.string.ui_open_player), onClick = onOpen),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    Crossfade(picture, modifier = Modifier.size(48.dp).clip(ButtonShape),
+                        animationSpec = motion(280), label = uiText(R.string.ui_thumbnail)) { image ->
+                        if (image != null) Image(image, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                        else Box(Modifier.fillMaxSize().background(Ink), contentAlignment = Alignment.Center) {
+                            Image(painterResource(R.drawable.audiofonyx_wave), null, Modifier.fillMaxSize())
                         }
                     }
-                    if (expanded) PlayerAction(R.drawable.ic_previous, uiText(R.string.ui_previous),
-                        state.connected && state.hasPrevious, onClick = onPrevious)
-                    PlayControl(state, compact = true, onClick = onPlayPause)
-                    PlayerAction(R.drawable.ic_next, uiText(R.string.ui_next), state.connected && state.hasNext, onClick = onNext)
+                    Column(Modifier.weight(1f).padding(horizontal = 11.dp)) {
+                        Text(state.title, Modifier.scrollingTitle(), maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                        Text(state.artist, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                 }
-            }
-            if (state.durationMs > 0) {
-                LinearProgressIndicator(
-                    progress = { (state.positionMs.toFloat() / state.durationMs).coerceIn(0f, 1f) },
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 5.dp).height(3.dp),
-                    trackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = .12f),
-                    drawStopIndicator = {},
-                )
+                if (expanded) PlayerAction(R.drawable.ic_previous, uiText(R.string.ui_previous),
+                    state.connected && state.hasPrevious, onClick = onPrevious)
+                PlayControl(state, compact = true, onClick = onPlayPause)
+                PlayerAction(R.drawable.ic_next, uiText(R.string.ui_next), state.connected && state.hasNext, onClick = onNext)
             }
         }
+        // The line between the player and the sections is also the position in the track.
+        LinearProgressIndicator(
+            progress = { if (state.durationMs > 0) (state.positionMs.toFloat() / state.durationMs).coerceIn(0f, 1f) else 0f },
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 6.dp).padding(top = 8.dp).height(3.dp),
+            trackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = .12f),
+            drawStopIndicator = {},
+        )
     }
 }
 

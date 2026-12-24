@@ -5,9 +5,7 @@
     <string name="community_notifications">Ειδοποιήσεις</string>
     <string name="community_artists">Καλλιτέχνες</string>
     <string name="community_back">Πίσω στην αρχική</string>
-    <string name="community_catalog_explain">Εξερευνήστε τον εξωτερικό κατάλογο. Αυτή η οθόνη δεν παίζει κομμάτια.</string>
     <string name="community_catalog_search">Αναζήτηση στον εξωτερικό κατάλογο</string>
-    <string name="community_search_action">Αναζήτηση</string>
     <string name="community_back_trending">Προβολή τάσεων</string>
     <string name="community_trending">Τάσεις</string>
     <string name="community_results">Αποτελέσματα για: %1$s</string>

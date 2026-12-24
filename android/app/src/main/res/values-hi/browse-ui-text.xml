@@ -21,7 +21,6 @@
     <string name="ui_browse_collapsed">बंद है</string>
     <string name="ui_browse_complete_songs">पूरे ट्रैक</string>
     <string name="ui_browse_connect_server_hint">शुरू करने के लिए म्यूज़िक सर्वर कनेक्ट करें।</string>
-    <string name="ui_browse_cover_background">कवर बैकग्राउंड</string>
     <string name="ui_browse_delete_file_failed">फ़ाइल हटाई नहीं जा सकी।</string>
     <string name="ui_browse_discard_download">बाकी डाउनलोड छोड़ दें?</string>
     <string name="ui_browse_discard_track_partial">इस डिवाइस पर “%1$s” का अब तक का डाउनलोड मिट जाएगा।</string>
@@ -41,12 +40,10 @@
     <string name="ui_browse_downloads_try_other">कोई और नाम आज़माएँ या अपने डाउनलोड देखें।</string>
     <string name="ui_browse_enter_name">नाम डालें।</string>
     <string name="ui_browse_expanded">खुला है</string>
-    <string name="ui_browse_explore_albums">एल्बम देखें</string>
     <string name="ui_browse_explore_library">लाइब्रेरी देखें</string>
     <string name="ui_browse_find_downloads_hint">इस अकाउंट के डाउनलोड में कलाकार, एल्बम और गाने खोजें।</string>
     <string name="ui_browse_find_music">अपना संगीत खोजें</string>
     <string name="ui_browse_find_music_hint">इस अकाउंट में गाने, एल्बम या कलाकार के नाम से खोजें।</string>
-    <string name="ui_browse_for_you">आपके लिए</string>
     <string name="ui_browse_forget_term">%1$s को सूची से हटाएँ</string>
     <string name="ui_browse_history_cap">यह सर्वर ऐप में सिर्फ़ पिछले 100 प्ले दिखाता है।</string>
     <string name="ui_browse_history_empty">सुनने का कोई इतिहास नहीं</string>
@@ -76,7 +73,6 @@
     <string name="ui_browse_no_visible_tracks">इस लाइब्रेरी में दिखाने लायक कोई ट्रैक नहीं है।</string>
     <string name="ui_browse_offline_items">ऑफ़लाइन · %1$d</string>
     <string name="ui_browse_offline_reconnect">ऑफ़लाइन · फिर कनेक्ट करें</string>
-    <string name="ui_browse_offline_upper">ऑफ़लाइन</string>
     <string name="ui_browse_offline_wait">ऑफ़लाइन · थोड़ा रुकें…</string>
     <string name="ui_browse_open_account_failed">अकाउंट नहीं खुल सका। अपना एक्सेस जाँचें और फिर कनेक्ट करें।</string>
     <string name="ui_browse_other_files">दूसरी फ़ाइलें</string>
@@ -111,7 +107,6 @@
     <string name="ui_browse_saved_account_unavailable">सेव किया गया अकाउंट अब उपलब्ध नहीं है।</string>
     <string name="ui_browse_saved_accounts">सेव किए गए अकाउंट</string>
     <string name="ui_browse_search_downloads">डाउनलोड में खोजें</string>
-    <string name="ui_browse_search_music">संगीत खोजें</string>
     <string name="ui_browse_search_title_artist">गाना, एल्बम या कलाकार</string>
     <string name="ui_browse_secure_credential_missing">इस अकाउंट का सुरक्षित क्रेडेंशियल नहीं मिला।</string>
     <string name="ui_browse_see_all">सब देखें</string>
@@ -137,7 +132,6 @@
     <string name="ui_browse_trust_and_connect">भरोसा करके कनेक्ट करें</string>
     <string name="ui_browse_view_album">एल्बम देखें</string>
     <string name="ui_browse_view_downloads">डाउनलोड देखें</string>
-    <string name="ui_browse_your_library">आपकी लाइब्रेरी</string>
     <string name="ui_browse_your_mix">आपका मिक्स</string>
     <string name="ui_browse_quality_unknown">क्वालिटी पता नहीं</string>
 </resources>

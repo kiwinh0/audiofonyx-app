@@ -20,7 +20,6 @@
     <string name="browse_detail_error">Konten ini tidak dapat dimuat.</string>
     <string name="browse_retry">Coba lagi</string>
     <string name="browse_detail_loading">Memuat detail…</string>
-    <string name="browse_track_count">Lagu: %1$d</string>
     <string name="browse_compilation">Kompilasi</string>
     <string name="browse_play_album">Putar album</string>
     <string name="browse_back_albums">Kembali ke daftar album</string>
@@ -41,14 +40,9 @@
     <string name="browse_back_artist">Kembali ke artis</string>
     <string name="browse_back_named">Kembali ke %1$s</string>
     <string name="browse_back_artists">Kembali ke daftar artis</string>
-    <string name="browse_artist_category">ARTIS</string>
     <string name="browse_songs">Lagu</string>
     <string name="browse_no_artist_albums">Tidak ada album artis ini di pustaka.</string>
     <string name="browse_no_artist_songs">Tidak ada lagu artis ini di pustaka.</string>
-    <string name="browse_open_artist">Buka detail artis</string>
-    <plurals name="browse_loaded_albums">
-        <item quantity="other">%1$d album dimuat</item>
-    </plurals>
     <plurals name="browse_album_count">
         <item quantity="other">%1$d album</item>
     </plurals>
@@ -58,4 +52,16 @@
     <plurals name="browse_item_count">
         <item quantity="other">%1$d item</item>
     </plurals>
+    <string name="browse_apply">Terapkan</string>
+    <string name="browse_filter_sort">Filter dan urutkan</string>
+    <string name="browse_list_options">Opsi playlist</string>
+    <string name="browse_shuffle">Acak</string>
+    <string name="home_arrivals">Baru tiba</string>
+    <string name="home_hours">%1$d j</string>
+    <string name="home_minutes">%1$d mnt</string>
+    <string name="home_stopped_at">Terakhir di “%1$s”</string>
+    <string name="home_time">Berapa lama waktumu?</string>
+    <string name="home_time_empty">Belum ada lagu yang pas dengan waktu ini.</string>
+    <string name="podcast_new_episodes">Episode baru</string>
+    <string name="podcast_shows">Acara</string>
 </resources>

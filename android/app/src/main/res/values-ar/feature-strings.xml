@@ -20,7 +20,6 @@
     <string name="browse_detail_error">تعذّر تحميل هذا المحتوى.</string>
     <string name="browse_retry">حاول مرة أخرى</string>
     <string name="browse_detail_loading">جارٍ تحميل التفاصيل…</string>
-    <string name="browse_track_count">الأغاني: %1$d</string>
     <string name="browse_compilation">ألبوم تجميعي</string>
     <string name="browse_play_album">تشغيل الألبوم</string>
     <string name="browse_back_albums">العودة إلى الألبومات</string>
@@ -41,19 +40,9 @@
     <string name="browse_back_artist">العودة إلى الفنان</string>
     <string name="browse_back_named">العودة إلى %1$s</string>
     <string name="browse_back_artists">العودة إلى الفنانين</string>
-    <string name="browse_artist_category">فنان</string>
     <string name="browse_songs">الأغاني</string>
     <string name="browse_no_artist_albums">لا توجد ألبومات لهذا الفنان في المكتبة.</string>
     <string name="browse_no_artist_songs">لا توجد أغانٍ لهذا الفنان في المكتبة.</string>
-    <string name="browse_open_artist">فتح صفحة الفنان</string>
-    <plurals name="browse_loaded_albums">
-        <item quantity="zero">تم تحميل %1$d ألبومًا</item>
-        <item quantity="one">تم تحميل %1$d ألبوم</item>
-        <item quantity="two">تم تحميل ألبومين (%1$d)</item>
-        <item quantity="few">تم تحميل %1$d ألبومات</item>
-        <item quantity="many">تم تحميل %1$d ألبومًا</item>
-        <item quantity="other">تم تحميل %1$d ألبومًا</item>
-    </plurals>
     <plurals name="browse_album_count">
         <item quantity="zero">%1$d ألبومًا</item>
         <item quantity="one">%1$d ألبوم</item>
@@ -78,4 +67,16 @@
         <item quantity="many">%1$d عنصرًا</item>
         <item quantity="other">%1$d عنصرًا</item>
     </plurals>
+    <string name="browse_apply">تطبيق</string>
+    <string name="browse_filter_sort">تصفية وترتيب</string>
+    <string name="browse_list_options">خيارات قائمة التشغيل</string>
+    <string name="browse_shuffle">عشوائي</string>
+    <string name="home_arrivals">وصل حديثًا</string>
+    <string name="home_hours">%1$d س</string>
+    <string name="home_minutes">%1$d د</string>
+    <string name="home_stopped_at">توقفت عند «%1$s»</string>
+    <string name="home_time">كم لديك من الوقت؟</string>
+    <string name="home_time_empty">لا توجد أغانٍ تناسب هذه المدة بعد.</string>
+    <string name="podcast_new_episodes">حلقات جديدة</string>
+    <string name="podcast_shows">البرامج</string>
 </resources>

@@ -1,5 +1,7 @@
 package org.audiofonyx.app
 
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.width
 import android.util.LruCache
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.compositionLocalOf
@@ -42,7 +44,7 @@ internal fun TrackThumbnail(app: AudiofonyxApplication, account: SavedAudioAccou
     val cache = LocalTrackCovers.current ?: return
     val album = app.artworkAlbumId(track)
     AlbumCover(app, account, album ?: track.id.takeIf { track.hasCover }, cache,
-        Modifier.size(48.dp).clip(MaterialTheme.shapes.medium),
+        Modifier.size(50.dp).clip(RoundedCornerShape(13.dp)),
         if (album == null) CarArtKind.Track else CarArtKind.Album, maxPixels = 160)
 }
 
@@ -62,6 +64,7 @@ internal fun TrackActions(
     onQueue: (FfiTrack, Boolean) -> Unit,
     albumOrder: Boolean = false,
     playlistPosition: Int? = null,
+    albumArtist: String? = null,
 ) {
     var choosePlaylist by remember(track.serverId, track.accountId, track.id) { mutableStateOf(false) }
     var menuOpen by remember(track.serverId, track.accountId, track.id) { mutableStateOf(false) }
@@ -76,14 +79,16 @@ internal fun TrackActions(
         active ?: if (localFile) DownloadStatus.Complete else null
     } else null
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        if (local != null) Box(Modifier.clickable(onClickLabel = uiText(R.string.ui_play_named, track.title)) { onPlay(track) }) {
+        if (albumOrder) Text(track.trackNumber?.takeIf { it > 0u }?.toString().orEmpty(), Modifier.width(30.dp),
+            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        else if (local != null) Box(Modifier.clickable(onClickLabel = uiText(R.string.ui_play_named, track.title)) { onPlay(track) }) {
             TrackThumbnail(local.first, local.second, track)
         }
         Column(Modifier.weight(1f).clickable(onClickLabel = uiText(R.string.ui_play)) { onPlay(track) }
-            .padding(horizontal = 12.dp, vertical = 12.dp)) {
-            Text(track.title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            val position = if (albumOrder) track.albumPosition() else playlistPosition?.let { uiText(R.string.ui_track_number, it) }
-            val details = listOfNotNull(position, track.artist, track.album).joinToString(" · ")
+            .padding(horizontal = if (albumOrder) 0.dp else 12.dp, vertical = 11.dp)) {
+            Text(track.title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            val position = if (albumOrder) track.discNumber?.takeIf { it > 1u }?.let { uiText(R.string.ui_disc_number, it) } else playlistPosition?.let { uiText(R.string.ui_track_number, it) }
+            val details = listOfNotNull(position, track.artist.takeUnless { albumArtist != null && it == albumArtist }, track.album.takeUnless { albumOrder }).joinToString(" · ")
             if (details.isNotBlank()) Text(details, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
             when (download) {
                 DownloadStatus.Queued -> Text(uiText(R.string.ui_download_queued))
@@ -95,6 +100,10 @@ internal fun TrackActions(
                 is DownloadStatus.Failed -> Text(downloadFailureText(download.reason, R.string.ui_download_failed), color = MaterialTheme.colorScheme.error)
                 null -> Unit
             }
+        }
+        if (albumOrder) track.playableSeconds()?.let {
+            Text(playbackTime((it * 1000).toLong()), Modifier.padding(start = 8.dp), style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         if (canEditQueue || local != null) {
             Box {

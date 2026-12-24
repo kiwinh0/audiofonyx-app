@@ -21,7 +21,6 @@
     <string name="ui_browse_collapsed">Zwinięte</string>
     <string name="ui_browse_complete_songs">Kompletne utwory</string>
     <string name="ui_browse_connect_server_hint">Na początek połącz serwer z muzyką.</string>
-    <string name="ui_browse_cover_background">Tło okładki</string>
     <string name="ui_browse_delete_file_failed">Nie udało się usunąć pliku.</string>
     <string name="ui_browse_discard_download">Porzucić oczekujące pobieranie?</string>
     <string name="ui_browse_discard_track_partial">Postęp pobierania „%1$s” na tym urządzeniu przepadnie.</string>
@@ -41,12 +40,10 @@
     <string name="ui_browse_downloads_try_other">Spróbuj innej nazwy lub sprawdź pobrane.</string>
     <string name="ui_browse_enter_name">Wpisz nazwę.</string>
     <string name="ui_browse_expanded">Rozwinięte</string>
-    <string name="ui_browse_explore_albums">Przeglądaj albumy</string>
     <string name="ui_browse_explore_library">Przeglądaj bibliotekę</string>
     <string name="ui_browse_find_downloads_hint">Szukaj wykonawców, albumów i utworów wśród pobranych na tym koncie.</string>
     <string name="ui_browse_find_music">Znajdź swoją muzykę</string>
     <string name="ui_browse_find_music_hint">Szukaj na tym koncie według tytułu, albumu lub wykonawcy.</string>
-    <string name="ui_browse_for_you">DLA CIEBIE</string>
     <string name="ui_browse_forget_term">Zapomnij „%1$s”</string>
     <string name="ui_browse_history_cap">Ten serwer pokazuje w aplikacji tylko 100 ostatnich odtworzeń.</string>
     <string name="ui_browse_history_empty">Historia jest pusta</string>
@@ -76,7 +73,6 @@
     <string name="ui_browse_no_visible_tracks">W tej bibliotece nie ma widocznych utworów.</string>
     <string name="ui_browse_offline_items">Offline: %1$d</string>
     <string name="ui_browse_offline_reconnect">Offline · Połącz ponownie</string>
-    <string name="ui_browse_offline_upper">OFFLINE</string>
     <string name="ui_browse_offline_wait">Offline · Poczekaj chwilę…</string>
     <string name="ui_browse_open_account_failed">Nie udało się otworzyć konta. Sprawdź dostęp i połącz się ponownie.</string>
     <string name="ui_browse_other_files">Inne pliki</string>
@@ -111,7 +107,6 @@
     <string name="ui_browse_saved_account_unavailable">Zapisane konto nie jest już dostępne.</string>
     <string name="ui_browse_saved_accounts">Zapisane konta</string>
     <string name="ui_browse_search_downloads">Szukaj w pobranych</string>
-    <string name="ui_browse_search_music">Szukaj muzyki</string>
     <string name="ui_browse_search_title_artist">Tytuł, album lub wykonawca</string>
     <string name="ui_browse_secure_credential_missing">Brakuje bezpiecznych danych dostępu do tego konta.</string>
     <string name="ui_browse_see_all">Pokaż wszystko</string>
@@ -137,7 +132,6 @@
     <string name="ui_browse_trust_and_connect">Zaufaj i połącz</string>
     <string name="ui_browse_view_album">Zobacz album</string>
     <string name="ui_browse_view_downloads">Zobacz pobrane</string>
-    <string name="ui_browse_your_library">TWOJA BIBLIOTEKA</string>
     <string name="ui_browse_your_mix">Twój miks</string>
     <string name="ui_browse_quality_unknown">Nieznana jakość</string>
 </resources>

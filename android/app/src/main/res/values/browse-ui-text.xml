@@ -20,7 +20,6 @@
     <string name="ui_browse_collapsed">Collapsed</string>
     <string name="ui_browse_complete_songs">Complete tracks</string>
     <string name="ui_browse_connect_server_hint">Connect a music server to get started.</string>
-    <string name="ui_browse_cover_background">Artwork background</string>
     <string name="ui_browse_delete_file_failed">Could not remove the file.</string>
     <string name="ui_browse_discard_download">Discard pending download?</string>
     <string name="ui_browse_discard_track_partial">Download progress for “%1$s” will be lost on this device.</string>
@@ -40,12 +39,10 @@
     <string name="ui_browse_downloads_try_other">Try another name or check your downloads.</string>
     <string name="ui_browse_enter_name">Enter a name.</string>
     <string name="ui_browse_expanded">Expanded</string>
-    <string name="ui_browse_explore_albums">Browse albums</string>
     <string name="ui_browse_explore_library">Browse the library</string>
     <string name="ui_browse_find_downloads_hint">Find artists, albums and songs among this account\'s downloads.</string>
     <string name="ui_browse_find_music">Find your music</string>
     <string name="ui_browse_find_music_hint">Search this account by title, album or artist.</string>
-    <string name="ui_browse_for_you">FOR YOU</string>
     <string name="ui_browse_forget_term">Forget %1$s</string>
     <string name="ui_browse_history_cap">This server only shows the last 100 plays in the app.</string>
     <string name="ui_browse_history_empty">No listening history</string>
@@ -75,7 +72,6 @@
     <string name="ui_browse_no_visible_tracks">This library has no visible tracks.</string>
     <string name="ui_browse_offline_items">Offline · %1$d</string>
     <string name="ui_browse_offline_reconnect">Offline · Reconnect</string>
-    <string name="ui_browse_offline_upper">OFFLINE</string>
     <string name="ui_browse_offline_wait">Offline · Please wait…</string>
     <string name="ui_browse_open_account_failed">Could not open the account. Check your access and reconnect.</string>
     <string name="ui_browse_other_files">Other files</string>
@@ -110,7 +106,6 @@
     <string name="ui_browse_saved_account_unavailable">The saved account is no longer available.</string>
     <string name="ui_browse_saved_accounts">Saved accounts</string>
     <string name="ui_browse_search_downloads">Search downloads</string>
-    <string name="ui_browse_search_music">Search music</string>
     <string name="ui_browse_search_title_artist">Title, album or artist</string>
     <string name="ui_browse_secure_credential_missing">The secure credential for this account is missing.</string>
     <string name="ui_browse_see_all">See all</string>
@@ -136,7 +131,6 @@
     <string name="ui_browse_trust_and_connect">Trust and connect</string>
     <string name="ui_browse_view_album">View album</string>
     <string name="ui_browse_view_downloads">View downloads</string>
-    <string name="ui_browse_your_library">YOUR LIBRARY</string>
     <string name="ui_browse_your_mix">Your mix</string>
     <string name="ui_browse_quality_unknown">Unknown quality</string>
 </resources>

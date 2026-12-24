@@ -20,7 +20,6 @@
     <string name="browse_detail_error">Nie udało się wczytać tej zawartości.</string>
     <string name="browse_retry">Spróbuj ponownie</string>
     <string name="browse_detail_loading">Wczytywanie szczegółów…</string>
-    <string name="browse_track_count">Utwory: %1$d</string>
     <string name="browse_compilation">Składanka</string>
     <string name="browse_play_album">Odtwórz album</string>
     <string name="browse_back_albums">Wróć do albumów</string>
@@ -41,17 +40,9 @@
     <string name="browse_back_artist">Wróć do wykonawcy</string>
     <string name="browse_back_named">Wstecz: %1$s</string>
     <string name="browse_back_artists">Wróć do wykonawców</string>
-    <string name="browse_artist_category">WYKONAWCA</string>
     <string name="browse_songs">Utwory</string>
     <string name="browse_no_artist_albums">W bibliotece nie ma albumów tego wykonawcy.</string>
     <string name="browse_no_artist_songs">W bibliotece nie ma utworów tego wykonawcy.</string>
-    <string name="browse_open_artist">Otwórz stronę wykonawcy</string>
-    <plurals name="browse_loaded_albums">
-        <item quantity="one">Wczytano %1$d album</item>
-        <item quantity="few">Wczytano %1$d albumy</item>
-        <item quantity="many">Wczytano %1$d albumów</item>
-        <item quantity="other">Wczytano %1$d albumów</item>
-    </plurals>
     <plurals name="browse_album_count">
         <item quantity="one">%1$d album</item>
         <item quantity="few">%1$d albumy</item>
@@ -70,4 +61,16 @@
         <item quantity="many">%1$d elementów</item>
         <item quantity="other">%1$d elementów</item>
     </plurals>
+    <string name="browse_apply">Zastosuj</string>
+    <string name="browse_filter_sort">Filtruj i sortuj</string>
+    <string name="browse_list_options">Opcje playlisty</string>
+    <string name="browse_shuffle">Losowo</string>
+    <string name="home_arrivals">Nowo dodane</string>
+    <string name="home_hours">%1$d godz.</string>
+    <string name="home_minutes">%1$d min</string>
+    <string name="home_stopped_at">Ostatnio: „%1$s”</string>
+    <string name="home_time">Ile masz czasu?</string>
+    <string name="home_time_empty">Nie ma jeszcze utworów, które zmieszczą się w tym czasie.</string>
+    <string name="podcast_new_episodes">Nowe odcinki</string>
+    <string name="podcast_shows">Programy</string>
 </resources>

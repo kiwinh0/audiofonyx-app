@@ -20,7 +20,6 @@
     <string name="browse_detail_error">این محتوا بارگذاری نشد.</string>
     <string name="browse_retry">تلاش دوباره</string>
     <string name="browse_detail_loading">در حال بارگذاری جزئیات…</string>
-    <string name="browse_track_count">آهنگ‌ها: %1$d</string>
     <string name="browse_compilation">گلچین</string>
     <string name="browse_play_album">پخش آلبوم</string>
     <string name="browse_back_albums">بازگشت به آلبوم‌ها</string>
@@ -41,15 +40,9 @@
     <string name="browse_back_artist">بازگشت به هنرمند</string>
     <string name="browse_back_named">بازگشت به %1$s</string>
     <string name="browse_back_artists">بازگشت به هنرمندان</string>
-    <string name="browse_artist_category">هنرمند</string>
     <string name="browse_songs">آهنگ‌ها</string>
     <string name="browse_no_artist_albums">آلبومی از این هنرمند در کتابخانه نیست.</string>
     <string name="browse_no_artist_songs">آهنگی از این هنرمند در کتابخانه نیست.</string>
-    <string name="browse_open_artist">باز کردن صفحهٔ هنرمند</string>
-    <plurals name="browse_loaded_albums">
-        <item quantity="one">%1$d آلبوم بارگذاری شد</item>
-        <item quantity="other">%1$d آلبوم بارگذاری شد</item>
-    </plurals>
     <plurals name="browse_album_count">
         <item quantity="one">%1$d آلبوم</item>
         <item quantity="other">%1$d آلبوم</item>
@@ -62,4 +55,16 @@
         <item quantity="one">%1$d مورد</item>
         <item quantity="other">%1$d مورد</item>
     </plurals>
+    <string name="browse_apply">اعمال</string>
+    <string name="browse_filter_sort">فیلتر و مرتب‌سازی</string>
+    <string name="browse_list_options">گزینه‌های فهرست پخش</string>
+    <string name="browse_shuffle">تصادفی</string>
+    <string name="home_arrivals">تازه‌رسیده</string>
+    <string name="home_hours">%1$d ساعت</string>
+    <string name="home_minutes">%1$d دقیقه</string>
+    <string name="home_stopped_at">در «%1$s» متوقف شدید</string>
+    <string name="home_time">چقدر وقت دارید؟</string>
+    <string name="home_time_empty">هنوز آهنگی که در این زمان جا شود وجود ندارد.</string>
+    <string name="podcast_new_episodes">قسمت‌های جدید</string>
+    <string name="podcast_shows">برنامه‌ها</string>
 </resources>

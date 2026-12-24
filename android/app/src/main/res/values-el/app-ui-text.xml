@@ -45,7 +45,6 @@
     <string name="ui_delete_playlist">Διαγραφή playlist</string>
     <string name="ui_delete_playlist_confirm">Διαγραφή αυτής της playlist;</string>
     <string name="ui_delete_playlist_failed">Η playlist δεν διαγράφηκε.</string>
-    <string name="ui_destination">Προορισμός</string>
     <string name="ui_disc_and_number">Δίσκος %1$s · %2$s</string>
     <string name="ui_disc_number">Δίσκος %1$d</string>
     <string name="ui_discography">Δισκογραφία</string>
@@ -93,13 +92,10 @@
     <string name="ui_history">Ιστορικό</string>
     <string name="ui_home_customize">Προσαρμογή αρχικής</string>
     <string name="ui_home_feature">Προτεινόμενα</string>
-    <string name="ui_home_links">Συντομεύσεις</string>
     <string name="ui_home_recent">Έπαιξαν πρόσφατα</string>
     <string name="ui_home_reset">Επαναφορά σειράς και ενοτήτων</string>
     <string name="ui_jump_current_track">Μετάβαση στο τρέχον κομμάτι, θέση %1$d</string>
-    <string name="ui_jump_disc">Μετάβαση στον δίσκο %1$d, %2$s</string>
     <string name="ui_jump_next_track">Εύρεση επόμενου κομματιού · %1$d</string>
-    <string name="ui_library_section">Ενότητα βιβλιοθήκης</string>
     <string name="ui_list_view">Προβολή λίστας</string>
     <string name="ui_listen">Ακρόαση</string>
     <string name="ui_lyric_advance">Νωρίτερα κατά %1$d ms</string>
@@ -157,10 +153,8 @@
     <string name="ui_per_track">Ανά κομμάτι</string>
     <string name="ui_play">Αναπαραγωγή</string>
     <string name="ui_play_again_queue">Αναπαραγωγή της ουράς ξανά</string>
-    <string name="ui_play_album">Αναπαραγωγή άλμπουμ</string>
     <string name="ui_play_named">Αναπαραγωγή: %1$s</string>
     <string name="ui_play_next">Αναπαραγωγή στη συνέχεια</string>
-    <string name="ui_play_playlist">Αναπαραγωγή playlist</string>
     <string name="ui_playback">Αναπαραγωγή</string>
     <string name="ui_playback_position">Θέση αναπαραγωγής</string>
     <string name="ui_playback_queue">Ουρά αναπαραγωγής</string>

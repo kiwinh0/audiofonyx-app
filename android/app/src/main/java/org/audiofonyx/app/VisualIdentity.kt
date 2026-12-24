@@ -1,5 +1,6 @@
 package org.audiofonyx.app
 
+import androidx.compose.ui.graphics.compositeOver
 import android.graphics.Bitmap
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
@@ -33,7 +34,7 @@ internal val Mint = Color(0xFF95F4D6)
 internal val LocalCoverTint = compositionLocalOf { Color(0xFF40C8A9) }
 
 // Only sample the small software bitmap already decoded by rememberArtwork.
-private fun coverTint(image: ImageBitmap): Color? {
+internal fun coverTint(image: ImageBitmap): Color? {
     val source = image.asAndroidBitmap()
     val small = Bitmap.createScaledBitmap(source, 12, 12, true)
     val pixels = IntArray(144)
@@ -68,10 +69,17 @@ internal fun ListeningAtmosphere(picture: ImageBitmap?, content: @Composable () 
     CompositionLocalProvider(LocalCoverTint provides animated, content = content)
 }
 
+/** The colour at the top of the page, solid, for a header that content slides under. */
+@Composable
+internal fun headerWash(): Color {
+    val surface = androidx.compose.material3.MaterialTheme.colorScheme.surface
+    return LocalCoverTint.current.copy(alpha = if (surface.luminance() < .5f) .36f else .24f).compositeOver(surface)
+}
+
 @Composable
 internal fun Modifier.libraryLight(): Modifier {
     val tint = LocalCoverTint.current
-    val strength = if (androidx.compose.material3.MaterialTheme.colorScheme.surface.luminance() < .5f) .28f else .2f
+    val strength = if (androidx.compose.material3.MaterialTheme.colorScheme.surface.luminance() < .5f) .4f else .26f
     return drawWithCache {
         // The colour of the record that is playing falls from the top, as in the player.
         val wash = Brush.verticalGradient(

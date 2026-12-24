@@ -1,5 +1,6 @@
 package org.audiofonyx.app
 
+import androidx.compose.foundation.clickable
 import android.util.LruCache
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
@@ -8,7 +9,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.ui.draw.clip
@@ -18,16 +18,11 @@ import org.audiofonyx.app.playback.CarArtKind
 import org.audiofonyx.core.FfiMusicCollection
 import org.audiofonyx.core.FfiMusicEntry
 import org.audiofonyx.core.FfiTrack
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
@@ -47,40 +42,13 @@ internal class SearchSession {
 @Composable
 private fun SearchField(session: SearchSession, busy: Boolean, offline: Boolean) {
     val focus = LocalFocusManager.current
-    val enabled = !busy && session.query.isNotBlank()
     fun runSearch(term: String) {
         if (busy || term.isBlank()) return
         focus.clearFocus()
         session.submit(term)
     }
-    val colors = MaterialTheme.colorScheme
-    TextField(
-        value = session.query,
-        onValueChange = { if (it.length <= 512) session.query = it },
-        modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.extraLarge,
-        colors = TextFieldDefaults.colors(
-            focusedContainerColor = colors.surfaceContainerHigh,
-            unfocusedContainerColor = colors.surfaceContainer,
-            focusedIndicatorColor = androidx.compose.ui.graphics.Color.Transparent,
-            unfocusedIndicatorColor = androidx.compose.ui.graphics.Color.Transparent,
-        ),
-        singleLine = true,
-        placeholder = { Text(if (offline) uiText(R.string.ui_browse_search_downloads) else uiText(R.string.ui_browse_search_title_artist), maxLines = 1, overflow = TextOverflow.Ellipsis) },
-        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-        keyboardActions = KeyboardActions(onSearch = { runSearch(session.query) }),
-        trailingIcon = {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                if (session.query.isNotEmpty()) PlayerAction(R.drawable.ic_clear, uiText(R.string.ui_clear_search)) {
-                    session.query = ""
-                    session.submitted = null
-                }
-                FilledIconButton(enabled = enabled, onClick = { runSearch(session.query) }) {
-                    Icon(painterResource(R.drawable.ic_search), uiText(R.string.ui_browse_search_music))
-                }
-            }
-        },
-    )
+    FindField(session.query, uiText(if (offline) R.string.ui_browse_search_downloads else R.string.ui_browse_search_title_artist),
+        { if (it.length <= 512) session.query = it; if (it.isEmpty()) session.submitted = null }) { runSearch(session.query) }
     if (busy || session.query.isNotBlank()) return
     if (session.recent.isEmpty()) {
         EmptyState(R.drawable.ic_search, uiText(R.string.ui_browse_find_music),
@@ -92,16 +60,9 @@ private fun SearchField(session: SearchSession, busy: Boolean, offline: Boolean)
         TextButton(onClick = { session.recent = emptyList() }) { Text(uiText(R.string.ui_browse_clear_all)) }
     }
     session.recent.forEach { term ->
-        Surface(onClick = { runSearch(term) }, shape = MaterialTheme.shapes.medium) {
-            Row(Modifier.fillMaxWidth().padding(start = 10.dp), verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Surface(shape = CircleShape, color = colors.secondaryContainer) {
-                    Icon(painterResource(R.drawable.ic_car_recent), null, Modifier.padding(8.dp).size(18.dp))
-                }
-                Text(term, Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                PlayerAction(R.drawable.ic_clear, uiText(R.string.ui_browse_forget_term, term)) { session.recent = session.recent - term }
-            }
-        }
+        LibraryRow(R.drawable.ic_car_recent, term, trailing = {
+            PlayerAction(R.drawable.ic_clear, uiText(R.string.ui_browse_forget_term, term)) { session.recent = session.recent - term }
+        }) { runSearch(term) }
     }
 }
 
@@ -133,7 +94,7 @@ internal fun LibrarySearch(
 
     SearchField(session, connection.busy, connection.offlineOnly)
     if (term == null || term != session.query.trim() || connection.busy) return
-    SectionFilters(searchSections, section, true) { session.section = it }
+    SectionTabs(searchSections, section, true) { session.section = it }
     if (connection.offlineOnly) {
         DownloadedBrowser(app, account, section, term, canEdit, playCollection, enqueue)
         return
@@ -168,28 +129,15 @@ private fun CollectionResults(
     artist: Boolean, scroll: LazyListState, covers: LruCache<String, ImageBitmap>,
     local: DownloadedLibrary? = null, more: (() -> Unit)? = null, select: (FfiMusicEntry) -> Unit,
 ) {
-    LazyColumn(Modifier.fillMaxWidth().heightIn(max = 480.dp), state = scroll,
+    LazyColumn(Modifier.fillMaxWidth().heightIn(max = LocalPageHeight.current), state = scroll,
         verticalArrangement = Arrangement.spacedBy(4.dp)) {
         items(entries, key = { it.id }) { entry ->
-            Surface(onClick = { select(entry) }, shape = MaterialTheme.shapes.large,
-                color = MaterialTheme.colorScheme.surfaceContainerLow) {
-                Row(Modifier.fillMaxWidth().padding(10.dp), horizontalArrangement = Arrangement.spacedBy(14.dp),
-                    verticalAlignment = Alignment.CenterVertically) {
-                    AlbumCover(app, account, entry.id, covers,
-                        Modifier.size(60.dp).clip(if (artist) CircleShape else MaterialTheme.shapes.medium),
+            LibraryRow(if (artist) R.drawable.ic_car_artist else R.drawable.ic_library, entry.name, local?.groupDetail(artist, entry.id),
+                artwork = {
+                    AlbumCover(app, account, entry.id, covers, Modifier.size(56.dp).clip(ButtonShape),
                         if (artist) CarArtKind.Artist else CarArtKind.Album, maxPixels = 240,
                         artistName = entry.name.takeIf { artist })
-                    Column(Modifier.weight(1f)) {
-                        Text(entry.name, style = MaterialTheme.typography.titleMedium,
-                            maxLines = 2, overflow = TextOverflow.Ellipsis)
-                        if (local != null) {
-                            val label = local.groupDetail(artist, entry.id)
-                            Text(label, style = MaterialTheme.typography.bodySmall, maxLines = 1,
-                                overflow = TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                    }
-                }
-            }
+                }) { select(entry) }
         }
         if (more != null) item {
             OutlinedButton(onClick = more, modifier = Modifier.fillMaxWidth()) {
@@ -219,7 +167,6 @@ internal fun DownloadedBrowser(
     var release by remember(selected) { mutableStateOf<FfiMusicEntry?>(null) }
     val artistScroll = key(selected) { rememberLazyListState() }
     val albumScroll = key(release) { rememberLazyListState() }
-    val releasesScroll = key(selected) { rememberLazyListState() }
     fun back() {
         if (release != null) release = null else selected = null
     }
@@ -244,9 +191,7 @@ internal fun DownloadedBrowser(
     val entry = release ?: selected
     val showingArtist = artist && release == null
     if (entry != null) {
-        TextButton(onClick = { back() }) {
-            Text(if (release != null) uiText(R.string.ui_browse_back_artist) else if (term.isBlank()) uiText(R.string.ui_browse_back_section, section.label.lowercase(AppUiText.locale())) else uiText(R.string.ui_browse_back_results))
-        }
+        PageFrame(entry.name, if (release != null) uiText(R.string.ui_browse_back_artist) else if (term.isBlank()) uiText(R.string.ui_browse_back_section, section.label.lowercase(AppUiText.locale())) else uiText(R.string.ui_browse_back_results), cover = data != null && data.library.tracks.isNotEmpty()) { back() }
     } else SectionHeading(uiText(R.string.ui_download_available))
     when {
         failed -> {
@@ -265,48 +210,40 @@ internal fun DownloadedBrowser(
                 else -> data.library.albumSongs(entry.id)
             }
             val songList = if (release == null) artistScroll else albumScroll
-            if (entry != null && !showingArtist) DiscNavigation(tracks, songList, headerItems = 1)
-            if (tracks.isEmpty()) {
-                EmptyState(section.icon, uiText(R.string.ui_no_matches), uiText(R.string.ui_browse_downloads_try_other))
-            } else LazyColumn(Modifier.fillMaxWidth().heightIn(max = 480.dp),
-                state = songList) {
-                if (entry != null) item {
-                    CollectionHeader(uiText(R.string.ui_browse_offline_upper), entry.name, artwork = { modifier ->
-                        AlbumCover(app, account, entry.id, covers, modifier,
-                            if (showingArtist) CarArtKind.Artist else CarArtKind.Album, artistName = entry.name.takeIf { showingArtist })
-                    }, artworkShape = if (showingArtist) CircleShape else MaterialTheme.shapes.large) {
-                        Text(data.library.groupDetail(showingArtist, entry.id), color = Mint,
-                            maxLines = 2, overflow = TextOverflow.Ellipsis)
-                        FilledTonalButton(onClick = { play(tracks, 0) }, enabled = canEdit) { Text(uiText(R.string.ui_play)) }
+            val list: @Composable () -> Unit = {
+                if (tracks.isEmpty()) EmptyState(section.icon, uiText(R.string.ui_no_matches), uiText(R.string.ui_browse_downloads_try_other))
+                else LazyColumn(Modifier.fillMaxWidth().heightIn(max = LocalPageHeight.current), state = songList) {
+                    itemsIndexed(tracks, key = { _, track -> track.id }) { index, track ->
+                        TrackActions(track, canEdit, { play(tracks, index) }, enqueue, albumOrder = entry != null && !showingArtist)
                     }
                 }
-                if (entry != null && showingArtist) {
+            }
+            if (entry == null) list()
+            else CoverPage(entry.name, data.library.groupDetail(showingArtist, entry.id), cover = { modifier ->
+                AlbumCover(app, account, entry.id, covers, modifier, if (showingArtist) CarArtKind.Artist else CarArtKind.Album,
+                    maxPixels = 800, artistName = entry.name.takeIf { showingArtist })
+            }, play = if (tracks.isEmpty()) null else ({
+                RoundPlay(58.dp, canEdit, uiText(R.string.ui_play)) { play(tracks, 0) }
+            })) {
+                if (!showingArtist) DiscNavigation(tracks, songList)
+                if (showingArtist) {
                     val albums = data.library.artistAlbums(entry.id)
-                    if (albums.isNotEmpty()) item {
+                    if (albums.isNotEmpty()) {
                         SectionHeading(uiText(R.string.ui_browse_downloaded_albums))
-                        LazyRow(state = releasesScroll, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            items(albums, key = { it.id }) { album ->
-                                Surface(onClick = { release = album }, shape = MaterialTheme.shapes.large,
-                                    color = MaterialTheme.colorScheme.surfaceContainer) {
-                                    Column(Modifier.width(136.dp).padding(8.dp)) {
-                                        val songs = data.library.albumSongs(album.id)
-                                        ReleaseCover(app, account, album.id, covers, songs.firstNotNullOfOrNull { it.year })
-                                        Text(album.name, Modifier.padding(top = 6.dp),
-                                            style = MaterialTheme.typography.titleSmall, maxLines = 2,
-                                            overflow = TextOverflow.Ellipsis)
-                                        Text(songCount(songs.size),
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                    }
-                                }
+                        CoverTrio(albums) { album, modifier ->
+                            Column(modifier.clip(SmallTileShape).clickable { release = album }) {
+                                val songs = data.library.albumSongs(album.id)
+                                ReleaseCover(app, account, album.id, covers, songs.firstNotNullOfOrNull { it.year })
+                                Text(album.name, Modifier.padding(top = 6.dp), style = MaterialTheme.typography.labelLarge,
+                                    maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(songCount(songs.size), style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                         SectionHeading(uiText(R.string.ui_songs))
                     }
                 }
-                itemsIndexed(tracks, key = { _, track -> track.id }) { index, track ->
-                    TrackActions(track, canEdit, { play(tracks, index) }, enqueue, albumOrder = entry != null && !showingArtist)
-                }
+                list()
             }
         }
     }

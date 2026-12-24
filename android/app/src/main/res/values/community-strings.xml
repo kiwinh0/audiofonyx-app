@@ -5,9 +5,7 @@
     <string name="community_notifications">Notifications</string>
     <string name="community_artists">Artists</string>
     <string name="community_back">Back to Home</string>
-    <string name="community_catalog_explain">Explore the external catalog. This screen does not play tracks.</string>
     <string name="community_catalog_search">Search the external catalog</string>
-    <string name="community_search_action">Search</string>
     <string name="community_back_trending">Show trending</string>
     <string name="community_trending">Trending</string>
     <string name="community_results">Results for %1$s</string>

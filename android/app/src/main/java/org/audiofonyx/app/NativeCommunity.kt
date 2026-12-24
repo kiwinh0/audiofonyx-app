@@ -1,5 +1,24 @@
 package org.audiofonyx.app
 
+import androidx.compose.material3.Icon
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.clickable
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
+import androidx.activity.compose.BackHandler
+import androidx.compose.runtime.produceState
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.graphics.Color
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
@@ -7,16 +26,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.Composable
@@ -55,8 +69,9 @@ internal enum class CommunityPage(@StringRes val title: Int) {
     Notifications(R.string.community_notifications),
 }
 
-private enum class DiscoveryKind(@StringRes val title: Int) {
-    Songs(R.string.browse_songs), Albums(R.string.browse_albums), Artists(R.string.community_artists),
+private enum class DiscoveryKind(@StringRes val title: Int, val icon: Int) {
+    Songs(R.string.browse_songs, R.drawable.ic_car_music), Albums(R.string.browse_albums, R.drawable.ic_library),
+    Artists(R.string.community_artists, R.drawable.ic_car_artist),
 }
 
 internal data class MusicRequestDraft(
@@ -76,22 +91,42 @@ internal val MusicRequestDraftSaver = listSaver<MusicRequestDraft?, String>(
 
 /** The two halves of Discover, grouped like the other tabs. */
 @Composable
-internal fun CommunityNavigation(selected: CommunityPage, open: (CommunityPage) -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    Surface(Modifier.fillMaxWidth().padding(bottom = 8.dp), shape = MaterialTheme.shapes.extraLarge,
-        color = colors.surfaceContainerHigh) {
-        Row(Modifier.padding(4.dp)) {
-            listOf(CommunityPage.Discover, CommunityPage.Requests).forEach { page ->
-                Surface(selected = page == selected, onClick = { open(page) }, modifier = Modifier.weight(1f),
-                    shape = MaterialTheme.shapes.large, color = if (page == selected) colors.primary else Color.Transparent,
-                    contentColor = if (page == selected) colors.onPrimary else colors.onSurfaceVariant) {
-                    Text(stringResource(if (page == CommunityPage.Discover) R.string.nav_catalog else page.title),
-                        Modifier.padding(vertical = 12.dp), maxLines = 1,
-                        textAlign = androidx.compose.ui.text.style.TextAlign.Center, style = MaterialTheme.typography.labelLarge)
-                }
+internal fun CommunityNavigation(selected: CommunityPage, open: (CommunityPage) -> Unit) = ConnectedTabs(listOf(
+    TabItem(CommunityPage.Discover, stringResource(R.string.nav_catalog), R.drawable.ic_discover),
+    TabItem(CommunityPage.Requests, stringResource(CommunityPage.Requests.title), R.drawable.ic_car_recent),
+), selected, select = open)
+
+/** A cover of the public catalogue. The colours of the app stand in while it loads or when there is none. */
+@Composable
+private fun CatalogCover(url: String?, icon: Int, modifier: Modifier, maxPixels: Int = 400) {
+    val (app, account) = LocalListeningAccount.current ?: return
+    val image by produceState<androidx.compose.ui.graphics.ImageBitmap?>(null, account, url) {
+        value = try {
+            url?.let { address ->
+                app.catalogArtworkBytes(account, address)?.let { withContext(Dispatchers.Default) { decodeCover(it, maxPixels) } }
             }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            null
         }
     }
+    CoverPicture(image, icon, modifier)
+}
+
+@Composable
+private fun CatalogRow(title: String, subtitle: String?, art: String?, icon: Int, owned: Boolean, action: String,
+    request: Boolean = false, press: () -> Unit) {
+    LibraryRow(icon, title, subtitle, artwork = { CatalogCover(art, icon, Modifier.size(52.dp).clip(ButtonShape), 200) }, trailing = {
+        if (owned) Text(stringResource(R.string.community_in_library), color = MaterialTheme.colorScheme.primary,
+            style = MaterialTheme.typography.labelMedium)
+        else Box(Modifier.size(48.dp).clip(ButtonShape).background(MaterialTheme.colorScheme.secondaryContainer)
+            .clickable(role = Role.Button, onClickLabel = action, onClick = press).semantics { contentDescription = "$action: $title" },
+            contentAlignment = Alignment.Center) {
+            Icon(painterResource(if (request) R.drawable.ic_add else R.drawable.ic_search), null, Modifier.size(22.dp),
+                tint = MaterialTheme.colorScheme.onSecondaryContainer)
+        }
+    }, onClick = { if (!owned) press() })
 }
 
 @Composable
@@ -155,33 +190,23 @@ private fun NativeDiscovery(
         loading = true
         revision++
     }
-    Text(stringResource(R.string.community_catalog_explain), style = MaterialTheme.typography.bodyMedium)
-    OutlinedTextField(
-        value = query, onValueChange = { query = it.take(200) },
-        label = { Text(stringResource(R.string.community_catalog_search)) }, singleLine = true,
-        modifier = Modifier.fillMaxWidth(),
-        keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Search),
-        keyboardActions = androidx.compose.foundation.text.KeyboardActions(onSearch = {
-            if (query.isNotBlank()) search(query)
-        }),
-    )
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Button(onClick = { search(query) }, enabled = query.isNotBlank()) {
-            Text(stringResource(R.string.community_search_action))
-        }
-        if (submitted.isNotBlank()) TextButton(onClick = { search("") }) { Text(stringResource(R.string.community_back_trending)) }
-    }
+    FindField(query, stringResource(R.string.community_catalog_search), {
+        query = it.take(200)
+        if (it.isEmpty() && submitted.isNotEmpty()) search("")
+    }) { if (query.isNotBlank()) search(query) }
+    if (submitted.isNotBlank()) PageFrame(stringResource(R.string.community_results, submitted),
+        stringResource(R.string.community_back_trending)) { search("") }
+    BackHandler(submitted.isNotBlank()) { search("") }
     if (loading) Notice(stringResource(R.string.browse_detail_loading), busy = true)
     failure?.let { CommunityFailure(it) { revision++ } }
     val data = rows ?: return
-    SectionHeading(if (submitted.isEmpty()) stringResource(R.string.community_trending)
-        else stringResource(R.string.community_results, submitted))
-    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        items(DiscoveryKind.entries, key = { it.name }) { category ->
-            FilterChip(selected = category == kind, onClick = { kind = category },
-                label = { Text(stringResource(category.title)) })
-        }
+    val leading = data.albums.firstOrNull().takeIf { submitted.isEmpty() }
+    if (leading != null) CatalogHero(leading, leading.id in data.membership?.albums.orEmpty()) {
+        kind = DiscoveryKind.Songs
+        search(listOf(leading.artist, leading.title).filter(String::isNotBlank).joinToString(" "))
     }
+    if (submitted.isEmpty()) PageHeading(stringResource(R.string.community_trending))
+    ConnectedTabs(DiscoveryKind.entries.map { TabItem(it, stringResource(it.title), it.icon) }, kind) { kind = it }
     val category = when (kind) {
         DiscoveryKind.Songs -> "tracks"
         DiscoveryKind.Albums -> "albums"
@@ -200,12 +225,10 @@ private fun NativeDiscovery(
             val owned = remember(data.membership) { data.membership?.tracks?.toHashSet() }
             data.tracks.distinctBy { it.id }.forEach { track ->
                 key(track.id) {
-                    val inLibrary = owned?.contains(track.id) == true
-                    CommunityCard(track.title, listOf(track.artist, track.album).filter(String::isNotBlank).joinToString(" · ")) {
-                        if (inLibrary) Text(stringResource(R.string.community_in_library), color = MaterialTheme.colorScheme.primary)
-                        else TextButton(onClick = {
-                            requestTrack(MusicRequestDraft(track.title, track.artist, track.album, track.durationMs))
-                        }) { Text(stringResource(R.string.community_request_track)) }
+                    CatalogRow(track.title, listOf(track.artist, track.album).filter(String::isNotBlank).joinToString(" · "),
+                        track.artworkUrl, R.drawable.ic_car_music, owned?.contains(track.id) == true,
+                        stringResource(R.string.community_request_track), request = true) {
+                        requestTrack(MusicRequestDraft(track.title, track.artist, track.album, track.durationMs))
                     }
                 }
             }
@@ -216,13 +239,10 @@ private fun NativeDiscovery(
                 key(album.id) {
                     val info = listOfNotNull(album.artist.takeIf(String::isNotBlank), album.year,
                         pluralStringResource(R.plurals.browse_song_count, album.trackCount.toInt(), album.trackCount.toInt()))
-                    CommunityCard(album.title, info.joinToString(" · ")) {
-                        if (owned?.contains(album.id) == true) {
-                            Text(stringResource(R.string.community_in_library), color = MaterialTheme.colorScheme.primary)
-                        } else TextButton(onClick = {
-                            kind = DiscoveryKind.Songs
-                            search(listOf(album.artist, album.title).filter(String::isNotBlank).joinToString(" "))
-                        }) { Text(stringResource(R.string.community_find_songs)) }
+                    CatalogRow(album.title, info.joinToString(" · "), album.artworkUrl, R.drawable.ic_library,
+                        owned?.contains(album.id) == true, stringResource(R.string.community_find_songs)) {
+                        kind = DiscoveryKind.Songs
+                        search(listOf(album.artist, album.title).filter(String::isNotBlank).joinToString(" "))
                     }
                 }
             }
@@ -231,14 +251,36 @@ private fun NativeDiscovery(
             val owned = remember(data.membership) { data.membership?.artists?.toHashSet() }
             data.artists.distinctBy { it.id }.forEach { artist ->
                 key(artist.id) {
-                    CommunityCard(artist.name, null) {
-                        if (owned?.contains(artist.id) == true) {
-                            Text(stringResource(R.string.community_in_library), color = MaterialTheme.colorScheme.primary)
-                        } else TextButton(onClick = {
-                            kind = DiscoveryKind.Albums
-                            search(artist.name)
-                        }) { Text(stringResource(R.string.community_find_albums)) }
+                    CatalogRow(artist.name, null, artist.artworkUrl, R.drawable.ic_car_artist,
+                        owned?.contains(artist.id) == true, stringResource(R.string.community_find_albums)) {
+                        kind = DiscoveryKind.Albums
+                        search(artist.name)
                     }
+                }
+            }
+        }
+    }
+}
+
+/** The catalogue names the size of a picture in its address. */
+private val PICTURE_SIZE = Regex("/\\d{2,4}x\\d{2,4}-")
+
+/** The record everyone is asking for, large, with its action on it. */
+@Composable
+private fun CatalogHero(album: FfiAudiofonyxCatalogAlbum, owned: Boolean, find: () -> Unit) {
+    Surface(onClick = find, enabled = !owned, shape = TileShape, color = Ink) {
+        Box(Modifier.fillMaxWidth().heightIn(max = 380.dp).aspectRatio(1f, matchHeightConstraintsFirst = false)) {
+            CatalogCover(album.artworkUrl?.replace(PICTURE_SIZE, "/1000x1000-"), R.drawable.ic_library, Modifier.matchParentSize(), 1000)
+            Column(Modifier.align(Alignment.BottomStart).fillMaxWidth()
+                .background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xE6040A10))))
+                .padding(start = 16.dp, end = 16.dp, top = 90.dp, bottom = 16.dp)) {
+                Text(album.title, color = Color.White, fontSize = 30.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold,
+                    letterSpacing = (-1).sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(album.artist, Modifier.padding(top = 4.dp, bottom = 12.dp), color = Color(0xFFDBE6EA),
+                    style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Surface(shape = ButtonShape, color = Mint, contentColor = Color(0xFF062C24)) {
+                    Text(stringResource(if (owned) R.string.community_in_library else R.string.community_find_songs),
+                        Modifier.padding(horizontal = 16.dp, vertical = 10.dp), style = MaterialTheme.typography.labelLarge)
                 }
             }
         }
@@ -270,11 +312,13 @@ private fun NativeMusicRequests(
     Text(stringResource(R.string.community_requests_explain), style = MaterialTheme.typography.bodyMedium)
     if (requests == null && failure == null) Notice(stringResource(R.string.browse_detail_loading), busy = true)
     failure?.let { CommunityFailure(it) { revision++ } }
-    if (requests != null && failure == null) Button(onClick = {
-        saved = false
-        submitFailure = null
-        draft = MusicRequestDraft()
-    }) { Text(stringResource(R.string.community_new_request)) }
+    if (requests != null && failure == null) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+        Button(onClick = {
+            saved = false
+            submitFailure = null
+            draft = MusicRequestDraft()
+        }) { Text(stringResource(R.string.community_new_request)) }
+    }
     if (saved) Notice(stringResource(R.string.community_request_sent))
     val form = draft
     if (form != null && requests != null && failure == null) {
@@ -320,7 +364,7 @@ private fun NativeMusicRequests(
         )
     }
     if (requests?.isEmpty() == true && failure == null) Notice(stringResource(R.string.community_requests_empty))
-    requests.orEmpty().forEach { item ->
+    if (!requests.isNullOrEmpty()) RowGroup { requests.orEmpty().forEach { item ->
         key(item.id) {
             CommunityCard(
                 item.title.ifBlank { stringResource(R.string.community_request_fallback) },
@@ -335,7 +379,7 @@ private fun NativeMusicRequests(
                 CommunityDate(item.createdAt)
             }
         }
-    }
+    } }
 }
 
 @Composable
@@ -374,7 +418,7 @@ private fun NativeNotifications(
     failure?.let { CommunityFailure(it) { revision++ } }
     failedAction?.let { CommunityFailure(it, null) }
     if (loaded && rows.isEmpty()) Notice(stringResource(R.string.community_notifications_empty))
-    rows.forEach { item ->
+    if (rows.isNotEmpty()) RowGroup { rows.forEach { item ->
         key(item.id) {
             CommunityCard(item.title, stringResource(when (item.kind) {
                 "request_pending" -> R.string.community_request_pending
@@ -411,7 +455,7 @@ private fun NativeNotifications(
                 }
             }
         }
-    }
+    } }
     if (cursor != null && !loading && failure == null) TextButton(onClick = { revision++ }) {
         Text(stringResource(R.string.community_more_notifications))
     }
@@ -430,8 +474,7 @@ private fun CommunityDate(value: String) {
 
 @Composable
 private fun CommunityCard(title: String, subtitle: String?, content: @Composable () -> Unit) {
-    Surface(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surfaceContainerLow) {
+    Box(Modifier.groupedRow()) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp), horizontalAlignment = Alignment.Start) {
             Text(title, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)

@@ -5,9 +5,7 @@
     <string name="community_notifications">Bildirimler</string>
     <string name="community_artists">Sanatçılar</string>
     <string name="community_back">Ana sayfaya dön</string>
-    <string name="community_catalog_explain">Harici kataloğu keşfedin. Bu ekranda şarkı çalınmaz.</string>
     <string name="community_catalog_search">Harici katalogda ara</string>
-    <string name="community_search_action">Ara</string>
     <string name="community_back_trending">Gündemdekileri göster</string>
     <string name="community_trending">Gündemdekiler</string>
     <string name="community_results">%1$s için sonuçlar</string>

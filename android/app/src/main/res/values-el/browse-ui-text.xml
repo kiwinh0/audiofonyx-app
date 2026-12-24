@@ -21,7 +21,6 @@
     <string name="ui_browse_collapsed">Συμπτυγμένο</string>
     <string name="ui_browse_complete_songs">Ολόκληρα κομμάτια</string>
     <string name="ui_browse_connect_server_hint">Συνδέστε έναν διακομιστή μουσικής για να ξεκινήσετε.</string>
-    <string name="ui_browse_cover_background">Φόντο με το εξώφυλλο</string>
     <string name="ui_browse_delete_file_failed">Το αρχείο δεν αφαιρέθηκε.</string>
     <string name="ui_browse_discard_download">Απόρριψη της λήψης που εκκρεμεί;</string>
     <string name="ui_browse_discard_track_partial">Η πρόοδος λήψης για το «%1$s» θα χαθεί σε αυτή τη συσκευή.</string>
@@ -41,12 +40,10 @@
     <string name="ui_browse_downloads_try_other">Δοκιμάστε άλλο όνομα ή δείτε τις λήψεις σας.</string>
     <string name="ui_browse_enter_name">Δώστε ένα όνομα.</string>
     <string name="ui_browse_expanded">Ανεπτυγμένο</string>
-    <string name="ui_browse_explore_albums">Εξερεύνηση άλμπουμ</string>
     <string name="ui_browse_explore_library">Εξερεύνηση βιβλιοθήκης</string>
     <string name="ui_browse_find_downloads_hint">Βρείτε καλλιτέχνες, άλμπουμ και τραγούδια στις λήψεις αυτού του λογαριασμού.</string>
     <string name="ui_browse_find_music">Βρείτε τη μουσική σας</string>
     <string name="ui_browse_find_music_hint">Αναζητήστε σε αυτόν τον λογαριασμό με τίτλο, άλμπουμ ή καλλιτέχνη.</string>
-    <string name="ui_browse_for_you">ΓΙΑ ΕΣΑΣ</string>
     <string name="ui_browse_forget_term">Να ξεχαστεί: %1$s</string>
     <string name="ui_browse_history_cap">Αυτός ο διακομιστής δείχνει στην εφαρμογή μόνο τις τελευταίες 100 αναπαραγωγές.</string>
     <string name="ui_browse_history_empty">Κενό ιστορικό ακρόασης</string>
@@ -76,7 +73,6 @@
     <string name="ui_browse_no_visible_tracks">Αυτή η βιβλιοθήκη δεν έχει ορατά κομμάτια.</string>
     <string name="ui_browse_offline_items">Εκτός σύνδεσης · %1$d</string>
     <string name="ui_browse_offline_reconnect">Εκτός σύνδεσης · Επανασύνδεση</string>
-    <string name="ui_browse_offline_upper">ΕΚΤΟΣ ΣΥΝΔΕΣΗΣ</string>
     <string name="ui_browse_offline_wait">Εκτός σύνδεσης · Περιμένετε…</string>
     <string name="ui_browse_open_account_failed">Ο λογαριασμός δεν άνοιξε. Ελέγξτε την πρόσβασή σας και συνδέστε τον ξανά.</string>
     <string name="ui_browse_other_files">Άλλα αρχεία</string>
@@ -111,7 +107,6 @@
     <string name="ui_browse_saved_account_unavailable">Ο αποθηκευμένος λογαριασμός δεν είναι πια διαθέσιμος.</string>
     <string name="ui_browse_saved_accounts">Αποθηκευμένοι λογαριασμοί</string>
     <string name="ui_browse_search_downloads">Αναζήτηση στις λήψεις</string>
-    <string name="ui_browse_search_music">Αναζήτηση μουσικής</string>
     <string name="ui_browse_search_title_artist">Τίτλος, άλμπουμ ή καλλιτέχνης</string>
     <string name="ui_browse_secure_credential_missing">Λείπουν τα ασφαλή διαπιστευτήρια αυτού του λογαριασμού.</string>
     <string name="ui_browse_see_all">Προβολή όλων</string>
@@ -137,7 +132,6 @@
     <string name="ui_browse_trust_and_connect">Εμπιστοσύνη και σύνδεση</string>
     <string name="ui_browse_view_album">Προβολή άλμπουμ</string>
     <string name="ui_browse_view_downloads">Προβολή λήψεων</string>
-    <string name="ui_browse_your_library">Η ΒΙΒΛΙΟΘΗΚΗ ΣΑΣ</string>
     <string name="ui_browse_your_mix">Το μιξ σας</string>
     <string name="ui_browse_quality_unknown">Άγνωστη ποιότητα</string>
 </resources>

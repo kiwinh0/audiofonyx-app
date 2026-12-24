@@ -5,9 +5,7 @@
     <string name="community_notifications">Benachrichtigungen</string>
     <string name="community_artists">Künstler</string>
     <string name="community_back">Zurück zur Startseite</string>
-    <string name="community_catalog_explain">Stöbere im externen Katalog. Songs kannst du hier nicht abspielen.</string>
     <string name="community_catalog_search">Externen Katalog durchsuchen</string>
-    <string name="community_search_action">Suchen</string>
     <string name="community_back_trending">Trends anzeigen</string>
     <string name="community_trending">Im Trend</string>
     <string name="community_results">Treffer für %1$s</string>

@@ -5,9 +5,7 @@
     <string name="community_notifications">सूचनाएँ</string>
     <string name="community_artists">कलाकार</string>
     <string name="community_back">होम पर वापस जाएँ</string>
-    <string name="community_catalog_explain">बाहरी कैटलॉग एक्सप्लोर करें। इस स्क्रीन पर ट्रैक नहीं चलते।</string>
     <string name="community_catalog_search">बाहरी कैटलॉग में खोजें</string>
-    <string name="community_search_action">खोजें</string>
     <string name="community_back_trending">ट्रेंडिंग दिखाएँ</string>
     <string name="community_trending">ट्रेंडिंग</string>
     <string name="community_results">%1$s के नतीजे</string>

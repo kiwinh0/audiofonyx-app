@@ -9,32 +9,38 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
 internal enum class HomeBlock(private val labelRes: Int) {
-    Feature(R.string.ui_home_feature), Links(R.string.ui_home_links), Recent(R.string.ui_home_recent), Albums(R.string.ui_albums),
+    Feature(R.string.ui_home_feature), Time(R.string.home_time), Albums(R.string.home_arrivals), Recent(R.string.ui_home_recent),
     MostPlayed(R.string.ui_most_played), Rediscover(R.string.ui_overlooked_favorites);
 
     val label: String get() = uiText(labelRes)
 
     companion object {
-        val defaults = listOf(Feature, Links, Recent, Albums)
-        fun read(value: String?) = value.orEmpty().split(',')
-            .mapNotNull { name -> entries.find { it.name == name } }
-            .distinct().ifEmpty { defaults }
+        val defaults = listOf(Feature, Time, Albums, Recent)
+        private const val VERSION = "2:"
+
+        /** A layout saved before the time block existed gets it once, behind the first block. */
+        fun read(value: String?): List<HomeBlock> {
+            if (value.isNullOrEmpty()) return defaults
+            val saved = value.removePrefix(VERSION).split(',').mapNotNull { name -> entries.find { it.name == name } }.distinct()
+            if (value.startsWith(VERSION)) return saved.ifEmpty { defaults }
+            val place = if (saved.firstOrNull() == Feature) 1 else 0
+            return (saved - Time).toMutableList().apply { add(place, Time) }
+        }
+
+        fun write(layout: List<HomeBlock>) = VERSION + layout.joinToString(",") { it.name }
     }
 }
 
 @Composable
-internal fun HomeHeader(account: SavedAudioAccount, layout: List<HomeBlock>, save: (List<HomeBlock>) -> Unit) {
+internal fun HomeCustomize(account: SavedAudioAccount, layout: List<HomeBlock>, save: (List<HomeBlock>) -> Unit) {
     var editing by remember(account) { mutableStateOf(false) }
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(account.displayName, Modifier.weight(1f), color = MaterialTheme.colorScheme.primary,
-            style = MaterialTheme.typography.labelLarge, maxLines = 1,
-            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-        FilledTonalIconButton(onClick = { editing = true }) {
-            Icon(painterResource(R.drawable.ic_tune), uiText(R.string.ui_home_customize))
+    Row(Modifier.fillMaxWidth().padding(top = 20.dp), horizontalArrangement = Arrangement.End) {
+        FilledTonalButton(onClick = { editing = true }) {
+            Icon(painterResource(R.drawable.ic_tune), null, Modifier.size(20.dp))
+            Text(uiText(R.string.ui_home_customize), Modifier.padding(start = 8.dp))
         }
     }
     if (!editing) return

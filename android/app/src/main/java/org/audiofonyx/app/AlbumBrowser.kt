@@ -9,11 +9,9 @@ import androidx.compose.animation.Crossfade
 import org.audiofonyx.app.playback.CarArtKind
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
@@ -21,21 +19,15 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.ui.draw.clip
-import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.Icon
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.key
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -97,24 +89,20 @@ internal fun AlbumBrowser(
                 app.state().libraryRevision, artist, stringResource(R.string.browse_back_album)) { credit = null }
             return
         }
-        TextButton(onClick = { select(null) }) { Text(backLabel) }
-        var actualTitle by remember(account, libraryId, album.id) { mutableStateOf<String?>(null) }
-        val displayTitle = actualTitle ?: album.name.ifBlank { stringResource(R.string.browse_album_category) }
-        CollectionHeader(stringResource(R.string.browse_album_category), displayTitle, artwork = { modifier ->
-            AlbumCover(app, account, album.id, covers, modifier)
-        })
-        CollectionFavoriteButton(app, account, org.audiofonyx.core.FfiMusicCollection.ALBUM, album.id)
-        CollectionDownload(app, account, "album:${album.id}", stringResource(R.string.browse_download_album)) { start, limit ->
-            app.downloadCollectionPage(account, album.id, playlist = false, start, limit)
-        }
-        NativeAlbumSongs(app, account, album.id, canEditQueue, onPlay, onQueueTrack,
-            onTitle = { actualTitle = it }) { entry ->
-            ArtistLinks(app, account, listOf(entry), covers, openCredit ?: { credit = it })
-        }
+        PageFrame(album.name.ifBlank { null }, backLabel, cover = true) { select(null) }
+        NativeAlbumPage(app, account, album, covers, canEditQueue, onPlay, onQueueTrack, openCredit ?: { credit = it })
         return
     }
 
-    NativeMusicFilters(app, account, albums = true, filter) { genre = it.genre; year = it.year; order = it.order }
+    var loadedCount by remember(account, libraryId, filter) { mutableStateOf<Pair<Int, Boolean>?>(null) }
+    NativeMusicFilters(app, account, albums = true, filter, trailing = {
+        val total = loadedCount
+        Text(if (total == null) "" else albumCount(total.first) + if (total.second) " +" else "",
+            Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis,
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        PlayerAction(if (compact) R.drawable.ic_grid else R.drawable.ic_car_playlist,
+            uiText(if (compact) R.string.ui_grid_view else R.string.ui_list_view)) { setListView(!compact) }
+    }) { genre = it.genre; year = it.year; order = it.order }
     key(account, libraryId, filter) {
         PagedCatalog(
             load = { start ->
@@ -126,15 +114,13 @@ internal fun AlbumBrowser(
             onLoaded = { page.rows = it },
             emptyMessage = stringResource(if (filter.isDefault) R.string.browse_no_albums else R.string.browse_no_filtered_albums),
         ) { entries, more ->
-            CollectionToolbar(stringResource(R.string.browse_albums), entries.size,
-                pluralStringResource(R.plurals.browse_loaded_albums, entries.size, entries.size),
-                compact, more != null, ::setListView)
+            LaunchedEffect(entries.size, more != null) { loadedCount = entries.size to (more != null) }
             LazyVerticalGrid(
                 state = gridState,
                 columns = if (compact) GridCells.Fixed(1) else GridCells.Adaptive(140.dp),
-                modifier = Modifier.fillMaxWidth().heightIn(max = 420.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 12.dp),
+                modifier = Modifier.fillMaxWidth().heightIn(max = LocalPageHeight.current),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(if (compact) 2.dp else 10.dp),
             ) {
                 items(entries, key = { it.id }) { entry ->
                     val subtitle = listOf(entry.artist, entry.year).filter { it.isNotBlank() }.joinToString(" · ")
@@ -182,6 +168,17 @@ internal fun AlbumCover(
     }
 }
 
+internal fun decodeCover(bytes: ByteArray, maxPixels: Int): ImageBitmap? {
+    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+    if (bounds.outWidth !in 1..8192 || bounds.outHeight !in 1..8192) return null
+    val options = BitmapFactory.Options()
+    while (maxOf(bounds.outWidth, bounds.outHeight) / options.inSampleSize.coerceAtLeast(1) > maxPixels) {
+        options.inSampleSize = options.inSampleSize.coerceAtLeast(1) * 2
+    }
+    return BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)?.asImageBitmap()
+}
+
 @Composable
 internal fun rememberArtwork(
     app: AudiofonyxApplication, account: SavedAudioAccount, albumId: String?,
@@ -196,14 +193,7 @@ internal fun rememberArtwork(
         val image = try {
             withContext(Dispatchers.IO) {
                 val bytes = app.carArtworkBytes(account, kind, albumId, artistName) ?: return@withContext null
-                val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-                BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
-                if (bounds.outWidth !in 1..8192 || bounds.outHeight !in 1..8192) return@withContext null
-                val options = BitmapFactory.Options()
-                while (maxOf(bounds.outWidth, bounds.outHeight) / options.inSampleSize.coerceAtLeast(1) > maxPixels) {
-                    options.inSampleSize = options.inSampleSize.coerceAtLeast(1) * 2
-                }
-                BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)?.asImageBitmap()
+                decodeCover(bytes, maxPixels)
             }
         } catch (cancelled: CancellationException) {
             throw cancelled
@@ -309,7 +299,7 @@ internal fun <T> PagedCatalog(
         loading -> Notice(stringResource(R.string.browse_loading), busy = true)
         failed -> {
             Notice(stringResource(R.string.browse_detail_error), error = true)
-            androidx.compose.material3.OutlinedButton(onClick = { request++ }) { Text(stringResource(R.string.browse_retry)) }
+            OutlinedButton(onClick = { request++ }) { Text(stringResource(R.string.browse_retry)) }
         }
         entries.isEmpty() -> EmptyState(R.drawable.ic_library, stringResource(R.string.browse_empty), emptyMessage)
     }
@@ -323,7 +313,7 @@ internal fun TrackPage(
     play: (FfiTrack) -> Unit,
     enqueue: (FfiTrack, Boolean) -> Unit,
 ) {
-    LazyColumn(Modifier.fillMaxWidth().heightIn(max = 480.dp)) {
+    LazyColumn(Modifier.fillMaxWidth().heightIn(max = LocalPageHeight.current)) {
         items(tracks) { track -> TrackActions(track, canEditQueue, play, enqueue) }
         if (more != null) item { TextButton(onClick = more) { Text(stringResource(R.string.browse_more_songs)) } }
     }

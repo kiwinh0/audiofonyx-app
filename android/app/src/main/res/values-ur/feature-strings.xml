@@ -20,7 +20,6 @@
     <string name="browse_detail_error">یہ مواد لوڈ نہیں ہو سکا۔</string>
     <string name="browse_retry">دوبارہ کوشش کریں</string>
     <string name="browse_detail_loading">تفصیلات لوڈ ہو رہی ہیں…</string>
-    <string name="browse_track_count">گانے: %1$d</string>
     <string name="browse_compilation">کمپائلیشن</string>
     <string name="browse_play_album">البم چلائیں</string>
     <string name="browse_back_albums">البمز پر واپس</string>
@@ -41,15 +40,9 @@
     <string name="browse_back_artist">فنکار پر واپس</string>
     <string name="browse_back_named">%1$s پر واپس</string>
     <string name="browse_back_artists">فنکاروں پر واپس</string>
-    <string name="browse_artist_category">فنکار</string>
     <string name="browse_songs">گانے</string>
     <string name="browse_no_artist_albums">لائبریری میں اس فنکار کا کوئی البم نہیں۔</string>
     <string name="browse_no_artist_songs">لائبریری میں اس فنکار کا کوئی گانا نہیں۔</string>
-    <string name="browse_open_artist">فنکار کا صفحہ کھولیں</string>
-    <plurals name="browse_loaded_albums">
-        <item quantity="one">%1$d البم لوڈ ہو گیا</item>
-        <item quantity="other">%1$d البمز لوڈ ہو گئے</item>
-    </plurals>
     <plurals name="browse_album_count">
         <item quantity="one">%1$d البم</item>
         <item quantity="other">%1$d البمز</item>
@@ -62,4 +55,16 @@
         <item quantity="one">%1$d آئٹم</item>
         <item quantity="other">%1$d آئٹمز</item>
     </plurals>
+    <string name="browse_apply">لاگو کریں</string>
+    <string name="browse_filter_sort">فلٹر اور ترتیب</string>
+    <string name="browse_list_options">پلے لسٹ کے اختیارات</string>
+    <string name="browse_shuffle">شفل</string>
+    <string name="home_arrivals">ابھی آیا</string>
+    <string name="home_hours">%1$d گھنٹے</string>
+    <string name="home_minutes">%1$d منٹ</string>
+    <string name="home_stopped_at">آپ “%1$s” پر رکے تھے</string>
+    <string name="home_time">آپ کے پاس کتنا وقت ہے؟</string>
+    <string name="home_time_empty">اس وقت میں آنے والے گانے ابھی نہیں ہیں۔</string>
+    <string name="podcast_new_episodes">نئی اقساط</string>
+    <string name="podcast_shows">پروگرام</string>
 </resources>

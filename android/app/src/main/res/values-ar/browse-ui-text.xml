@@ -21,7 +21,6 @@
     <string name="ui_browse_collapsed">مطوي</string>
     <string name="ui_browse_complete_songs">أغانٍ مكتملة</string>
     <string name="ui_browse_connect_server_hint">وصّل خادم موسيقى للبدء.</string>
-    <string name="ui_browse_cover_background">خلفية الغلاف</string>
     <string name="ui_browse_delete_file_failed">تعذّرت إزالة الملف.</string>
     <string name="ui_browse_discard_download">تجاهل التنزيل المعلّق؟</string>
     <string name="ui_browse_discard_track_partial">سيضيع تقدّم تنزيل «%1$s» على هذا الجهاز.</string>
@@ -41,12 +40,10 @@
     <string name="ui_browse_downloads_try_other">جرّب اسمًا آخر أو راجع تنزيلاتك.</string>
     <string name="ui_browse_enter_name">أدخل اسمًا.</string>
     <string name="ui_browse_expanded">موسّع</string>
-    <string name="ui_browse_explore_albums">تصفّح الألبومات</string>
     <string name="ui_browse_explore_library">تصفّح المكتبة</string>
     <string name="ui_browse_find_downloads_hint">ابحث عن فنانين وألبومات وأغانٍ بين تنزيلات هذا الحساب.</string>
     <string name="ui_browse_find_music">اعثر على موسيقاك</string>
     <string name="ui_browse_find_music_hint">ابحث في هذا الحساب بالعنوان أو الألبوم أو الفنان.</string>
-    <string name="ui_browse_for_you">لك</string>
     <string name="ui_browse_forget_term">نسيان %1$s</string>
     <string name="ui_browse_history_cap">يعرض هذا الخادم في التطبيق آخر 100 عملية تشغيل فقط.</string>
     <string name="ui_browse_history_empty">لا يوجد سجل استماع</string>
@@ -76,7 +73,6 @@
     <string name="ui_browse_no_visible_tracks">لا توجد أغانٍ ظاهرة في هذه المكتبة.</string>
     <string name="ui_browse_offline_items">دون اتصال · %1$d</string>
     <string name="ui_browse_offline_reconnect">دون اتصال · إعادة الاتصال</string>
-    <string name="ui_browse_offline_upper">دون اتصال</string>
     <string name="ui_browse_offline_wait">دون اتصال · يرجى الانتظار…</string>
     <string name="ui_browse_open_account_failed">تعذّر فتح الحساب. تحقق من إمكانية وصولك وأعد الاتصال.</string>
     <string name="ui_browse_other_files">ملفات أخرى</string>
@@ -111,7 +107,6 @@
     <string name="ui_browse_saved_account_unavailable">لم يعد الحساب المحفوظ متاحًا.</string>
     <string name="ui_browse_saved_accounts">الحسابات المحفوظة</string>
     <string name="ui_browse_search_downloads">البحث في التنزيلات</string>
-    <string name="ui_browse_search_music">البحث عن موسيقى</string>
     <string name="ui_browse_search_title_artist">العنوان أو الألبوم أو الفنان</string>
     <string name="ui_browse_secure_credential_missing">بيانات الاعتماد الآمنة لهذا الحساب مفقودة.</string>
     <string name="ui_browse_see_all">عرض الكل</string>
@@ -137,7 +132,6 @@
     <string name="ui_browse_trust_and_connect">الوثوق والاتصال</string>
     <string name="ui_browse_view_album">عرض الألبوم</string>
     <string name="ui_browse_view_downloads">عرض التنزيلات</string>
-    <string name="ui_browse_your_library">مكتبتك</string>
     <string name="ui_browse_your_mix">الميكس الخاص بك</string>
     <string name="ui_browse_quality_unknown">جودة غير معروفة</string>
 </resources>

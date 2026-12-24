@@ -45,7 +45,6 @@
     <string name="ui_delete_playlist">حذف پلی‌لیست</string>
     <string name="ui_delete_playlist_confirm">این پلی‌لیست حذف شود؟</string>
     <string name="ui_delete_playlist_failed">پلی‌لیست حذف نشد.</string>
-    <string name="ui_destination">مقصد</string>
     <string name="ui_disc_and_number">دیسک %1$s · %2$s</string>
     <string name="ui_disc_number">دیسک %1$d</string>
     <string name="ui_discography">دیسکوگرافی</string>
@@ -93,13 +92,10 @@
     <string name="ui_history">سابقه</string>
     <string name="ui_home_customize">شخصی‌سازی خانه</string>
     <string name="ui_home_feature">برگزیده</string>
-    <string name="ui_home_links">میان‌برها</string>
     <string name="ui_home_recent">شنیده‌های اخیر</string>
     <string name="ui_home_reset">بازنشانی ترتیب و بخش‌ها</string>
     <string name="ui_jump_current_track">رفتن به آهنگ فعلی، جایگاه %1$d</string>
-    <string name="ui_jump_disc">رفتن به دیسک %1$d، %2$s</string>
     <string name="ui_jump_next_track">یافتن آهنگ بعدی · %1$d</string>
-    <string name="ui_library_section">بخش کتابخانه</string>
     <string name="ui_list_view">نمای فهرستی</string>
     <string name="ui_listen">گوش دادن</string>
     <string name="ui_lyric_advance">%1$d میلی‌ثانیه جلوتر</string>
@@ -157,10 +153,8 @@
     <string name="ui_per_track">بر اساس آهنگ</string>
     <string name="ui_play">پخش</string>
     <string name="ui_play_again_queue">پخش دوبارهٔ صف</string>
-    <string name="ui_play_album">پخش آلبوم</string>
     <string name="ui_play_named">پخش %1$s</string>
     <string name="ui_play_next">پخش به‌عنوان بعدی</string>
-    <string name="ui_play_playlist">پخش پلی‌لیست</string>
     <string name="ui_playback">پخش</string>
     <string name="ui_playback_position">موقعیت پخش</string>
     <string name="ui_playback_queue">صف پخش</string>

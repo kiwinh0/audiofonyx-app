@@ -1,70 +1,67 @@
 package org.audiofonyx.app
 
 import android.util.LruCache
-import androidx.compose.foundation.background
-import androidx.compose.animation.Crossfade
-import androidx.compose.foundation.Image
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.draw.blur
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.unit.sp
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import org.audiofonyx.app.playback.SmartList
 import org.audiofonyx.app.playback.CarArtKind
+import org.audiofonyx.app.playback.SmartList
 import org.audiofonyx.app.playback.SmartLists
+import org.audiofonyx.core.FfiAudiofonyxMusicOrder
 import org.audiofonyx.core.FfiMusicEntry
 import org.audiofonyx.core.FfiTrack
 import kotlin.random.Random
+
+private val shelfLists = mapOf(
+    HomeBlock.Recent to SmartList.Recent,
+    HomeBlock.MostPlayed to SmartList.MostPlayed,
+    HomeBlock.Rediscover to SmartList.Rediscover,
+)
+
+/** What the library has just received: its records, and the songs that brought them. */
+private data class Arrivals(val albums: List<FfiMusicEntry>, val songs: List<FfiTrack>)
 
 @Composable
 internal fun ListeningHome(
     app: AudiofonyxApplication,
     account: SavedAudioAccount,
     connection: AudioConnectionState,
-    canPlay: Boolean,
+    playback: PlaybackUiState,
+    picture: ImageBitmap?,
+    playPause: () -> Unit,
+    openPlayer: () -> Unit,
     play: (List<FfiTrack>, Int) -> Unit,
     open: (LibrarySection) -> Unit,
     openMix: (SmartList) -> Unit,
     openAlbum: (FfiMusicEntry) -> Unit,
+    notices: @Composable () -> Unit,
 ) {
     var layout by remember(account) { mutableStateOf(app.homeLayout(account)) }
-    HomeHeader(account, layout) {
-        layout = it
-        app.saveHomeLayout(account, it)
-    }
     val offline = connection.offlineOnly
-    val covers = remember(account) { LruCache<String, ImageBitmap>(20) }
+    val canPlay = playback.canEditQueue
+    val covers = remember(account) { LruCache<String, ImageBitmap>(24) }
     val history by app.localListening.version.collectAsState()
     val favorites by app.favoriteRevision.collectAsState()
     val storage by app.downloads.storageRevision.collectAsState()
     val seed = remember(account) { Random.nextInt() }
     var lists by remember(account, offline) { mutableStateOf<SmartLists?>(null) }
     var localError by remember(account, offline) { mutableStateOf(false) }
-    val needsActivity = layout.any { it != HomeBlock.Albums && it != HomeBlock.Links }
-    LaunchedEffect(account, offline, history, favorites, storage, needsActivity) {
-        if (!needsActivity) {
-            lists = null
-            localError = false
-            return@LaunchedEffect
-        }
+    LaunchedEffect(account, offline, history, favorites, storage) {
         try {
             lists = app.smartLists(account, seed, refreshFavorites = false)
             localError = false
@@ -74,210 +71,197 @@ internal fun ListeningHome(
             localError = true
         }
     }
-
-    val episodes = lists?.recentEpisodes.orEmpty()
-    val mix = lists?.entries?.get(SmartList.Mix).orEmpty()
-    val shelves = remember {
-        mapOf(
-            HomeBlock.Recent to SmartList.Recent,
-            HomeBlock.MostPlayed to SmartList.MostPlayed,
-            HomeBlock.Rediscover to SmartList.Rediscover,
-        )
-    }
-    if (localError) Notice(uiText(R.string.ui_browse_account_activity_error), error = true)
     val library = connection.selectedLibraryId
-    var albums by remember(account, library, offline, connection.libraryRevision) { mutableStateOf<List<FfiMusicEntry>?>(null) }
+    var arrivals by remember(account, library, offline, connection.libraryRevision) { mutableStateOf<Arrivals?>(null) }
     var failed by remember(account, library, offline, connection.libraryRevision) { mutableStateOf(false) }
-    val needsAlbums = HomeBlock.Albums in layout || HomeBlock.Feature in layout && mix.isEmpty() && (lists != null || localError)
-    LaunchedEffect(account, library, offline, connection.libraryRevision, needsAlbums) {
-        if (offline || !needsAlbums || albums != null) return@LaunchedEffect
+    LaunchedEffect(account, library, offline, connection.libraryRevision) {
+        if (offline || library == null || arrivals != null) return@LaunchedEffect
         try {
-            albums = app.browseAlbumPage(account, library, 0u, 10u).first
+            val songs = app.browseLibraryTracks(account, library, 0u, 100u,
+                NativeMusicFilter(order = FfiAudiofonyxMusicOrder.RECENTLY_ADDED)).first
+            val albums = songs.mapNotNull { track -> track.albumId?.let { FfiMusicEntry(it, track.album.orEmpty()) } }
+                .distinctBy { it.id }.take(3)
+            arrivals = Arrivals(albums.ifEmpty { app.browseAlbumPage(account, library, 0u, 3u).first }, songs)
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
             failed = true
         }
     }
-    val feature = albums?.firstOrNull()
-    val mixArt = mix.mapNotNull(app::artworkAlbumId).distinct().take(2)
-    val visible = layout.filter {
-        when (it) {
-            HomeBlock.Feature -> mix.isNotEmpty() || feature != null
-            HomeBlock.Recent, HomeBlock.MostPlayed, HomeBlock.Rediscover ->
-                (it == HomeBlock.Recent && episodes.isNotEmpty()) ||
-                    !lists?.entries?.get(shelves.getValue(it)).isNullOrEmpty()
+
+    val episodes = lists?.recentEpisodes.orEmpty()
+    val mix = lists?.entries?.get(SmartList.Mix).orEmpty()
+    val pool = remember(lists, arrivals) {
+        val own = lists?.entries.orEmpty()
+        (own[SmartList.Mix].orEmpty() + own[SmartList.Rediscover].orEmpty() + own[SmartList.MostPlayed].orEmpty() +
+            arrivals?.songs.orEmpty().shuffled(Random(seed))).distinctBy { it.id }
+            .filter { it.releaseKind != "podcast" && it.playableSeconds() != null }
+    }
+    val current = playback.hasItem || playback.canResume
+    val firstAlbum = arrivals?.albums?.firstOrNull()
+    val visible = layout.filter { block ->
+        when (block) {
+            HomeBlock.Feature -> current || mix.isNotEmpty() || firstAlbum != null
+            HomeBlock.Time -> pool.isNotEmpty()
             HomeBlock.Albums -> !offline
-            HomeBlock.Links -> true
+            HomeBlock.Recent, HomeBlock.MostPlayed, HomeBlock.Rediscover ->
+                (block == HomeBlock.Recent && episodes.isNotEmpty()) ||
+                    !lists?.entries?.get(shelfLists.getValue(block)).isNullOrEmpty()
         }
     }
+    val overCover = visible.firstOrNull() == HomeBlock.Feature
+    if (overCover) PageFrame(null, null, cover = true, back = null) else notices()
+    if (localError) Notice(uiText(R.string.ui_browse_account_activity_error), error = true)
     if (visible.isEmpty()) {
-        if (needsActivity && lists == null && !localError) LinearProgressIndicator(Modifier.fillMaxWidth())
-        else if (offline) LibraryRow(R.drawable.ic_car_download, uiText(R.string.ui_browse_view_downloads)) { open(LibrarySection.Downloads) }
-        else if (needsAlbums && albums == null && !failed) LinearProgressIndicator(Modifier.fillMaxWidth())
-        else LibraryRow(R.drawable.ic_library, uiText(R.string.ui_browse_explore_library)) { open(LibrarySection.Songs) }
+        if (lists == null && !localError) LinearProgressIndicator(Modifier.fillMaxWidth())
+        else if (offline) MenuRow(R.drawable.ic_car_download, uiText(R.string.ui_browse_view_downloads)) { open(LibrarySection.Downloads) }
+        else MenuRow(R.drawable.ic_library, uiText(R.string.ui_browse_explore_library)) { open(LibrarySection.Songs) }
     }
     visible.forEach { block ->
         key(block) {
             when (block) {
                 HomeBlock.Feature -> {
-                    HomeFeature(app, account, covers, mix, mixArt, feature, canPlay, connection.busy, play, openAlbum)
+                    if (current) ContinueHero(playback, picture, playPause, openPlayer)
+                    else SuggestionHero(app, account, covers, mix, firstAlbum, canPlay, play, openAlbum)
+                    if (overCover) notices()
                 }
-                HomeBlock.Links -> {
-                    val shortcuts = buildList {
-                        if (!offline) addAll(listOf(LibrarySection.Artists, LibrarySection.Favorites))
-                        add(LibrarySection.Downloads)
-                        if (!offline) add(LibrarySection.Podcasts)
-                        add(if (offline) LibrarySection.History else LibrarySection.Playlists)
-                        add(LibrarySection.Mixes)
-                    }
-                    LazyRow(Modifier.fillMaxWidth().padding(vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        items(shortcuts) { section ->
-                            FilledTonalButton(onClick = { open(section) }, enabled = !connection.busy,
-                                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp)) {
-                                Icon(painterResource(section.icon), null, Modifier.size(18.dp))
-                                Spacer(Modifier.width(8.dp))
-                                Text(section.label)
-                            }
-                        }
-                    }
-                }
-                HomeBlock.Recent, HomeBlock.MostPlayed, HomeBlock.Rediscover -> {
-                    val recent = lists?.entries?.get(shelves.getValue(block)).orEmpty().take(10)
-                    if (block == HomeBlock.Recent && episodes.isNotEmpty()) {
-                        ShelfHeading(uiText(R.string.ui_browse_recent_podcasts)) { open(LibrarySection.Podcasts) }
-                        LazyRow(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                            items(episodes, key = { it.id }) { track ->
-                                RecentEpisode(app, account, covers, track, canPlay) { play(listOf(track), 0) }
-                            }
-                        }
-                    }
-                    if (recent.isNotEmpty()) {
-                        ShelfHeading(block.label) {
-                            if (block == HomeBlock.Recent) open(LibrarySection.History) else openMix(shelves.getValue(block))
-                        }
-                        LazyRow(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                            items(recent, key = { it.id }) { track ->
-                                ShelfItem(app, account, covers, app.artworkAlbumId(track),
-                                    track.title, track.artist, canPlay) { play(listOf(track), 0) }
-                            }
-                        }
-                    }
-                }
+                HomeBlock.Time -> TimePlan(app, account, covers, pool, canPlay, play)
                 HomeBlock.Albums -> {
-                    ShelfHeading(uiText(R.string.ui_browse_explore_albums)) { open(LibrarySection.Albums) }
+                    PageHeading(block.label, uiText(R.string.ui_browse_see_all)) { open(LibrarySection.Albums) }
+                    val records = arrivals?.albums
                     when {
                         failed -> Notice(uiText(R.string.ui_browse_home_artwork_error), error = true)
-                        albums == null -> LinearProgressIndicator(Modifier.fillMaxWidth())
-                        albums.isNullOrEmpty() -> LibraryRow(R.drawable.ic_library, uiText(R.string.ui_browse_explore_library)) { open(LibrarySection.Songs) }
-                        else -> LazyRow(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                            items(if (HomeBlock.Feature in layout && mix.isEmpty() && albums.orEmpty().size > 1) albums.orEmpty().drop(1) else albums.orEmpty()) { album ->
-                                ShelfItem(app, account, covers, album.id, album.name, null, !connection.busy) { openAlbum(album) }
-                            }
+                        records == null -> LinearProgressIndicator(Modifier.fillMaxWidth())
+                        records.isEmpty() -> MenuRow(R.drawable.ic_library, uiText(R.string.ui_browse_explore_library)) { open(LibrarySection.Songs) }
+                        else -> CoverTrio(records) { album, modifier ->
+                            SmallCover(app, account, covers, album.id, album.name, null, !connection.busy, modifier) { openAlbum(album) }
+                        }
+                    }
+                }
+                HomeBlock.Recent -> {
+                    val recent = lists?.entries?.get(SmartList.Recent).orEmpty().take(4)
+                    if (recent.isNotEmpty()) {
+                        PageHeading(block.label, uiText(R.string.ui_browse_see_all)) { open(LibrarySection.History) }
+                        recent.forEach { track ->
+                            LibraryRow(R.drawable.ic_car_music, track.title, track.artist, enabled = canPlay,
+                                artwork = { TrackThumbnail(app, account, track) }) { play(listOf(track), 0) }
+                        }
+                    }
+                    if (episodes.isNotEmpty()) {
+                        PageHeading(uiText(R.string.ui_browse_recent_podcasts), uiText(R.string.ui_browse_see_all)
+                            .takeIf { !offline }) { open(LibrarySection.Podcasts) }
+                        episodes.take(3).forEach { track ->
+                            EpisodeRow(app, account, track, null, canPlay) { play(listOf(track), 0) }
+                        }
+                    }
+                }
+                HomeBlock.MostPlayed, HomeBlock.Rediscover -> {
+                    val list = shelfLists.getValue(block)
+                    PageHeading(block.label, uiText(R.string.ui_browse_see_all)) { openMix(list) }
+                    CoverTrio(lists?.entries?.get(list).orEmpty().take(3)) { track, modifier ->
+                        SmallCover(app, account, covers, app.artworkAlbumId(track), track.title, track.artist, canPlay, modifier) {
+                            play(listOf(track), 0)
                         }
                     }
                 }
             }
         }
     }
-}
-
-@Composable
-private fun ShelfHeading(title: String, open: () -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
-        TextButton(onClick = open) { Text(uiText(R.string.ui_browse_see_all)) }
+    HomeCustomize(account, layout) {
+        layout = it
+        app.saveHomeLayout(account, it)
     }
 }
 
 @Composable
-private fun RecentEpisode(
-    app: AudiofonyxApplication, account: SavedAudioAccount, cache: LruCache<String, ImageBitmap>,
-    track: FfiTrack, enabled: Boolean, click: () -> Unit,
+private fun HeroText(title: String, detail: String?) {
+    Text(title, Modifier.semantics { heading() }, fontSize = 38.sp, lineHeight = 39.sp, letterSpacing = (-1.5).sp,
+        fontWeight = FontWeight.Bold, maxLines = 3, overflow = TextOverflow.Ellipsis)
+    if (!detail.isNullOrBlank()) Text(detail, Modifier.padding(top = 6.dp), style = MaterialTheme.typography.bodyMedium,
+        maxLines = 2, overflow = TextOverflow.Ellipsis)
+}
+
+/** The record left half way, or the one playing now. */
+@Composable
+private fun ContinueHero(playback: PlaybackUiState, picture: ImageBitmap?, playPause: () -> Unit, openPlayer: () -> Unit) {
+    val album = playback.album?.takeIf(String::isNotBlank)
+    CoverHero(picture) {
+        Column(Modifier.fillMaxWidth().clickable(onClickLabel = uiText(R.string.ui_open_player), onClick = openPlayer)) {
+            HeroText(album ?: playback.title, listOfNotNull(playback.artist.takeIf(String::isNotBlank),
+                when {
+                    album == null -> null
+                    playback.isPlaying -> playback.title
+                    else -> stringResource(R.string.home_stopped_at, playback.title)
+                }).joinToString(" · "))
+        }
+        Row(Modifier.padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            RoundPlay(58.dp, playback.connected, uiText(if (playback.isPlaying) R.string.ui_pause else R.string.ui_continue_playing),
+                playback.isPlaying, playPause)
+            if (playback.durationMs > 0) ThickProgress(playback.positionMs.toFloat() / playback.durationMs, Modifier.weight(1f))
+        }
+    }
+}
+
+/** With nothing to continue: the mix for you, or the last record to arrive. */
+@Composable
+private fun SuggestionHero(
+    app: AudiofonyxApplication, account: SavedAudioAccount, covers: LruCache<String, ImageBitmap>,
+    mix: List<FfiTrack>, album: FfiMusicEntry?, canPlay: Boolean,
+    play: (List<FfiTrack>, Int) -> Unit, openAlbum: (FfiMusicEntry) -> Unit,
 ) {
+    val personal = mix.isNotEmpty()
+    val art = if (personal) mix.firstNotNullOfOrNull(app::artworkAlbumId) else album?.id
+    CoverHero(rememberArtwork(app, account, art, covers, maxPixels = 800)) {
+        if (personal) {
+            HeroText(uiText(R.string.ui_browse_your_mix), songCount(mix.size))
+            Row(Modifier.padding(top = 12.dp)) { RoundPlay(58.dp, canPlay, uiText(R.string.ui_play)) { play(mix, 0) } }
+        } else if (album != null) {
+            HeroText(album.name, stringResource(R.string.home_arrivals))
+            Button(onClick = { openAlbum(album) }, Modifier.padding(top = 12.dp)) { Text(uiText(R.string.ui_browse_view_album)) }
+        }
+    }
+}
+
+/** An episode with its cover and how much of it is left. */
+@Composable
+internal fun EpisodeRow(
+    app: AudiofonyxApplication, account: SavedAudioAccount, track: FfiTrack, note: String?, enabled: Boolean, click: () -> Unit,
+) {
+    val checkpoint = episodeCheckpoint(app, account, track)
+    val duration = track.playableSeconds()?.let { (it * 1000).toLong() }
+    val detail = when {
+        checkpoint < 0 -> uiText(R.string.ui_played)
+        checkpoint > 0 -> episodeProgressLabel(checkpoint, duration)
+        else -> note
+    }
+    LibraryRow(R.drawable.ic_podcast, track.title,
+        listOfNotNull(track.artist, detail).filter(String::isNotBlank).joinToString(" · "), enabled = enabled,
+        artwork = {
+            if (track.hasCover) TrackThumbnail(app, account, track)
+            else CoverPicture(null, R.drawable.ic_podcast, Modifier.size(50.dp).clip(ButtonShape))
+        }, onClick = click)
+}
+
+@Composable
+internal fun episodeCheckpoint(app: AudiofonyxApplication, account: SavedAudioAccount, track: FfiTrack): Long {
     val checkpoint by produceState(0L, account, track.id) {
         value = withContext(Dispatchers.IO) {
             val current = app.savedPlayback(account)?.takeIf { it.currentTrack.id == track.id }?.positionMs ?: 0L
             LocalEpisodeProgress(app).checkpoint(account, track.id, current)
         }
     }
-    val duration = track.durationSeconds?.takeIf { it.isFinite() && it > 0 }?.let { (it * 1000).toLong() }
-    val detail = when {
-        checkpoint < 0 -> uiText(R.string.ui_played)
-        checkpoint > 0 -> episodeProgressLabel(checkpoint, duration)
-        else -> track.artist
-    }
-    ShelfItem(app, account, cache, track.id, track.title, detail, enabled, CarArtKind.Track,
-        progress = duration?.takeIf { it > 0 && checkpoint > 0 }?.let { (checkpoint.toFloat() / it).coerceIn(0f, 1f) },
-        click = click)
+    return checkpoint
 }
 
 @Composable
-private fun ShelfItem(
-    app: AudiofonyxApplication, account: SavedAudioAccount, cache: LruCache<String, ImageBitmap>,
-    albumId: String?, title: String, artist: String?, enabled: Boolean,
-    kind: CarArtKind = CarArtKind.Album, progress: Float? = null, click: () -> Unit,
+private fun SmallCover(
+    app: AudiofonyxApplication, account: SavedAudioAccount, cache: LruCache<String, ImageBitmap>, albumId: String?,
+    title: String, artist: String?, enabled: Boolean, modifier: Modifier, click: () -> Unit,
 ) {
-    Surface(onClick = click, enabled = enabled, modifier = Modifier.width(136.dp), shape = MaterialTheme.shapes.medium) {
-        Column {
-            Box(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium)) {
-                AlbumCover(app, account, albumId, cache, Modifier.fillMaxWidth(), kind)
-                if (progress != null) LinearProgressIndicator(progress = { progress }, color = Mint,
-                    trackColor = Ink.copy(alpha = .7f), modifier = Modifier.fillMaxWidth().height(4.dp).align(Alignment.BottomCenter))
-            }
-            Text(title, Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleSmall,
-                maxLines = if (artist == null) 2 else 1, overflow = TextOverflow.Ellipsis)
-            if (!artist.isNullOrBlank()) Text(artist, style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        }
-    }
-}
-
-
-@Composable
-private fun HomeFeature(
-    app: AudiofonyxApplication, account: SavedAudioAccount, covers: LruCache<String, ImageBitmap>,
-    mix: List<FfiTrack>, mixArt: List<String>, feature: FfiMusicEntry?, canPlay: Boolean, busy: Boolean,
-    play: (List<FfiTrack>, Int) -> Unit, openAlbum: (FfiMusicEntry) -> Unit,
-) {
-    val personal = mix.isNotEmpty()
-    Surface(onClick = { if (personal) play(mix, 0) else feature?.let(openAlbum) },
-        enabled = if (personal) canPlay else !busy, shape = MaterialTheme.shapes.extraLarge,
-        contentColor = Color.White) {
-        val art = if (personal) mixArt else listOfNotNull(feature?.id)
-        val background = rememberArtwork(app, account, art.firstOrNull(), covers)
-        BoxWithConstraints(Modifier.fillMaxWidth().background(Color(0xFF173342))) {
-            val compact = maxWidth < 320.dp
-            Crossfade(background, Modifier.matchParentSize(), animationSpec = motion(300), label = uiText(R.string.ui_browse_cover_background)) { image ->
-                if (image != null) Image(image, null, Modifier.fillMaxSize().blur(24.dp), contentScale = ContentScale.Crop)
-            }
-            Box(Modifier.matchParentSize().background(Brush.horizontalGradient(
-                listOf(Color(0xFA101B32), Color(0xD1153441), Color(0x8221605D)))))
-            Row(Modifier.fillMaxWidth()
-                .padding(20.dp), verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(9.dp)) {
-                    Text(if (personal) uiText(R.string.ui_browse_for_you) else uiText(R.string.ui_browse_your_library), letterSpacing = 1.5.sp,
-                        style = MaterialTheme.typography.labelSmall, color = Mint)
-                    Text(if (personal) uiText(R.string.ui_browse_your_mix) else feature?.name.orEmpty(),
-                        style = MaterialTheme.typography.headlineSmall, maxLines = 3, overflow = TextOverflow.Ellipsis)
-                    Surface(shape = CircleShape, color = Mint, contentColor = Color(0xFF10243B)) {
-                        Row(Modifier.padding(horizontal = 12.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Icon(painterResource(if (personal) R.drawable.ic_play else R.drawable.ic_library), null, Modifier.size(18.dp))
-                            Text(if (personal) uiText(R.string.ui_listen) else uiText(R.string.ui_browse_view_album), Modifier.padding(start = 4.dp),
-                                style = MaterialTheme.typography.labelLarge)
-                        }
-                    }
-                }
-                if (!compact) Box(Modifier.size(106.dp), contentAlignment = Alignment.Center) {
-                    if (art.isEmpty()) MixCover(SmartList.Mix)
-                    art.asReversed().forEachIndexed { index, id ->
-                        AlbumCover(app, account, id, covers, Modifier.size(92.dp)
-                            .rotate(if (index == 0) 10f else -8f).shadow(10.dp, MaterialTheme.shapes.medium)
-                            .clip(MaterialTheme.shapes.medium))
-                    }
-                }
-            }
-        }
+    Column(modifier.clip(SmallTileShape).clickable(enabled = enabled, onClick = click)) {
+        AlbumCover(app, account, albumId, cache, Modifier.fillMaxWidth().clip(CoverShape), CarArtKind.Album)
+        Text(title, Modifier.padding(top = 7.dp), style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        if (!artist.isNullOrBlank()) Text(artist, style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }

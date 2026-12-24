@@ -5,9 +5,7 @@
     <string name="community_notifications">Notifications</string>
     <string name="community_artists">Artistes</string>
     <string name="community_back">Retour à l’accueil</string>
-    <string name="community_catalog_explain">Explorez le catalogue externe. Les titres ne se lisent pas depuis cet écran.</string>
     <string name="community_catalog_search">Rechercher dans le catalogue externe</string>
-    <string name="community_search_action">Rechercher</string>
     <string name="community_back_trending">Voir les tendances</string>
     <string name="community_trending">Tendances</string>
     <string name="community_results">Résultats pour %1$s</string>

@@ -20,7 +20,6 @@
     <string name="browse_detail_error">Αυτό το περιεχόμενο δεν φορτώθηκε.</string>
     <string name="browse_retry">Προσπάθεια ξανά</string>
     <string name="browse_detail_loading">Φόρτωση λεπτομερειών…</string>
-    <string name="browse_track_count">Τραγούδια: %1$d</string>
     <string name="browse_compilation">Άλμπουμ συλλογής</string>
     <string name="browse_play_album">Αναπαραγωγή άλμπουμ</string>
     <string name="browse_back_albums">Πίσω στα άλμπουμ</string>
@@ -41,15 +40,9 @@
     <string name="browse_back_artist">Πίσω στον καλλιτέχνη</string>
     <string name="browse_back_named">Πίσω: %1$s</string>
     <string name="browse_back_artists">Πίσω στους καλλιτέχνες</string>
-    <string name="browse_artist_category">ΚΑΛΛΙΤΕΧΝΗΣ</string>
     <string name="browse_songs">Τραγούδια</string>
     <string name="browse_no_artist_albums">Δεν υπάρχουν άλμπουμ αυτού του καλλιτέχνη στη βιβλιοθήκη.</string>
     <string name="browse_no_artist_songs">Δεν υπάρχουν τραγούδια αυτού του καλλιτέχνη στη βιβλιοθήκη.</string>
-    <string name="browse_open_artist">Άνοιγμα σελίδας καλλιτέχνη</string>
-    <plurals name="browse_loaded_albums">
-        <item quantity="one">Φορτώθηκε %1$d άλμπουμ</item>
-        <item quantity="other">Φορτώθηκαν %1$d άλμπουμ</item>
-    </plurals>
     <plurals name="browse_album_count">
         <item quantity="one">%1$d άλμπουμ</item>
         <item quantity="other">%1$d άλμπουμ</item>
@@ -62,4 +55,16 @@
         <item quantity="one">%1$d στοιχείο</item>
         <item quantity="other">%1$d στοιχεία</item>
     </plurals>
+    <string name="browse_apply">Εφαρμογή</string>
+    <string name="browse_filter_sort">Φίλτρα και ταξινόμηση</string>
+    <string name="browse_list_options">Επιλογές λίστας</string>
+    <string name="browse_shuffle">Τυχαία</string>
+    <string name="home_arrivals">Μόλις έφτασαν</string>
+    <string name="home_hours">%1$d ώ.</string>
+    <string name="home_minutes">%1$d λ.</string>
+    <string name="home_stopped_at">Σταμάτησες στο «%1$s»</string>
+    <string name="home_time">Πόσο χρόνο έχεις;</string>
+    <string name="home_time_empty">Δεν υπάρχουν ακόμη τραγούδια που να χωρούν σε αυτόν τον χρόνο.</string>
+    <string name="podcast_new_episodes">Νέα επεισόδια</string>
+    <string name="podcast_shows">Εκπομπές</string>
 </resources>

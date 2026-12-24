@@ -5,9 +5,7 @@
     <string name="community_notifications">알림</string>
     <string name="community_artists">아티스트</string>
     <string name="community_back">홈으로 돌아가기</string>
-    <string name="community_catalog_explain">외부 카탈로그를 둘러보세요. 이 화면에서는 곡을 재생할 수 없습니다.</string>
     <string name="community_catalog_search">외부 카탈로그 검색</string>
-    <string name="community_search_action">검색</string>
     <string name="community_back_trending">인기 음악 보기</string>
     <string name="community_trending">지금 인기</string>
     <string name="community_results">%1$s 검색 결과</string>

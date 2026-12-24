@@ -45,7 +45,6 @@
     <string name="ui_delete_playlist">Playlist löschen</string>
     <string name="ui_delete_playlist_confirm">Diese Playlist löschen?</string>
     <string name="ui_delete_playlist_failed">Die Playlist konnte nicht gelöscht werden.</string>
-    <string name="ui_destination">Ziel</string>
     <string name="ui_disc_and_number">CD %1$s · %2$s</string>
     <string name="ui_disc_number">CD %1$d</string>
     <string name="ui_discography">Diskografie</string>
@@ -93,13 +92,10 @@
     <string name="ui_history">Verlauf</string>
     <string name="ui_home_customize">Startseite anpassen</string>
     <string name="ui_home_feature">Empfohlen</string>
-    <string name="ui_home_links">Schnellzugriff</string>
     <string name="ui_home_recent">Zuletzt gehört</string>
     <string name="ui_home_reset">Reihenfolge und Bereiche zurücksetzen</string>
     <string name="ui_jump_current_track">Zum aktuellen Song, Position %1$d</string>
-    <string name="ui_jump_disc">Zu CD %1$d, %2$s</string>
     <string name="ui_jump_next_track">Nächsten Song finden · %1$d</string>
-    <string name="ui_library_section">Bibliotheksbereich</string>
     <string name="ui_list_view">Listenansicht</string>
     <string name="ui_listen">Anhören</string>
     <string name="ui_lyric_advance">%1$d ms früher</string>
@@ -157,10 +153,8 @@
     <string name="ui_per_track">Pro Song</string>
     <string name="ui_play">Abspielen</string>
     <string name="ui_play_again_queue">Warteschlange erneut abspielen</string>
-    <string name="ui_play_album">Album abspielen</string>
     <string name="ui_play_named">%1$s abspielen</string>
     <string name="ui_play_next">Als Nächstes abspielen</string>
-    <string name="ui_play_playlist">Playlist abspielen</string>
     <string name="ui_playback">Wiedergabe</string>
     <string name="ui_playback_position">Wiedergabeposition</string>
     <string name="ui_playback_queue">Warteschlange</string>

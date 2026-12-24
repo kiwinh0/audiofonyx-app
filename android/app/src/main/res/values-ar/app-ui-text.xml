@@ -45,7 +45,6 @@
     <string name="ui_delete_playlist">حذف قائمة التشغيل</string>
     <string name="ui_delete_playlist_confirm">حذف قائمة التشغيل هذه؟</string>
     <string name="ui_delete_playlist_failed">تعذّر حذف قائمة التشغيل.</string>
-    <string name="ui_destination">الوجهة</string>
     <string name="ui_disc_and_number">القرص %1$s · %2$s</string>
     <string name="ui_disc_number">القرص %1$d</string>
     <string name="ui_discography">قائمة الأعمال</string>
@@ -93,13 +92,10 @@
     <string name="ui_history">السجل</string>
     <string name="ui_home_customize">تخصيص الرئيسية</string>
     <string name="ui_home_feature">مميّز</string>
-    <string name="ui_home_links">الاختصارات</string>
     <string name="ui_home_recent">استمعت إليها مؤخرًا</string>
     <string name="ui_home_reset">إعادة ضبط الترتيب والأقسام</string>
     <string name="ui_jump_current_track">الانتقال إلى الأغنية الحالية، الموضع %1$d</string>
-    <string name="ui_jump_disc">الانتقال إلى القرص %1$d، %2$s</string>
     <string name="ui_jump_next_track">البحث عن الأغنية التالية · %1$d</string>
-    <string name="ui_library_section">قسم المكتبة</string>
     <string name="ui_list_view">عرض كقائمة</string>
     <string name="ui_listen">استماع</string>
     <string name="ui_lyric_advance">تقديم %1$d م.ث</string>
@@ -157,10 +153,8 @@
     <string name="ui_per_track">حسب الأغنية</string>
     <string name="ui_play">تشغيل</string>
     <string name="ui_play_again_queue">إعادة تشغيل قائمة الانتظار</string>
-    <string name="ui_play_album">تشغيل الألبوم</string>
     <string name="ui_play_named">تشغيل %1$s</string>
     <string name="ui_play_next">تشغيل تاليًا</string>
-    <string name="ui_play_playlist">تشغيل قائمة التشغيل</string>
     <string name="ui_playback">التشغيل</string>
     <string name="ui_playback_position">موضع التشغيل</string>
     <string name="ui_playback_queue">قائمة انتظار التشغيل</string>

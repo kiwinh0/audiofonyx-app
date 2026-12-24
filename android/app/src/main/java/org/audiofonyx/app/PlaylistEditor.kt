@@ -1,11 +1,14 @@
 package org.audiofonyx.app
 
+import androidx.compose.ui.res.stringResource
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Box
 import android.util.LruCache
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Surface
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.text.style.TextOverflow
 import org.audiofonyx.app.playback.CarArtKind
@@ -22,13 +25,11 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -69,9 +70,11 @@ private fun PlaylistCover(
 internal fun PlaylistLibrary(
     app: AudiofonyxApplication,
     account: SavedAudioAccount,
+    offline: Boolean,
     canEditQueue: Boolean,
     play: (List<FfiTrack>, Int) -> Unit,
     enqueue: (FfiTrack, Boolean) -> Unit,
+    open: (LibrarySection) -> Unit,
 ) {
     val revision by app.playlistRevision.collectAsState()
     var selected by remember(account) { mutableStateOf<FfiMusicPlaylist?>(null) }
@@ -80,9 +83,10 @@ internal fun PlaylistLibrary(
     var lists by remember(account) { mutableStateOf(emptyList<FfiMusicPlaylist>()) }
     var loading by remember(account) { mutableStateOf(true) }
     var failed by remember(account) { mutableStateOf(false) }
-    LaunchedEffect(account, revision, retry) {
-        loading = true
+    LaunchedEffect(account, revision, retry, offline) {
+        loading = !offline
         failed = false
+        if (offline) return@LaunchedEffect
         try {
             lists = app.browsePlaylists(account)
         } catch (cancelled: CancellationException) {
@@ -98,25 +102,23 @@ internal fun PlaylistLibrary(
     val playlist = selected
     BackHandler(playlist != null) { selected = null }
     if (playlist != null) {
-        TextButton(onClick = { selected = null }) { Text(uiText(R.string.ui_back_to_playlists)) }
-        key(revision) {
-            CollectionHeader(uiText(R.string.ui_playlist).uppercase(AppUiText.locale()), playlist.name, artwork = { modifier ->
-                PlaylistCover(app, account, playlist, covers, modifier, 400)
-            })
-        }
-        CollectionDownload(app, account, "playlist:${playlist.id}", uiText(R.string.ui_download_playlist)) { start, limit ->
-            app.downloadCollectionPage(account, playlist.id, playlist = true, start, limit)
-        }
-        key(playlist.id) {
-            PlaylistTracks(app, account, playlist, revision, canEditQueue, play, enqueue,
-                renamed = { newId, name -> selected = playlist.copy(id = newId, name = name) },
-                deleted = { selected = null })
+        PageFrame(playlist.name, uiText(R.string.ui_back_to_playlists), cover = true) { selected = null }
+        CoverPage(playlist.name, uiText(R.string.ui_playlist), play = null, cover = { modifier ->
+            key(revision) { PlaylistCover(app, account, playlist, covers, modifier, 800) }
+        }) {
+            key(playlist.id) {
+                PlaylistTracks(app, account, playlist, revision, canEditQueue, play, enqueue,
+                    renamed = { newId, name -> selected = playlist.copy(id = newId, name = name) },
+                    deleted = { selected = null })
+            }
         }
         return
     }
 
-    Row(Modifier.fillMaxWidth().padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(uiText(R.string.ui_your_playlists), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
+    OwnBands(app, account, covers, open)
+    if (offline) return
+    Row(Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(uiText(R.string.ui_your_playlists), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
         if (app.canManagePlaylists(account)) {
             Button(onClick = { creating = true }) { Text(uiText(R.string.ui_new_playlist)) }
         }
@@ -125,29 +127,17 @@ internal fun PlaylistLibrary(
         loading -> LinearProgressIndicator(Modifier.fillMaxWidth())
         failed -> {
             Notice(uiText(R.string.ui_playlists_load_failed), error = true)
-            androidx.compose.material3.OutlinedButton(onClick = { retry++ }) { Text(uiText(R.string.ui_retry)) }
+            OutlinedButton(onClick = { retry++ }) { Text(uiText(R.string.ui_retry)) }
         }
         lists.isEmpty() -> EmptyState(R.drawable.ic_car_playlist, uiText(R.string.ui_no_playlists),
             if (app.canManagePlaylists(account)) uiText(R.string.ui_playlists_create_help) else uiText(R.string.ui_playlists_server_help))
     }
-    LazyColumn(Modifier.fillMaxWidth().heightIn(max = 480.dp)) {
+    LazyColumn(Modifier.fillMaxWidth().heightIn(max = LocalPageHeight.current), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         items(lists, key = { it.id }) { item ->
-            Surface(onClick = { selected = item }, shape = MaterialTheme.shapes.large,
-                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
-                Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    key(revision) {
-                        PlaylistCover(app, account, item, covers,
-                            Modifier.size(62.dp).clip(MaterialTheme.shapes.medium), 180)
-                    }
-                    Column(Modifier.weight(1f)) {
-                        Text(item.name, style = MaterialTheme.typography.titleMedium, maxLines = 2,
-                            overflow = TextOverflow.Ellipsis)
-                        if (item.trackIds.isNotEmpty()) Text(songCount(item.trackIds.size),
-                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                }
+            key(revision) {
+                CollectionBand(app, account, item.name, songCount(item.trackIds.size).takeIf { item.trackIds.isNotEmpty() },
+                    if (item.coverTrackIds.isEmpty()) listOf(CarArtKind.Playlist to item.id)
+                    else item.coverTrackIds.take(3).map { CarArtKind.Track to it }, covers, R.drawable.ic_car_playlist) { selected = item }
             }
         }
     }
@@ -187,17 +177,32 @@ private fun PlaylistTracks(
             FfiPlaylistPermissions(editTracks = false, rename = false, reorder = false)
         }
     }
-    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        if (permissions?.editTracks == true) {
-            TextButton(onClick = { edit = !edit }) { Text(if (edit) uiText(R.string.ui_done_editing) else uiText(R.string.ui_edit_songs)) }
+    val canEdit = permissions?.editTracks == true
+    val canRename = permissions?.rename == true
+    var options by remember(account, playlist.id) { mutableStateOf(false) }
+    val downloadId = "playlist:${playlist.id}"
+    val downloadLabel = uiText(R.string.ui_download_playlist)
+    val tools: @Composable RowScope.() -> Unit = {
+        val count = if (canEdit || canRename) 4 else 3
+        CollectionDownloadAction(app, account, downloadId, downloadLabel, 2, count) { start, limit ->
+            app.downloadCollectionPage(account, playlist.id, playlist = true, start, limit)
         }
-        if (permissions?.rename == true && !edit) {
-            TextButton(onClick = { rename = true }, enabled = !deleting) { Text(uiText(R.string.ui_rename)) }
-            if (permissions?.editTracks == true) {
-                TextButton(onClick = { confirmDelete = true }, enabled = !deleting) { Text(uiText(R.string.ui_delete_playlist)) }
+        val row = this
+        if (count == 4) Box {
+            row.ConnectedAction(R.drawable.ic_more, stringResource(R.string.browse_list_options), 3, count, enabled = !deleting) { options = true }
+            DropdownMenu(options, onDismissRequest = { options = false }, shape = ButtonShape) {
+                if (canEdit) DropdownMenuItem(text = { Text(uiText(R.string.ui_edit_songs)) }, onClick = { options = false; edit = true })
+                if (canRename) DropdownMenuItem(text = { Text(uiText(R.string.ui_rename)) }, onClick = { options = false; rename = true })
+                if (canRename && canEdit) DropdownMenuItem(
+                    text = { Text(uiText(R.string.ui_delete_playlist), color = MaterialTheme.colorScheme.error) },
+                    onClick = { options = false; confirmDelete = true })
             }
         }
     }
+    if (edit) ConnectedActions {
+        ConnectedAction(R.drawable.ic_car_playlist, uiText(R.string.ui_done_editing), 0, 1, named = true) { edit = false }
+    }
+    CollectionDownloadStatus(app, account, downloadId, downloadLabel)
     if (deleteFailed) Notice(uiText(R.string.ui_delete_playlist_failed), error = true)
     if (confirmDelete) AlertDialog(
         onDismissRequest = { if (!deleting) confirmDelete = false },
@@ -237,7 +242,7 @@ private fun PlaylistTracks(
     } else {
         key(playlist.id, revision) {
             CollectionPlayback(app, account, playlist.id, playlist = true, canEditQueue, play, enqueue,
-                readEditableEntries = permissions?.editTracks == true)
+                readEditableEntries = canEdit, tools = tools)
         }
     }
 }
@@ -322,7 +327,7 @@ private fun EditableEntries(app: AudiofonyxApplication, account: SavedAudioAccou
     if (!canReorder && rows.size > 1) SettingHint(uiText(R.string.ui_playlist_reorder_help))
     val songs = remember(rows) { rows.map { it.track } }
     val matches = key(account, id) { PlaylistSearch(songs) }
-    LazyColumn(Modifier.fillMaxWidth().heightIn(max = 480.dp)) {
+    LazyColumn(Modifier.fillMaxWidth().heightIn(max = LocalPageHeight.current)) {
         items(matches, key = { it }) { index ->
             val entry = rows[index]
             Column(Modifier.fillMaxWidth()) {
@@ -545,15 +550,7 @@ internal fun PlaylistSearch(tracks: List<FfiTrack>): List<Int> {
         }
     }
     if (tracks.isNotEmpty() || query.isNotEmpty()) {
-        OutlinedTextField(
-            value = query, onValueChange = { query = it }, singleLine = true,
-            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-            label = { Text(uiText(R.string.ui_playlist_search)) },
-            placeholder = { Text(uiText(R.string.ui_search_track_hint), maxLines = 1, overflow = TextOverflow.Ellipsis) },
-            trailingIcon = {
-                if (query.isNotEmpty()) PlayerAction(R.drawable.ic_clear, uiText(R.string.ui_clear_search)) { query = "" }
-            },
-        )
+        FindField(query, uiText(R.string.ui_playlist_search), { query = it })
         val summary = when {
             positions.isEmpty() -> uiText(R.string.ui_no_matches)
             term.isNotEmpty() -> uiText(R.string.ui_playlist_original_positions, positions.size, tracks.size)

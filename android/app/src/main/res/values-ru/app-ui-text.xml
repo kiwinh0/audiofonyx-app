@@ -45,7 +45,6 @@
     <string name="ui_delete_playlist">Удалить плейлист</string>
     <string name="ui_delete_playlist_confirm">Удалить этот плейлист?</string>
     <string name="ui_delete_playlist_failed">Не удалось удалить плейлист.</string>
-    <string name="ui_destination">Раздел</string>
     <string name="ui_disc_and_number">Диск %1$s · %2$s</string>
     <string name="ui_disc_number">Диск %1$d</string>
     <string name="ui_discography">Дискография</string>
@@ -93,13 +92,10 @@
     <string name="ui_history">История</string>
     <string name="ui_home_customize">Настроить главную</string>
     <string name="ui_home_feature">Рекомендуем</string>
-    <string name="ui_home_links">Быстрый доступ</string>
     <string name="ui_home_recent">Недавно прослушано</string>
     <string name="ui_home_reset">Сбросить порядок и разделы</string>
     <string name="ui_jump_current_track">К текущему треку, позиция %1$d</string>
-    <string name="ui_jump_disc">К диску %1$d, %2$s</string>
     <string name="ui_jump_next_track">К следующему треку · %1$d</string>
-    <string name="ui_library_section">Раздел медиатеки</string>
     <string name="ui_list_view">Списком</string>
     <string name="ui_listen">Слушать</string>
     <string name="ui_lyric_advance">Раньше на %1$d мс</string>
@@ -157,10 +153,8 @@
     <string name="ui_per_track">По треку</string>
     <string name="ui_play">Слушать</string>
     <string name="ui_play_again_queue">Включить очередь снова</string>
-    <string name="ui_play_album">Слушать альбом</string>
     <string name="ui_play_named">Слушать «%1$s»</string>
     <string name="ui_play_next">Играть следующим</string>
-    <string name="ui_play_playlist">Слушать плейлист</string>
     <string name="ui_playback">Воспроизведение</string>
     <string name="ui_playback_position">Позиция воспроизведения</string>
     <string name="ui_playback_queue">Очередь воспроизведения</string>

@@ -45,7 +45,6 @@
     <string name="ui_delete_playlist">Hapus playlist</string>
     <string name="ui_delete_playlist_confirm">Hapus playlist ini?</string>
     <string name="ui_delete_playlist_failed">Tidak dapat menghapus playlist.</string>
-    <string name="ui_destination">Tujuan</string>
     <string name="ui_disc_and_number">Disk %1$s · %2$s</string>
     <string name="ui_disc_number">Disk %1$d</string>
     <string name="ui_discography">Diskografi</string>
@@ -93,13 +92,10 @@
     <string name="ui_history">Riwayat</string>
     <string name="ui_home_customize">Sesuaikan beranda</string>
     <string name="ui_home_feature">Pilihan</string>
-    <string name="ui_home_links">Pintasan</string>
     <string name="ui_home_recent">Baru diputar</string>
     <string name="ui_home_reset">Atur ulang urutan dan bagian</string>
     <string name="ui_jump_current_track">Buka lagu saat ini, posisi %1$d</string>
-    <string name="ui_jump_disc">Buka disk %1$d, %2$s</string>
     <string name="ui_jump_next_track">Cari lagu berikutnya · %1$d</string>
-    <string name="ui_library_section">Bagian pustaka</string>
     <string name="ui_list_view">Tampilan daftar</string>
     <string name="ui_listen">Dengarkan</string>
     <string name="ui_lyric_advance">Majukan %1$d md</string>
@@ -157,10 +153,8 @@
     <string name="ui_per_track">Per lagu</string>
     <string name="ui_play">Putar</string>
     <string name="ui_play_again_queue">Putar ulang antrean</string>
-    <string name="ui_play_album">Putar album</string>
     <string name="ui_play_named">Putar %1$s</string>
     <string name="ui_play_next">Putar berikutnya</string>
-    <string name="ui_play_playlist">Putar playlist</string>
     <string name="ui_playback">Pemutaran</string>
     <string name="ui_playback_position">Posisi pemutaran</string>
     <string name="ui_playback_queue">Antrean pemutaran</string>

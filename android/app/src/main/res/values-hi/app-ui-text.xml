@@ -45,7 +45,6 @@
     <string name="ui_delete_playlist">प्लेलिस्ट मिटाएँ</string>
     <string name="ui_delete_playlist_confirm">यह प्लेलिस्ट मिटाएँ?</string>
     <string name="ui_delete_playlist_failed">प्लेलिस्ट मिटाई नहीं जा सकी।</string>
-    <string name="ui_destination">कहाँ</string>
     <string name="ui_disc_and_number">डिस्क %1$s · %2$s</string>
     <string name="ui_disc_number">डिस्क %1$d</string>
     <string name="ui_discography">डिस्कोग्राफ़ी</string>
@@ -93,13 +92,10 @@
     <string name="ui_history">इतिहास</string>
     <string name="ui_home_customize">होम अपनी पसंद का बनाएँ</string>
     <string name="ui_home_feature">खास</string>
-    <string name="ui_home_links">शॉर्टकट</string>
     <string name="ui_home_recent">हाल में सुने गए</string>
     <string name="ui_home_reset">क्रम और सेक्शन रीसेट करें</string>
     <string name="ui_jump_current_track">मौजूदा ट्रैक पर जाएँ, पोज़ीशन %1$d</string>
-    <string name="ui_jump_disc">डिस्क %1$d पर जाएँ, %2$s</string>
     <string name="ui_jump_next_track">अगला ट्रैक खोजें · %1$d</string>
-    <string name="ui_library_section">लाइब्रेरी सेक्शन</string>
     <string name="ui_list_view">सूची व्यू</string>
     <string name="ui_listen">सुनें</string>
     <string name="ui_lyric_advance">%1$d ms पहले करें</string>
@@ -157,10 +153,8 @@
     <string name="ui_per_track">ट्रैक के हिसाब से</string>
     <string name="ui_play">चलाएँ</string>
     <string name="ui_play_again_queue">क्यू फिर से चलाएँ</string>
-    <string name="ui_play_album">एल्बम चलाएँ</string>
     <string name="ui_play_named">%1$s चलाएँ</string>
     <string name="ui_play_next">इसके बाद चलाएँ</string>
-    <string name="ui_play_playlist">प्लेलिस्ट चलाएँ</string>
     <string name="ui_playback">प्लेबैक</string>
     <string name="ui_playback_position">प्लेबैक पोज़ीशन</string>
     <string name="ui_playback_queue">प्लेबैक क्यू</string>

@@ -20,7 +20,6 @@
     <string name="browse_detail_error">Kan deze inhoud niet laden.</string>
     <string name="browse_retry">Opnieuw proberen</string>
     <string name="browse_detail_loading">Details laden…</string>
-    <string name="browse_track_count">Nummers: %1$d</string>
     <string name="browse_compilation">Verzamelalbum</string>
     <string name="browse_play_album">Album afspelen</string>
     <string name="browse_back_albums">Terug naar albums</string>
@@ -41,15 +40,9 @@
     <string name="browse_back_artist">Terug naar artiest</string>
     <string name="browse_back_named">Terug naar %1$s</string>
     <string name="browse_back_artists">Terug naar artiesten</string>
-    <string name="browse_artist_category">ARTIEST</string>
     <string name="browse_songs">Nummers</string>
     <string name="browse_no_artist_albums">Er staan geen albums van deze artiest in de bibliotheek.</string>
     <string name="browse_no_artist_songs">Er staan geen nummers van deze artiest in de bibliotheek.</string>
-    <string name="browse_open_artist">Artiestpagina openen</string>
-    <plurals name="browse_loaded_albums">
-        <item quantity="one">%1$d album geladen</item>
-        <item quantity="other">%1$d albums geladen</item>
-    </plurals>
     <plurals name="browse_album_count">
         <item quantity="one">%1$d album</item>
         <item quantity="other">%1$d albums</item>
@@ -62,4 +55,16 @@
         <item quantity="one">%1$d item</item>
         <item quantity="other">%1$d items</item>
     </plurals>
+    <string name="browse_apply">Toepassen</string>
+    <string name="browse_filter_sort">Filteren en sorteren</string>
+    <string name="browse_list_options">Opties van de playlist</string>
+    <string name="browse_shuffle">Shuffle</string>
+    <string name="home_arrivals">Net binnen</string>
+    <string name="home_hours">%1$d u</string>
+    <string name="home_minutes">%1$d min</string>
+    <string name="home_stopped_at">Je was gebleven bij ‘%1$s’</string>
+    <string name="home_time">Hoeveel tijd heb je?</string>
+    <string name="home_time_empty">Er zijn nog geen nummers die in deze tijd passen.</string>
+    <string name="podcast_new_episodes">Nieuwe afleveringen</string>
+    <string name="podcast_shows">Programma’s</string>
 </resources>

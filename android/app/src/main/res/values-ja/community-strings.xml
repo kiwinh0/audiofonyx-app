@@ -5,9 +5,7 @@
     <string name="community_notifications">通知</string>
     <string name="community_artists">アーティスト</string>
     <string name="community_back">ホームに戻る</string>
-    <string name="community_catalog_explain">外部カタログを見て回れます。この画面では曲を再生できません。</string>
     <string name="community_catalog_search">外部カタログを検索</string>
-    <string name="community_search_action">検索</string>
     <string name="community_back_trending">トレンドを表示</string>
     <string name="community_trending">トレンド</string>
     <string name="community_results">%1$sの検索結果</string>

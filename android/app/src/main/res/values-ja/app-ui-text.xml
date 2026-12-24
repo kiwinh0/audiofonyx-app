@@ -45,7 +45,6 @@
     <string name="ui_delete_playlist">プレイリストを削除</string>
     <string name="ui_delete_playlist_confirm">このプレイリストを削除しますか？</string>
     <string name="ui_delete_playlist_failed">プレイリストを削除できませんでした。</string>
-    <string name="ui_destination">移動先</string>
     <string name="ui_disc_and_number">ディスク%1$s · %2$s</string>
     <string name="ui_disc_number">ディスク%1$d</string>
     <string name="ui_discography">ディスコグラフィー</string>
@@ -93,13 +92,10 @@
     <string name="ui_history">履歴</string>
     <string name="ui_home_customize">ホームをカスタマイズ</string>
     <string name="ui_home_feature">注目</string>
-    <string name="ui_home_links">ショートカット</string>
     <string name="ui_home_recent">最近再生した項目</string>
     <string name="ui_home_reset">順番と項目をリセット</string>
     <string name="ui_jump_current_track">現在の曲へ移動（%1$d番目）</string>
-    <string name="ui_jump_disc">ディスク%1$dへ移動、%2$s</string>
     <string name="ui_jump_next_track">次の曲を表示 · %1$d</string>
-    <string name="ui_library_section">ライブラリの項目</string>
     <string name="ui_list_view">リスト表示</string>
     <string name="ui_listen">聴く</string>
     <string name="ui_lyric_advance">%1$dミリ秒早める</string>
@@ -157,10 +153,8 @@
     <string name="ui_per_track">曲ごと</string>
     <string name="ui_play">再生</string>
     <string name="ui_play_again_queue">キューをもう一度再生</string>
-    <string name="ui_play_album">アルバムを再生</string>
     <string name="ui_play_named">%1$sを再生</string>
     <string name="ui_play_next">次に再生</string>
-    <string name="ui_play_playlist">プレイリストを再生</string>
     <string name="ui_playback">再生</string>
     <string name="ui_playback_position">再生位置</string>
     <string name="ui_playback_queue">再生キュー</string>

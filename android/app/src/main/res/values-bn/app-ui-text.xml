@@ -45,7 +45,6 @@
     <string name="ui_delete_playlist">প্লেলিস্ট মুছুন</string>
     <string name="ui_delete_playlist_confirm">প্লেলিস্টটি মুছবেন?</string>
     <string name="ui_delete_playlist_failed">প্লেলিস্ট মোছা যায়নি।</string>
-    <string name="ui_destination">কোথায়</string>
     <string name="ui_disc_and_number">ডিস্ক %1$s · %2$s</string>
     <string name="ui_disc_number">ডিস্ক %1$d</string>
     <string name="ui_discography">ডিস্কোগ্রাফি</string>
@@ -93,13 +92,10 @@
     <string name="ui_history">ইতিহাস</string>
     <string name="ui_home_customize">হোম নিজের মতো সাজান</string>
     <string name="ui_home_feature">বিশেষ</string>
-    <string name="ui_home_links">শর্টকাট</string>
     <string name="ui_home_recent">সম্প্রতি শোনা</string>
     <string name="ui_home_reset">ক্রম ও বিভাগ রিসেট করুন</string>
     <string name="ui_jump_current_track">এখনকার ট্র্যাকে যান, পজিশন %1$d</string>
-    <string name="ui_jump_disc">ডিস্ক %1$d-এ যান, %2$s</string>
     <string name="ui_jump_next_track">পরের ট্র্যাক খুঁজুন · %1$d</string>
-    <string name="ui_library_section">লাইব্রেরির বিভাগ</string>
     <string name="ui_list_view">লিস্ট ভিউ</string>
     <string name="ui_listen">শুনুন</string>
     <string name="ui_lyric_advance">%1$d ms এগিয়ে দিন</string>
@@ -157,10 +153,8 @@
     <string name="ui_per_track">ট্র্যাক অনুযায়ী</string>
     <string name="ui_play">চালান</string>
     <string name="ui_play_again_queue">কিউ আবার চালান</string>
-    <string name="ui_play_album">অ্যালবাম চালান</string>
     <string name="ui_play_named">%1$s চালান</string>
     <string name="ui_play_next">এরপর চালান</string>
-    <string name="ui_play_playlist">প্লেলিস্ট চালান</string>
     <string name="ui_playback">প্লেব্যাক</string>
     <string name="ui_playback_position">প্লেব্যাক পজিশন</string>
     <string name="ui_playback_queue">প্লেব্যাক কিউ</string>

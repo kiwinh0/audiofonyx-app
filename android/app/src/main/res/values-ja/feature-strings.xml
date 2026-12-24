@@ -20,7 +20,6 @@
     <string name="browse_detail_error">このコンテンツを読み込めませんでした。</string>
     <string name="browse_retry">もう一度試す</string>
     <string name="browse_detail_loading">詳細を読み込み中…</string>
-    <string name="browse_track_count">曲数：%1$d</string>
     <string name="browse_compilation">コンピレーション</string>
     <string name="browse_play_album">アルバムを再生</string>
     <string name="browse_back_albums">アルバム一覧に戻る</string>
@@ -41,14 +40,9 @@
     <string name="browse_back_artist">アーティストに戻る</string>
     <string name="browse_back_named">%1$sに戻る</string>
     <string name="browse_back_artists">アーティスト一覧に戻る</string>
-    <string name="browse_artist_category">アーティスト</string>
     <string name="browse_songs">曲</string>
     <string name="browse_no_artist_albums">このアーティストのアルバムはライブラリにありません。</string>
     <string name="browse_no_artist_songs">このアーティストの曲はライブラリにありません。</string>
-    <string name="browse_open_artist">アーティストの詳細を開く</string>
-    <plurals name="browse_loaded_albums">
-        <item quantity="other">アルバム%1$d枚を読み込み済み</item>
-    </plurals>
     <plurals name="browse_album_count">
         <item quantity="other">アルバム%1$d枚</item>
     </plurals>
@@ -58,4 +52,16 @@
     <plurals name="browse_item_count">
         <item quantity="other">%1$d 件</item>
     </plurals>
+    <string name="browse_apply">適用</string>
+    <string name="browse_filter_sort">絞り込みと並べ替え</string>
+    <string name="browse_list_options">プレイリストのオプション</string>
+    <string name="browse_shuffle">シャッフル</string>
+    <string name="home_arrivals">新着</string>
+    <string name="home_hours">%1$d時間</string>
+    <string name="home_minutes">%1$d分</string>
+    <string name="home_stopped_at">「%1$s」で止まっています</string>
+    <string name="home_time">どのくらい時間がありますか？</string>
+    <string name="home_time_empty">この時間に収まる曲はまだありません。</string>
+    <string name="podcast_new_episodes">新しいエピソード</string>
+    <string name="podcast_shows">番組</string>
 </resources>

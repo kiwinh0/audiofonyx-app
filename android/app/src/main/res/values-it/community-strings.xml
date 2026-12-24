@@ -5,9 +5,7 @@
     <string name="community_notifications">Notifiche</string>
     <string name="community_artists">Artisti</string>
     <string name="community_back">Torna alla Home</string>
-    <string name="community_catalog_explain">Esplora il catalogo esterno. Da questa schermata non si riproducono brani.</string>
     <string name="community_catalog_search">Cerca nel catalogo esterno</string>
-    <string name="community_search_action">Cerca</string>
     <string name="community_back_trending">Mostra le tendenze</string>
     <string name="community_trending">Di tendenza</string>
     <string name="community_results">Risultati per %1$s</string>

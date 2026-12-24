@@ -20,7 +20,6 @@
     <string name="browse_detail_error">This content could not be loaded.</string>
     <string name="browse_retry">Try again</string>
     <string name="browse_detail_loading">Loading details…</string>
-    <string name="browse_track_count">Songs: %1$d</string>
     <string name="browse_compilation">Compilation</string>
     <string name="browse_play_album">Play album</string>
     <string name="browse_back_albums">Back to albums</string>
@@ -41,15 +40,9 @@
     <string name="browse_back_artist">Back to artist</string>
     <string name="browse_back_named">Back to %1$s</string>
     <string name="browse_back_artists">Back to artists</string>
-    <string name="browse_artist_category">ARTIST</string>
     <string name="browse_songs">Songs</string>
     <string name="browse_no_artist_albums">There are no albums by this artist in the library.</string>
     <string name="browse_no_artist_songs">There are no songs by this artist in the library.</string>
-    <string name="browse_open_artist">Open artist details</string>
-    <plurals name="browse_loaded_albums">
-        <item quantity="one">%1$d album loaded</item>
-        <item quantity="other">%1$d albums loaded</item>
-    </plurals>
     <plurals name="browse_album_count">
         <item quantity="one">%1$d album</item>
         <item quantity="other">%1$d albums</item>
@@ -62,4 +55,16 @@
         <item quantity="one">%1$d item</item>
         <item quantity="other">%1$d items</item>
     </plurals>
+    <string name="browse_apply">Apply</string>
+    <string name="browse_filter_sort">Filter and sort</string>
+    <string name="browse_list_options">Playlist options</string>
+    <string name="browse_shuffle">Shuffle</string>
+    <string name="home_arrivals">Just arrived</string>
+    <string name="home_hours">%1$d h</string>
+    <string name="home_minutes">%1$d min</string>
+    <string name="home_stopped_at">You stopped at “%1$s”</string>
+    <string name="home_time">How long have you got?</string>
+    <string name="home_time_empty">No songs fit this time yet.</string>
+    <string name="podcast_new_episodes">New episodes</string>
+    <string name="podcast_shows">Shows</string>
 </resources>

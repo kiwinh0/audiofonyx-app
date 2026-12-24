@@ -20,7 +20,6 @@
     <string name="browse_detail_error">无法加载此内容。</string>
     <string name="browse_retry">重试</string>
     <string name="browse_detail_loading">正在加载详情…</string>
-    <string name="browse_track_count">歌曲：%1$d</string>
     <string name="browse_compilation">合辑</string>
     <string name="browse_play_album">播放专辑</string>
     <string name="browse_back_albums">返回专辑列表</string>
@@ -41,14 +40,9 @@
     <string name="browse_back_artist">返回艺人</string>
     <string name="browse_back_named">返回%1$s</string>
     <string name="browse_back_artists">返回艺人列表</string>
-    <string name="browse_artist_category">艺人</string>
     <string name="browse_songs">歌曲</string>
     <string name="browse_no_artist_albums">音乐库中没有该艺人的专辑。</string>
     <string name="browse_no_artist_songs">音乐库中没有该艺人的歌曲。</string>
-    <string name="browse_open_artist">打开艺人详情</string>
-    <plurals name="browse_loaded_albums">
-        <item quantity="other">已加载 %1$d 张专辑</item>
-    </plurals>
     <plurals name="browse_album_count">
         <item quantity="other">%1$d 张专辑</item>
     </plurals>
@@ -58,4 +52,16 @@
     <plurals name="browse_item_count">
         <item quantity="other">%1$d 个项目</item>
     </plurals>
+    <string name="browse_apply">应用</string>
+    <string name="browse_filter_sort">筛选和排序</string>
+    <string name="browse_list_options">播放列表选项</string>
+    <string name="browse_shuffle">随机播放</string>
+    <string name="home_arrivals">最新到达</string>
+    <string name="home_hours">%1$d 小时</string>
+    <string name="home_minutes">%1$d 分钟</string>
+    <string name="home_stopped_at">上次停在“%1$s”</string>
+    <string name="home_time">你有多少时间？</string>
+    <string name="home_time_empty">还没有适合这段时间的歌曲。</string>
+    <string name="podcast_new_episodes">新单集</string>
+    <string name="podcast_shows">节目</string>
 </resources>

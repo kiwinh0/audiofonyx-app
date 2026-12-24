@@ -20,7 +20,6 @@
     <string name="browse_detail_error">이 콘텐츠를 불러올 수 없습니다.</string>
     <string name="browse_retry">다시 시도</string>
     <string name="browse_detail_loading">상세 정보 불러오는 중…</string>
-    <string name="browse_track_count">곡: %1$d</string>
     <string name="browse_compilation">컴필레이션</string>
     <string name="browse_play_album">앨범 재생</string>
     <string name="browse_back_albums">앨범 목록으로 돌아가기</string>
@@ -41,14 +40,9 @@
     <string name="browse_back_artist">아티스트로 돌아가기</string>
     <string name="browse_back_named">돌아가기: %1$s</string>
     <string name="browse_back_artists">아티스트 목록으로 돌아가기</string>
-    <string name="browse_artist_category">아티스트</string>
     <string name="browse_songs">곡</string>
     <string name="browse_no_artist_albums">라이브러리에 이 아티스트의 앨범이 없습니다.</string>
     <string name="browse_no_artist_songs">라이브러리에 이 아티스트의 곡이 없습니다.</string>
-    <string name="browse_open_artist">아티스트 상세 정보 열기</string>
-    <plurals name="browse_loaded_albums">
-        <item quantity="other">앨범 %1$d개 불러옴</item>
-    </plurals>
     <plurals name="browse_album_count">
         <item quantity="other">앨범 %1$d개</item>
     </plurals>
@@ -58,4 +52,16 @@
     <plurals name="browse_item_count">
         <item quantity="other">%1$d개 항목</item>
     </plurals>
+    <string name="browse_apply">적용</string>
+    <string name="browse_filter_sort">필터 및 정렬</string>
+    <string name="browse_list_options">재생목록 옵션</string>
+    <string name="browse_shuffle">셔플</string>
+    <string name="home_arrivals">새로 들어온 음악</string>
+    <string name="home_hours">%1$d시간</string>
+    <string name="home_minutes">%1$d분</string>
+    <string name="home_stopped_at">‘%1$s’에서 멈췄습니다</string>
+    <string name="home_time">시간이 얼마나 있나요?</string>
+    <string name="home_time_empty">이 시간에 맞는 곡이 아직 없습니다.</string>
+    <string name="podcast_new_episodes">새 에피소드</string>
+    <string name="podcast_shows">프로그램</string>
 </resources>

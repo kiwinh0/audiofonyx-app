@@ -45,7 +45,6 @@
     <string name="ui_delete_playlist">Supprimer la playlist</string>
     <string name="ui_delete_playlist_confirm">Supprimer cette playlist ?</string>
     <string name="ui_delete_playlist_failed">Impossible de supprimer la playlist.</string>
-    <string name="ui_destination">Destination</string>
     <string name="ui_disc_and_number">Disque %1$s · %2$s</string>
     <string name="ui_disc_number">Disque %1$d</string>
     <string name="ui_discography">Discographie</string>
@@ -93,13 +92,10 @@
     <string name="ui_history">Historique</string>
     <string name="ui_home_customize">Personnaliser l’accueil</string>
     <string name="ui_home_feature">À la une</string>
-    <string name="ui_home_links">Raccourcis</string>
     <string name="ui_home_recent">Écoutés récemment</string>
     <string name="ui_home_reset">Réinitialiser l’ordre et les sections</string>
     <string name="ui_jump_current_track">Aller au titre en cours, position %1$d</string>
-    <string name="ui_jump_disc">Aller au disque %1$d, %2$s</string>
     <string name="ui_jump_next_track">Trouver le titre suivant · %1$d</string>
-    <string name="ui_library_section">Section de la bibliothèque</string>
     <string name="ui_list_view">Vue en liste</string>
     <string name="ui_listen">Écouter</string>
     <string name="ui_lyric_advance">Avancer de %1$d ms</string>
@@ -157,10 +153,8 @@
     <string name="ui_per_track">Par titre</string>
     <string name="ui_play">Lecture</string>
     <string name="ui_play_again_queue">Relancer la file d’attente</string>
-    <string name="ui_play_album">Écouter l’album</string>
     <string name="ui_play_named">Écouter %1$s</string>
     <string name="ui_play_next">Lire ensuite</string>
-    <string name="ui_play_playlist">Écouter la playlist</string>
     <string name="ui_playback">Lecture</string>
     <string name="ui_playback_position">Position de lecture</string>
     <string name="ui_playback_queue">File d’attente</string>

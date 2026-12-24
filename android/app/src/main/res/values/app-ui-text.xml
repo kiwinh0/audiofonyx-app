@@ -44,7 +44,6 @@
     <string name="ui_delete_playlist">Delete playlist</string>
     <string name="ui_delete_playlist_confirm">Delete this playlist?</string>
     <string name="ui_delete_playlist_failed">Could not delete the playlist.</string>
-    <string name="ui_destination">Destination</string>
     <string name="ui_disc_and_number">Disc %1$s · %2$s</string>
     <string name="ui_disc_number">Disc %1$d</string>
     <string name="ui_discography">Discography</string>
@@ -92,13 +91,10 @@
     <string name="ui_history">History</string>
     <string name="ui_home_customize">Customize home</string>
     <string name="ui_home_feature">Featured</string>
-    <string name="ui_home_links">Shortcuts</string>
     <string name="ui_home_recent">Recently played</string>
     <string name="ui_home_reset">Reset order and sections</string>
     <string name="ui_jump_current_track">Go to current track, position %1$d</string>
-    <string name="ui_jump_disc">Go to disc %1$d, %2$s</string>
     <string name="ui_jump_next_track">Find next track · %1$d</string>
-    <string name="ui_library_section">Library section</string>
     <string name="ui_list_view">List view</string>
     <string name="ui_listen">Listen</string>
     <string name="ui_lyric_advance">Advance %1$d ms</string>
@@ -156,10 +152,8 @@
     <string name="ui_per_track">Per track</string>
     <string name="ui_play">Play</string>
     <string name="ui_play_again_queue">Play queue again</string>
-    <string name="ui_play_album">Play album</string>
     <string name="ui_play_named">Play %1$s</string>
     <string name="ui_play_next">Play next</string>
-    <string name="ui_play_playlist">Play playlist</string>
     <string name="ui_playback">Playback</string>
     <string name="ui_playback_position">Playback position</string>
     <string name="ui_playback_queue">Playback queue</string>

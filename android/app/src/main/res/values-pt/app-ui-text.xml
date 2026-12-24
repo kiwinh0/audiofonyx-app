@@ -45,7 +45,6 @@
     <string name="ui_delete_playlist">Excluir playlist</string>
     <string name="ui_delete_playlist_confirm">Excluir esta playlist?</string>
     <string name="ui_delete_playlist_failed">Não foi possível excluir a playlist.</string>
-    <string name="ui_destination">Destino</string>
     <string name="ui_disc_and_number">Disco %1$s · %2$s</string>
     <string name="ui_disc_number">Disco %1$d</string>
     <string name="ui_discography">Discografia</string>
@@ -93,13 +92,10 @@
     <string name="ui_history">Histórico</string>
     <string name="ui_home_customize">Personalizar início</string>
     <string name="ui_home_feature">Destaque</string>
-    <string name="ui_home_links">Atalhos</string>
     <string name="ui_home_recent">Tocadas recentemente</string>
     <string name="ui_home_reset">Redefinir ordem e seções</string>
     <string name="ui_jump_current_track">Ir para a faixa atual, posição %1$d</string>
-    <string name="ui_jump_disc">Ir para o disco %1$d, %2$s</string>
     <string name="ui_jump_next_track">Encontrar próxima faixa · %1$d</string>
-    <string name="ui_library_section">Seção da biblioteca</string>
     <string name="ui_list_view">Ver em lista</string>
     <string name="ui_listen">Ouvir</string>
     <string name="ui_lyric_advance">Adiantar %1$d ms</string>
@@ -157,10 +153,8 @@
     <string name="ui_per_track">Por faixa</string>
     <string name="ui_play">Reproduzir</string>
     <string name="ui_play_again_queue">Tocar a fila de novo</string>
-    <string name="ui_play_album">Reproduzir álbum</string>
     <string name="ui_play_named">Reproduzir %1$s</string>
     <string name="ui_play_next">Tocar a seguir</string>
-    <string name="ui_play_playlist">Reproduzir playlist</string>
     <string name="ui_playback">Reprodução</string>
     <string name="ui_playback_position">Posição da reprodução</string>
     <string name="ui_playback_queue">Fila de reprodução</string>

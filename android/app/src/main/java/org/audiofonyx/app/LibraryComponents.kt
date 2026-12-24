@@ -4,7 +4,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -33,7 +32,7 @@ internal fun SectionHeading(title: String) {
 @Composable
 internal fun BinaryChoice(first: String, second: String, selectedSecond: Boolean, enabled: Boolean, select: (Boolean) -> Unit) {
     val colors = MaterialTheme.colorScheme
-    Surface(shape = MaterialTheme.shapes.large, color = colors.surfaceContainer) {
+    Surface(shape = MaterialTheme.shapes.large, color = card()) {
         Row(Modifier.fillMaxWidth().selectableGroup().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
             listOf(first, second).forEachIndexed { index, label ->
                 val selected = selectedSecond == (index == 1)
@@ -70,13 +69,6 @@ internal fun Notice(message: String, busy: Boolean = false, error: Boolean = fal
 }
 
 @Composable
-private fun IconTile(icon: Int) {
-    Surface(shape = CircleShape, color = MaterialTheme.colorScheme.secondaryContainer) {
-        Icon(painterResource(icon), null, Modifier.padding(12.dp).size(22.dp))
-    }
-}
-
-@Composable
 internal fun EmptyState(icon: Int, title: String, hint: String) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 32.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -90,19 +82,22 @@ internal fun EmptyState(icon: Int, title: String, hint: String) {
 @Composable
 internal fun LibraryRow(
     icon: Int, title: String, subtitle: String? = null, modifier: Modifier = Modifier,
-    enabled: Boolean = true, active: Boolean = false, artwork: (@Composable () -> Unit)? = null, onClick: () -> Unit,
+    enabled: Boolean = true, active: Boolean = false, artwork: (@Composable () -> Unit)? = null,
+    trailing: (@Composable () -> Unit)? = null, onClick: () -> Unit,
 ) {
-    Surface(modifier = modifier.fillMaxWidth().padding(vertical = 2.dp).clip(MaterialTheme.shapes.large)
+    Surface(modifier = modifier.fillMaxWidth().clip(MaterialTheme.shapes.small)
         .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
-        color = if (active) MaterialTheme.colorScheme.surfaceContainerHigh else Color.Transparent) {
-        Row(Modifier.padding(8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        color = if (active) strongCard() else Color.Transparent) {
+        Row(Modifier.padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             if (artwork == null) IconTile(icon) else artwork()
             Column(Modifier.weight(1f)) {
-                Text(title, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                subtitle?.let {
-                    Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                subtitle?.takeIf(String::isNotBlank)?.let {
+                    Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
+            trailing?.invoke()
         }
     }
 }
@@ -117,7 +112,7 @@ internal fun PreferenceRow(title: String, detail: String, expanded: Boolean, ico
             .clip(MaterialTheme.shapes.large)
             .semantics { stateDescription = if (expanded) uiText(R.string.ui_browse_expanded) else uiText(R.string.ui_browse_collapsed) }
             .clickable(role = Role.Button, onClick = toggle),
-        color = MaterialTheme.colorScheme.surfaceContainer,
+        color = card(),
     ) {
         Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -141,7 +136,7 @@ internal fun SettingValue(title: String, value: String) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
-        Surface(shape = CircleShape, color = MaterialTheme.colorScheme.secondaryContainer) {
+        Surface(shape = MaterialTheme.shapes.small, color = MaterialTheme.colorScheme.secondaryContainer) {
             Text(value, Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                 style = MaterialTheme.typography.labelLarge)
         }

@@ -20,7 +20,6 @@
     <string name="ui_browse_collapsed">Plegado</string>
     <string name="ui_browse_complete_songs">Canciones completas</string>
     <string name="ui_browse_connect_server_hint">Conecta un servidor de música para empezar.</string>
-    <string name="ui_browse_cover_background">Fondo de portada</string>
     <string name="ui_browse_delete_file_failed">No se pudo borrar el archivo.</string>
     <string name="ui_browse_discard_download">¿Descartar la descarga pendiente?</string>
     <string name="ui_browse_discard_track_partial">Se perderá el progreso de «%1$s» en este dispositivo.</string>
@@ -40,12 +39,10 @@
     <string name="ui_browse_downloads_try_other">Prueba con otro nombre o revisa tus descargas.</string>
     <string name="ui_browse_enter_name">Introduce un nombre.</string>
     <string name="ui_browse_expanded">Desplegado</string>
-    <string name="ui_browse_explore_albums">Explorar álbumes</string>
     <string name="ui_browse_explore_library">Explorar la biblioteca</string>
     <string name="ui_browse_find_downloads_hint">Encuentra artistas, álbumes y canciones en las descargas de esta cuenta.</string>
     <string name="ui_browse_find_music">Encuentra tu música</string>
     <string name="ui_browse_find_music_hint">Busca por título, álbum o artista en esta cuenta.</string>
-    <string name="ui_browse_for_you">PARA TI</string>
     <string name="ui_browse_forget_term">Olvidar %1$s</string>
     <string name="ui_browse_history_cap">Este servidor solo permite ver las últimas 100 reproducciones en la app.</string>
     <string name="ui_browse_history_empty">Historial vacío</string>
@@ -75,7 +72,6 @@
     <string name="ui_browse_no_visible_tracks">Esta biblioteca no tiene canciones visibles.</string>
     <string name="ui_browse_offline_items">Sin conexión · %1$d</string>
     <string name="ui_browse_offline_reconnect">Sin conexión · Volver a conectar</string>
-    <string name="ui_browse_offline_upper">SIN CONEXIÓN</string>
     <string name="ui_browse_offline_wait">Sin conexión · Espera un momento…</string>
     <string name="ui_browse_open_account_failed">No se pudo abrir la cuenta. Comprueba el acceso y vuelve a conectarla.</string>
     <string name="ui_browse_other_files">Otros archivos</string>
@@ -110,7 +106,6 @@
     <string name="ui_browse_saved_account_unavailable">La cuenta guardada ya no está disponible.</string>
     <string name="ui_browse_saved_accounts">Cuentas guardadas</string>
     <string name="ui_browse_search_downloads">Buscar en descargas</string>
-    <string name="ui_browse_search_music">Buscar música</string>
     <string name="ui_browse_search_title_artist">Título, álbum o artista</string>
     <string name="ui_browse_secure_credential_missing">Falta la credencial segura de esta cuenta.</string>
     <string name="ui_browse_see_all">Ver todo</string>
@@ -136,7 +131,6 @@
     <string name="ui_browse_trust_and_connect">Confiar y conectar</string>
     <string name="ui_browse_view_album">Ver álbum</string>
     <string name="ui_browse_view_downloads">Ver descargas</string>
-    <string name="ui_browse_your_library">TU BIBLIOTECA</string>
     <string name="ui_browse_your_mix">Tu mezcla</string>
     <string name="ui_browse_quality_unknown">Calidad desconocida</string>
 </resources>

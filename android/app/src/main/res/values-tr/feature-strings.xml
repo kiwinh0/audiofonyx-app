@@ -20,7 +20,6 @@
     <string name="browse_detail_error">Bu içerik yüklenemedi.</string>
     <string name="browse_retry">Yeniden dene</string>
     <string name="browse_detail_loading">Ayrıntılar yükleniyor…</string>
-    <string name="browse_track_count">Şarkı: %1$d</string>
     <string name="browse_compilation">Derleme</string>
     <string name="browse_play_album">Albümü çal</string>
     <string name="browse_back_albums">Albümlere dön</string>
@@ -41,15 +40,9 @@
     <string name="browse_back_artist">Sanatçıya dön</string>
     <string name="browse_back_named">Geri dön: %1$s</string>
     <string name="browse_back_artists">Sanatçılara dön</string>
-    <string name="browse_artist_category">SANATÇI</string>
     <string name="browse_songs">Şarkılar</string>
     <string name="browse_no_artist_albums">Kitaplıkta bu sanatçının albümü yok.</string>
     <string name="browse_no_artist_songs">Kitaplıkta bu sanatçının şarkısı yok.</string>
-    <string name="browse_open_artist">Sanatçı ayrıntılarını aç</string>
-    <plurals name="browse_loaded_albums">
-        <item quantity="one">%1$d albüm yüklendi</item>
-        <item quantity="other">%1$d albüm yüklendi</item>
-    </plurals>
     <plurals name="browse_album_count">
         <item quantity="one">%1$d albüm</item>
         <item quantity="other">%1$d albüm</item>
@@ -62,4 +55,16 @@
         <item quantity="one">%1$d öğe</item>
         <item quantity="other">%1$d öğe</item>
     </plurals>
+    <string name="browse_apply">Uygula</string>
+    <string name="browse_filter_sort">Filtrele ve sırala</string>
+    <string name="browse_list_options">Çalma listesi seçenekleri</string>
+    <string name="browse_shuffle">Karışık</string>
+    <string name="home_arrivals">Yeni gelenler</string>
+    <string name="home_hours">%1$d sa</string>
+    <string name="home_minutes">%1$d dk</string>
+    <string name="home_stopped_at">“%1$s” parçasında kaldınız</string>
+    <string name="home_time">Ne kadar vaktiniz var?</string>
+    <string name="home_time_empty">Bu süreye sığan şarkı henüz yok.</string>
+    <string name="podcast_new_episodes">Yeni bölümler</string>
+    <string name="podcast_shows">Programlar</string>
 </resources>

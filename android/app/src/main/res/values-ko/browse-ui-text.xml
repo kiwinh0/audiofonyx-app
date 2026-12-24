@@ -21,7 +21,6 @@
     <string name="ui_browse_collapsed">접힘</string>
     <string name="ui_browse_complete_songs">완료된 곡</string>
     <string name="ui_browse_connect_server_hint">음악 서버를 연결해 시작하세요.</string>
-    <string name="ui_browse_cover_background">커버 배경</string>
     <string name="ui_browse_delete_file_failed">파일을 삭제할 수 없습니다.</string>
     <string name="ui_browse_discard_download">완료되지 않은 다운로드를 취소할까요?</string>
     <string name="ui_browse_discard_track_partial">이 기기에서 “%1$s” 다운로드 진행 상황이 사라집니다.</string>
@@ -41,12 +40,10 @@
     <string name="ui_browse_downloads_try_other">다른 이름으로 검색하거나 다운로드를 확인하세요.</string>
     <string name="ui_browse_enter_name">이름을 입력하세요.</string>
     <string name="ui_browse_expanded">펼쳐짐</string>
-    <string name="ui_browse_explore_albums">앨범 둘러보기</string>
     <string name="ui_browse_explore_library">라이브러리 둘러보기</string>
     <string name="ui_browse_find_downloads_hint">이 계정의 다운로드에서 아티스트, 앨범, 곡을 찾아보세요.</string>
     <string name="ui_browse_find_music">내 음악 찾기</string>
     <string name="ui_browse_find_music_hint">이 계정의 음악을 제목, 앨범, 아티스트로 검색하세요.</string>
-    <string name="ui_browse_for_you">추천</string>
     <string name="ui_browse_forget_term">%1$s 검색어 삭제</string>
     <string name="ui_browse_history_cap">이 서버에서는 앱에 최근 재생 100개만 표시됩니다.</string>
     <string name="ui_browse_history_empty">재생 기록 없음</string>
@@ -76,7 +73,6 @@
     <string name="ui_browse_no_visible_tracks">이 라이브러리에 표시할 곡이 없습니다.</string>
     <string name="ui_browse_offline_items">오프라인 · %1$d</string>
     <string name="ui_browse_offline_reconnect">오프라인 · 다시 연결</string>
-    <string name="ui_browse_offline_upper">오프라인</string>
     <string name="ui_browse_offline_wait">오프라인 · 잠시 기다려 주세요…</string>
     <string name="ui_browse_open_account_failed">계정을 열 수 없습니다. 접근 권한을 확인하고 다시 연결하세요.</string>
     <string name="ui_browse_other_files">기타 파일</string>
@@ -111,7 +107,6 @@
     <string name="ui_browse_saved_account_unavailable">저장된 계정을 더 이상 사용할 수 없습니다.</string>
     <string name="ui_browse_saved_accounts">저장된 계정</string>
     <string name="ui_browse_search_downloads">다운로드 검색</string>
-    <string name="ui_browse_search_music">음악 검색</string>
     <string name="ui_browse_search_title_artist">제목, 앨범, 아티스트</string>
     <string name="ui_browse_secure_credential_missing">이 계정의 보안 인증 정보가 없습니다.</string>
     <string name="ui_browse_see_all">모두 보기</string>
@@ -137,7 +132,6 @@
     <string name="ui_browse_trust_and_connect">신뢰하고 연결</string>
     <string name="ui_browse_view_album">앨범 보기</string>
     <string name="ui_browse_view_downloads">다운로드 보기</string>
-    <string name="ui_browse_your_library">내 라이브러리</string>
     <string name="ui_browse_your_mix">나의 믹스</string>
     <string name="ui_browse_quality_unknown">음질 알 수 없음</string>
 </resources>

@@ -5,9 +5,7 @@
     <string name="community_notifications">اطلاعات</string>
     <string name="community_artists">فنکار</string>
     <string name="community_back">ہوم پر واپس</string>
-    <string name="community_catalog_explain">بیرونی کیٹلاگ دیکھیں۔ اس اسکرین پر گانے نہیں چلتے۔</string>
     <string name="community_catalog_search">بیرونی کیٹلاگ میں تلاش کریں</string>
-    <string name="community_search_action">تلاش کریں</string>
     <string name="community_back_trending">ٹرینڈنگ دکھائیں</string>
     <string name="community_trending">ٹرینڈنگ</string>
     <string name="community_results">%1$s کے نتائج</string>

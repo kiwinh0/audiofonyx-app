@@ -11,7 +11,11 @@
 - After a server outage the app reconnects by itself. A failed attempt no longer breaks a queue that is playing from downloads.
 - Interrupted downloads continue when the app opens or reconnects; paused ones stay paused.
 - Rotating the phone no longer interrupts a sign-in or closes the open album, artist, form or request.
-- A new layout: Home, Library, Discover, Podcasts and Collection in the bottom bar, search and your account at the top, and one style that follows the player.
+- A new layout: covers from edge to edge, the player and the five sections joined in one bar at the bottom, search and your account at the top, and one style that follows the player.
+- "How long have you got?" on the home screen: choose the minutes and it plays songs of your library that fit in them.
+- Tabs are joined in one group that fits the screen, and genre, year and order are chosen in one place, so no row of buttons has to be swiped.
+- The catalog in Discover shows its covers. They come straight from the image server of the catalog, without anything of your account.
+- Podcasts open with the episode you left halfway and the newest episodes of your shows.
 - The player no longer shows the next track at its foot.
 - Recent episodes show their own progress.
 - Podcast progress is kept in step with the server, so an episode resumes where it was left on another device.

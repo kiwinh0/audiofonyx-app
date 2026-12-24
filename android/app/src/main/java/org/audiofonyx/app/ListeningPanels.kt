@@ -1,10 +1,8 @@
 package org.audiofonyx.app
 
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilterChip
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.material3.Surface
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.layout.Column
@@ -15,15 +13,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import org.audiofonyx.app.playback.ListeningEntry
 import org.audiofonyx.app.playback.voiceKey
 import androidx.compose.material3.Switch
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -124,26 +119,29 @@ internal fun ListeningHistory(
         val words = term.split(' ')
         loaded.filterIndexed { index, _ -> words.all { it in fields[index] } }
     }
-    OutlinedTextField(query, { query = it }, singleLine = true,
-        label = { Text(uiText(R.string.ui_browse_history_query)) }, modifier = Modifier.fillMaxWidth())
+    FindField(query, uiText(R.string.ui_browse_history_query), { query = it })
     if (results.isEmpty()) Notice(uiText(R.string.ui_browse_history_no_matches))
     else {
-        SettingHint(if (results.size == 1) uiText(R.string.ui_browse_history_one_play) else uiText(R.string.ui_browse_plays_newest, results.size))
         val music = remember(results) { results.map { it.track }.filter(ListeningKind.Music::accepts) }
-        if (music.isNotEmpty()) FilledTonalButton(onClick = { playCollection(music, 0) }, enabled = canEditQueue) {
-            Text(when {
-                music.size < results.size -> uiText(R.string.ui_browse_play_music)
-                term.isEmpty() -> uiText(R.string.ui_browse_play_history)
-                else -> uiText(R.string.ui_browse_play_results)
-            })
+        Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(if (results.size == 1) uiText(R.string.ui_browse_history_one_play) else uiText(R.string.ui_browse_plays_newest, results.size),
+                Modifier.weight(1f).padding(end = 8.dp), style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (music.isNotEmpty()) FilledTonalButton(onClick = { playCollection(music, 0) }, enabled = canEditQueue) {
+                Text(when {
+                    music.size < results.size -> uiText(R.string.ui_browse_play_music)
+                    term.isEmpty() -> uiText(R.string.ui_browse_play_history)
+                    else -> uiText(R.string.ui_browse_play_results)
+                })
+            }
         }
         key(term) {
-            LazyColumn(Modifier.fillMaxWidth().heightIn(max = 480.dp)) {
+            LazyColumn(Modifier.fillMaxWidth().heightIn(max = LocalPageHeight.current)) {
                 items(results) { entry ->
                     val played = Date(entry.playedAt)
                     LibraryRow(if (ListeningKind.Podcasts.accepts(entry.track)) R.drawable.ic_podcast else R.drawable.ic_play,
                         entry.track.title,
-                        listOfNotNull(entry.track.artist, entry.track.album, date.format(played), time.format(played))
+                        listOfNotNull(entry.track.artist, date.format(played), time.format(played), entry.track.album)
                             .filter(String::isNotBlank).joinToString(" · "), enabled = canEditQueue,
                         artwork = { TrackThumbnail(app, account, entry.track) },
                     ) { play(entry.track) }
@@ -277,12 +275,9 @@ internal fun DownloadsLibrary(
         EmptyState(R.drawable.ic_car_download, uiText(R.string.ui_browse_no_downloads), uiText(R.string.ui_browse_save_offline_hint))
     }
     if (tracks.isNotEmpty() || allPending.isNotEmpty() || query.isNotEmpty()) {
-        OutlinedTextField(query, { query = it }, singleLine = true,
-            label = { Text(uiText(R.string.ui_browse_history_query)) }, modifier = Modifier.fillMaxWidth())
-        if (mixed) LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(ListeningKind.entries) { option ->
-                FilterChip(selected = kind == option, onClick = { kind = option }, label = { Text(option.label) })
-            }
+        FindField(query, uiText(R.string.ui_browse_history_query), { query = it })
+        if (mixed) Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.End) {
+            ChoiceButton(kind.label, ListeningKind.entries.map { it to it.label }) { kind = it }
         }
         if (term.isNotEmpty() && ordered.isEmpty() && pendingTracks.isEmpty()) {
             Notice(uiText(R.string.ui_browse_no_matching_downloads))
@@ -305,7 +300,7 @@ internal fun DownloadsLibrary(
     val playlist = remember(ordered) { ordered.map { it.first }.filter(ListeningKind.Music::accepts) }
     val list = androidx.compose.foundation.lazy.rememberLazyListState()
     LaunchedEffect(term, orderBySize, kind) { list.scrollToItem(0) }
-    LazyColumn(Modifier.fillMaxWidth().heightIn(max = 480.dp), state = list) {
+    LazyColumn(Modifier.fillMaxWidth().heightIn(max = LocalPageHeight.current), state = list) {
         if (pendingTracks.isNotEmpty()) item { SectionHeading(uiText(R.string.ui_browse_pending_downloads, pendingTracks.size)) }
         items(pendingTracks, key = { "pending:${it.id}" }) { track ->
             val status = current[account.accountId to track.id]
@@ -319,7 +314,7 @@ internal fun DownloadsLibrary(
                 else -> uiText(R.string.ui_browse_download_paused)
             }
             Surface(Modifier.fillMaxWidth().padding(vertical = 4.dp), shape = MaterialTheme.shapes.large,
-                color = MaterialTheme.colorScheme.surfaceContainerLow) {
+                color = card()) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(track.title, style = MaterialTheme.typography.titleMedium,
                         maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -419,49 +414,58 @@ internal fun DownloadPreferences(
     if (clear != null) TextButton(onClick = clear, enabled = storage?.used?.let { it > 0 } == true) { Text(uiText(R.string.ui_browse_clear_account_downloads), color = MaterialTheme.colorScheme.error) }
 }
 
+private class BatchView(val label: String, val enabled: Boolean, val saved: Pair<Int, Int>?, val started: Boolean, val problem: String?)
+
 @Composable
-internal fun CollectionDownload(
-    app: AudiofonyxApplication,
-    account: SavedAudioAccount,
-    id: String,
-    label: String,
-    load: suspend (UInt, UInt) -> FfiTrackPage,
-) {
+private fun batchView(app: AudiofonyxApplication, account: SavedAudioAccount, id: String, label: String): BatchView {
     val batches by app.downloads.batchStatus.collectAsState()
     val statuses by app.downloads.status.collectAsState()
     val batch = batches[account.accountId to id]
     val ready = batch as? BatchStatus.Ready
     val complete = ready?.trackIds?.count { statuses[account.accountId to it] == DownloadStatus.Complete } ?: 0
-    val busy = ready?.trackIds?.any {
-        val status = statuses[account.accountId to it]
-        status.isInProgress()
-    } == true
+    val busy = ready?.trackIds?.any { statuses[account.accountId to it].isInProgress() } == true
     val finished = ready != null && complete == ready.trackIds.size
-    androidx.compose.material3.OutlinedButton(
-        modifier = Modifier.fillMaxWidth(),
-        onClick = { app.downloads.startBatch(account, id, load) },
-        enabled = batch != BatchStatus.Preparing && batch != BatchStatus.WaitingForWifi && !busy && !finished,
-    ) {
-        androidx.compose.material3.Icon(androidx.compose.ui.res.painterResource(R.drawable.ic_car_download), null, Modifier.padding(end = 8.dp))
-        Text(when {
+    return BatchView(
+        label = when {
             batch == BatchStatus.Preparing -> uiText(R.string.ui_browse_tracks_preparing)
             batch == BatchStatus.WaitingForWifi || ready?.trackIds?.any { statuses[account.accountId to it] == DownloadStatus.WaitingForWifi } == true -> uiText(R.string.ui_download_waiting_wifi)
             busy -> uiText(R.string.ui_downloading)
             finished -> uiText(R.string.ui_browse_download_complete)
             ready != null -> uiText(R.string.ui_browse_download_continue)
             else -> label
-        })
+        },
+        enabled = batch != BatchStatus.Preparing && batch != BatchStatus.WaitingForWifi && !busy && !finished,
+        saved = ready?.trackIds?.size?.takeIf { it > 0 }?.let { complete to it },
+        started = batch != null,
+        problem = when (batch) {
+            BatchStatus.Empty -> uiText(R.string.ui_browse_no_downloadable_tracks)
+            BatchStatus.Failed -> uiText(R.string.ui_browse_prepare_download_failed)
+            else -> null
+        },
+    )
+}
+
+@Composable
+internal fun RowScope.CollectionDownloadAction(
+    app: AudiofonyxApplication, account: SavedAudioAccount, id: String, label: String, index: Int, count: Int,
+    load: suspend (UInt, UInt) -> FfiTrackPage,
+) {
+    val batch = batchView(app, account, id, label)
+    ConnectedAction(R.drawable.ic_car_download, batch.label, index, count, enabled = batch.enabled) {
+        app.downloads.startBatch(account, id, load)
     }
-    if (ready != null && ready.trackIds.isNotEmpty()) {
-        LinearProgressIndicator(
-            progress = { complete.toFloat() / ready.trackIds.size },
-            modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
-        )
-        Text(uiText(R.string.ui_browse_downloads_saved_count, complete, ready.trackIds.size))
-    }
-    when (batch) {
-        BatchStatus.Empty -> Text(uiText(R.string.ui_browse_no_downloadable_tracks))
-        BatchStatus.Failed -> Text(uiText(R.string.ui_browse_prepare_download_failed))
-        else -> Unit
+}
+
+/** Nothing until the download has been asked for; then how it goes. */
+@Composable
+internal fun CollectionDownloadStatus(app: AudiofonyxApplication, account: SavedAudioAccount, id: String, label: String) {
+    val batch = batchView(app, account, id, label)
+    if (!batch.started) return
+    batch.problem?.let { SettingHint(it); return }
+    SettingHint(batch.label)
+    batch.saved?.let { (complete, total) ->
+        LinearProgressIndicator(progress = { complete.toFloat() / total },
+            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp))
+        SettingHint(uiText(R.string.ui_browse_downloads_saved_count, complete, total))
     }
 }

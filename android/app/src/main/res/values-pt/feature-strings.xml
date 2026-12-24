@@ -20,7 +20,6 @@
     <string name="browse_detail_error">Não foi possível carregar este conteúdo.</string>
     <string name="browse_retry">Tentar novamente</string>
     <string name="browse_detail_loading">Carregando detalhes…</string>
-    <string name="browse_track_count">Músicas: %1$d</string>
     <string name="browse_compilation">Coletânea</string>
     <string name="browse_play_album">Reproduzir álbum</string>
     <string name="browse_back_albums">Voltar aos álbuns</string>
@@ -41,15 +40,9 @@
     <string name="browse_back_artist">Voltar ao artista</string>
     <string name="browse_back_named">Voltar para %1$s</string>
     <string name="browse_back_artists">Voltar aos artistas</string>
-    <string name="browse_artist_category">ARTISTA</string>
     <string name="browse_songs">Músicas</string>
     <string name="browse_no_artist_albums">Não há álbuns deste artista na biblioteca.</string>
     <string name="browse_no_artist_songs">Não há músicas deste artista na biblioteca.</string>
-    <string name="browse_open_artist">Abrir página do artista</string>
-    <plurals name="browse_loaded_albums">
-        <item quantity="one">%1$d álbum carregado</item>
-        <item quantity="other">%1$d álbuns carregados</item>
-    </plurals>
     <plurals name="browse_album_count">
         <item quantity="one">%1$d álbum</item>
         <item quantity="other">%1$d álbuns</item>
@@ -62,4 +55,16 @@
         <item quantity="one">%1$d item</item>
         <item quantity="other">%1$d itens</item>
     </plurals>
+    <string name="browse_apply">Aplicar</string>
+    <string name="browse_filter_sort">Filtrar e ordenar</string>
+    <string name="browse_list_options">Opções da playlist</string>
+    <string name="browse_shuffle">Aleatório</string>
+    <string name="home_arrivals">Acabou de chegar</string>
+    <string name="home_hours">%1$d h</string>
+    <string name="home_minutes">%1$d min</string>
+    <string name="home_stopped_at">Você parou em “%1$s”</string>
+    <string name="home_time">Quanto tempo você tem?</string>
+    <string name="home_time_empty">Ainda não há músicas que caibam nesse tempo.</string>
+    <string name="podcast_new_episodes">Novos episódios</string>
+    <string name="podcast_shows">Programas</string>
 </resources>

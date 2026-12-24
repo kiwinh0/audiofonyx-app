@@ -45,7 +45,6 @@
     <string name="ui_delete_playlist">删除歌单</string>
     <string name="ui_delete_playlist_confirm">要删除此歌单吗？</string>
     <string name="ui_delete_playlist_failed">无法删除歌单。</string>
-    <string name="ui_destination">目标位置</string>
     <string name="ui_disc_and_number">碟片 %1$s · %2$s</string>
     <string name="ui_disc_number">碟片 %1$d</string>
     <string name="ui_discography">作品列表</string>
@@ -93,13 +92,10 @@
     <string name="ui_history">历史记录</string>
     <string name="ui_home_customize">自定义首页</string>
     <string name="ui_home_feature">精选</string>
-    <string name="ui_home_links">快捷方式</string>
     <string name="ui_home_recent">最近播放</string>
     <string name="ui_home_reset">重置顺序和分区</string>
     <string name="ui_jump_current_track">转到当前歌曲，位置 %1$d</string>
-    <string name="ui_jump_disc">转到碟片 %1$d，%2$s</string>
     <string name="ui_jump_next_track">查找下一首 · %1$d</string>
-    <string name="ui_library_section">音乐库分区</string>
     <string name="ui_list_view">列表视图</string>
     <string name="ui_listen">收听</string>
     <string name="ui_lyric_advance">提前 %1$d 毫秒</string>
@@ -157,10 +153,8 @@
     <string name="ui_per_track">按歌曲</string>
     <string name="ui_play">播放</string>
     <string name="ui_play_again_queue">重新播放队列</string>
-    <string name="ui_play_album">播放专辑</string>
     <string name="ui_play_named">播放 %1$s</string>
     <string name="ui_play_next">下一首播放</string>
-    <string name="ui_play_playlist">播放歌单</string>
     <string name="ui_playback">播放</string>
     <string name="ui_playback_position">播放进度</string>
     <string name="ui_playback_queue">播放队列</string>

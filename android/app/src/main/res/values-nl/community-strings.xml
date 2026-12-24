@@ -5,9 +5,7 @@
     <string name="community_notifications">Meldingen</string>
     <string name="community_artists">Artiesten</string>
     <string name="community_back">Terug naar Home</string>
-    <string name="community_catalog_explain">Blader door de externe catalogus. Op dit scherm kun je geen nummers afspelen.</string>
     <string name="community_catalog_search">Zoeken in de externe catalogus</string>
-    <string name="community_search_action">Zoeken</string>
     <string name="community_back_trending">Trending bekijken</string>
     <string name="community_trending">Trending</string>
     <string name="community_results">Resultaten voor %1$s</string>

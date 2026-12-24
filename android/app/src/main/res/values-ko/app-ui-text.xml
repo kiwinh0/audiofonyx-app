@@ -45,7 +45,6 @@
     <string name="ui_delete_playlist">플레이리스트 삭제</string>
     <string name="ui_delete_playlist_confirm">이 플레이리스트를 삭제할까요?</string>
     <string name="ui_delete_playlist_failed">플레이리스트를 삭제할 수 없습니다.</string>
-    <string name="ui_destination">이동 위치</string>
     <string name="ui_disc_and_number">디스크 %1$s · %2$s</string>
     <string name="ui_disc_number">디스크 %1$d</string>
     <string name="ui_discography">디스코그래피</string>
@@ -93,13 +92,10 @@
     <string name="ui_history">기록</string>
     <string name="ui_home_customize">홈 화면 맞춤 설정</string>
     <string name="ui_home_feature">추천</string>
-    <string name="ui_home_links">바로가기</string>
     <string name="ui_home_recent">최근 재생</string>
     <string name="ui_home_reset">순서와 섹션 초기화</string>
     <string name="ui_jump_current_track">현재 곡으로 이동, %1$d번째</string>
-    <string name="ui_jump_disc">이동: 디스크 %1$d, %2$s</string>
     <string name="ui_jump_next_track">다음 곡 찾기 · %1$d</string>
-    <string name="ui_library_section">라이브러리 섹션</string>
     <string name="ui_list_view">목록 보기</string>
     <string name="ui_listen">듣기</string>
     <string name="ui_lyric_advance">%1$dms 빠르게</string>
@@ -157,10 +153,8 @@
     <string name="ui_per_track">곡별</string>
     <string name="ui_play">재생</string>
     <string name="ui_play_again_queue">대기열 다시 재생</string>
-    <string name="ui_play_album">앨범 재생</string>
     <string name="ui_play_named">%1$s 재생</string>
     <string name="ui_play_next">다음에 재생</string>
-    <string name="ui_play_playlist">플레이리스트 재생</string>
     <string name="ui_playback">재생</string>
     <string name="ui_playback_position">재생 위치</string>
     <string name="ui_playback_queue">재생 대기열</string>

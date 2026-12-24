@@ -5,9 +5,7 @@
     <string name="community_notifications">Уведомления</string>
     <string name="community_artists">Исполнители</string>
     <string name="community_back">На главную</string>
-    <string name="community_catalog_explain">Смотрите внешний каталог. Треки здесь не воспроизводятся.</string>
     <string name="community_catalog_search">Поиск во внешнем каталоге</string>
-    <string name="community_search_action">Найти</string>
     <string name="community_back_trending">Показать тренды</string>
     <string name="community_trending">В тренде</string>
     <string name="community_results">Результаты: %1$s</string>
