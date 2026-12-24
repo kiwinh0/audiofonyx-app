@@ -33,10 +33,19 @@ internal object AppUiText {
 
     fun locale(): Locale = context().resources.configuration.locales[0]
 
+    /** Java's formatter does not know Kotlin's unsigned numbers, which the core returns: %d would crash. */
+    private fun formattable(value: Any): Any = when (value) {
+        is UInt -> value.toLong()
+        is ULong -> value.toLong()
+        is UShort -> value.toInt()
+        is UByte -> value.toInt()
+        else -> value
+    }
+
     fun get(@StringRes resource: Int, vararg arguments: Any): String {
         val context = context()
         return if (arguments.isEmpty()) context.getString(resource)
-        else context.getString(resource, *arguments)
+        else context.getString(resource, *Array(arguments.size) { formattable(arguments[it]) })
     }
 
     fun count(@PluralsRes resource: Int, size: Int): String =
