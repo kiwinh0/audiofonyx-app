@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_title">关于</string>
+    <string name="about_version">版本 %1$s</string>
+    <string name="about_server">你的服务器</string>
+    <string name="about_connected">已连接 · 服务器 %1$s</string>
+    <string name="about_offline">离线 · 上次看到的版本 %1$s</string>
+    <string name="about_offline_unknown">离线</string>
+    <string name="about_project">项目</string>
+    <string name="about_news">更新内容</string>
+    <string name="about_news_hint">每个版本的变化</string>
+    <string name="about_source">源代码</string>
+    <string name="about_report">报告问题</string>
+    <string name="about_report_hint">在浏览器中打开</string>
+    <string name="about_legal">法律信息</string>
+    <string name="about_licence">许可证</string>
+    <string name="about_third">第三方软件</string>
+    <string name="about_third_hint">组件及其许可证</string>
+    <string name="about_copy">复制技术信息</string>
+    <string name="about_copy_hint">版本、服务器和 Android</string>
+    <string name="about_copied">已复制</string>
+    <string name="about_privacy">没有广告，也不追踪。应用只与你的服务器通信；目录封面来自 Deezer。</string>
+    <string name="about_close">关闭</string>
+</resources>

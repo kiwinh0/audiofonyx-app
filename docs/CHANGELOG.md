@@ -27,8 +27,10 @@
 - Streaming keeps the network awake with the screen off, and seeking during a crossfade cancels it.
 - A media button no longer starts the app when there is nothing to play.
 - Playlists of up to 10,000 songs, podcasts with many episodes and titles with control characters work. An unknown server name is reported as unreachable.
-- Your account from the app: photo, password, two-step verification, open sessions, access tokens and media clients. It asks for the password, which is not saved, and closes by itself after 15 minutes without use.
-- Administrators can manage the server from the app: its downloads, requests, users, library scan, storage, tools and updates.
+- Your profile shows your name and picture, and you can change the picture without typing the password (server 0.1.0-beta.22). The security of the account is managed on the web.
+- Sign out from the account menu; the server forgets the key of the phone.
+- An About page with the version, the server, the news, the licence and how to report a problem.
+- The administration of the server is done on the web only.
 - Downloads of the server in progress take their cover from the whole album.
 - UI in 20 languages, explicit stream quality changes and guarded position-aware playback.
 - Android development version `0.1.0-dev.44`; see [test evidence](TESTING.md) for what has been verified and [the roadmap](ROADMAP.md) for outstanding acceptance.

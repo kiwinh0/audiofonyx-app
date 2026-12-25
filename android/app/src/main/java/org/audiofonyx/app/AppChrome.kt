@@ -1,5 +1,14 @@
 package org.audiofonyx.app
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.AlertDialog
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -122,10 +131,18 @@ internal fun Dock(
 internal fun AccountSheet(
     account: SavedAudioAccount, offline: Boolean, profile: () -> Unit,
     notifications: () -> Unit, settings: () -> Unit,
-    servers: () -> Unit, sync: (() -> Unit)?, close: () -> Unit,
+    servers: () -> Unit, sync: (() -> Unit)?, about: () -> Unit, signOut: () -> Unit, close: () -> Unit,
 ) {
+    var leaving by remember { mutableStateOf(false) }
+    if (leaving) AlertDialog(
+        onDismissRequest = { leaving = false },
+        title = { Text(stringResource(R.string.srv_account_sign_out)) },
+        text = { Text(stringResource(R.string.ui_remove_account_help)) },
+        confirmButton = { TextButton(signOut) { Text(stringResource(R.string.srv_account_sign_out)) } },
+        dismissButton = { TextButton({ leaving = false }) { Text(stringResource(R.string.ui_cancel)) } },
+    )
     ModalBottomSheet(onDismissRequest = close, containerColor = MaterialTheme.colorScheme.surfaceContainerLow, shape = SheetShape) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp).padding(bottom = 16.dp)) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 14.dp).padding(bottom = 16.dp)) {
             Row(Modifier.padding(horizontal = 6.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 Avatar(account, 46)
@@ -146,6 +163,10 @@ internal fun AccountSheet(
             RowGroup {
                 sync?.let { MenuRow(R.drawable.ic_repeat, uiText(R.string.ui_browse_sync_library), action = it) }
                 MenuRow(R.drawable.ic_servers, stringResource(R.string.nav_servers), account.displayName, servers)
+            }
+            RowGroup {
+                MenuRow(R.drawable.ic_info, stringResource(R.string.about_title), appVersion(LocalContext.current), about)
+                MenuRow(R.drawable.ic_sign_out, stringResource(R.string.srv_account_sign_out)) { leaving = true }
             }
         }
     }

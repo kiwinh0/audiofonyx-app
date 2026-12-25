@@ -1,9 +1,8 @@
-//! A signed-in session for the account and administration pages. It lives only
-//! in memory: the token kept on the device can still do nothing but play music.
-use super::signin::{accepted, bounded_body, post, session_cookie};
+//! The pages of the account. The server lets the saved token manage its own
+//! account and nothing of the administration.
+use super::signin::{accepted, bounded_body};
 use super::*;
 use reqwest::{Method, header};
-use std::sync::Mutex;
 
 /// Reading a whole queue can take longer than the rest, and so can a backup.
 const ACTION_TIMEOUT: Duration = Duration::from_secs(120);
@@ -11,7 +10,7 @@ const ACTION_TIMEOUT: Duration = Duration::from_secs(120);
 pub struct AccountSession {
     http: Client,
     endpoint: ServerEndpoint,
-    cookie: Mutex<HeaderValue>,
+    bearer: HeaderValue,
     pub user: User,
 }
 
@@ -21,11 +20,6 @@ pub struct Reply {
     pub status: u16,
     pub code: String,
     pub body: Vec<u8>,
-}
-
-#[derive(Deserialize)]
-struct SignedIn {
-    user: User,
 }
 
 /// Only plain paths under the API: no other host, no way out of the prefix.
@@ -52,46 +46,6 @@ fn action_url(endpoint: &ServerEndpoint, path: &str) -> Result<Url, Error> {
 }
 
 impl AccountSession {
-    pub async fn open(
-        endpoint: &ServerEndpoint,
-        username: &str,
-        password: &SecretString,
-        totp_code: &str,
-    ) -> Result<Self, Error> {
-        let http = transport(endpoint)?;
-        discover_on(&http, endpoint).await?;
-        let login = accepted(
-            post(
-                &http,
-                api_url(endpoint, &["auth", "login"])?,
-                None,
-                serde_json::json!({
-                    "username": username,
-                    "password": password.expose_secret(),
-                    "totp_code": totp_code,
-                }),
-            )
-            .await?,
-        )
-        .await?;
-        let cookie = session_cookie(&login)?;
-        let SignedIn { user } = serde_json::from_slice(&bounded_body(login).await?)
-            .map_err(|_| Error::InvalidResponse)?;
-        Ok(Self {
-            http,
-            endpoint: endpoint.clone(),
-            cookie: Mutex::new(cookie),
-            user,
-        })
-    }
-
-    fn cookie(&self) -> HeaderValue {
-        self.cookie
-            .lock()
-            .unwrap_or_else(|poisoned| poisoned.into_inner())
-            .clone()
-    }
-
     pub async fn call(
         &self,
         method: &str,
@@ -114,7 +68,7 @@ impl AccountSession {
             .http
             .request(method, action_url(&self.endpoint, path)?)
             .timeout(ACTION_TIMEOUT)
-            .header(header::COOKIE, self.cookie());
+            .header(header::AUTHORIZATION, self.bearer.clone());
         if !body.is_empty() {
             request = request
                 .header(header::CONTENT_TYPE, content_type)
@@ -122,15 +76,6 @@ impl AccountSession {
         }
         let response = request.send().await.map_err(request_error)?;
         let status = response.status();
-        // Changing the password ends every session and answers with a new one.
-        if status.is_success()
-            && let Ok(renewed) = session_cookie(&response)
-        {
-            *self
-                .cookie
-                .lock()
-                .unwrap_or_else(|poisoned| poisoned.into_inner()) = renewed;
-        }
         let body = bounded_body(response).await?;
         let code = if status.is_success() {
             String::new()
@@ -143,12 +88,37 @@ impl AccountSession {
             body,
         })
     }
+}
 
-    /// End the session on the server. If that fails it expires by itself.
-    pub async fn close(&self) {
-        if let Ok(url) = api_url(&self.endpoint, &["auth", "logout"]) {
-            let _ = post(&self.http, url, Some(&self.cookie()), serde_json::json!({})).await;
-        }
+impl AccountSession {
+    /// Ask the server to forget the saved token. A device is signing out.
+    pub async fn sign_out_device(&self) -> Result<(), Error> {
+        let response = self
+            .http
+            .post(api_url(&self.endpoint, &["auth", "logout"])?)
+            .timeout(Duration::from_secs(5))
+            .header(header::AUTHORIZATION, self.bearer.clone())
+            .header(header::CONTENT_TYPE, "application/json")
+            .body("{}")
+            .send()
+            .await
+            .map_err(request_error)?;
+        accepted(response).await.map(|_| ())
+    }
+}
+
+impl AudioFonyxClient {
+    /// The account as the saved token may manage it, without a password.
+    pub fn device_session(&self) -> Result<AccountSession, Error> {
+        let mut bearer = HeaderValue::from_str(&format!("Bearer {}", self.token.expose_secret()))
+            .map_err(|_| Error::InvalidInput)?;
+        bearer.set_sensitive(true);
+        Ok(AccountSession {
+            http: self.http.clone(),
+            endpoint: self.endpoint.clone(),
+            bearer,
+            user: self.user.clone(),
+        })
     }
 }
 

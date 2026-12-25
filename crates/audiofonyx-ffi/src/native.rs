@@ -246,7 +246,7 @@ pub(super) async fn issue_token(
     Ok(token.expose_secret().as_bytes().to_vec())
 }
 
-/// A session opened with the password, kept only while the app runs.
+/// The account of the saved token.
 #[derive(uniffi::Object)]
 pub struct FfiAccountSession(adapter_audiofonyx::AccountSession);
 
@@ -286,32 +286,9 @@ impl FfiAccountSession {
         })
     }
 
-    pub async fn close_session(&self) {
-        self.0.close().await;
+    pub async fn sign_out_device(&self) -> Result<(), CoreError> {
+        self.0.sign_out_device().await.map_err(public_error)
     }
-}
-
-pub(super) async fn open_session(
-    address: String,
-    username: String,
-    password: Vec<u8>,
-    totp_code: String,
-    expected_user_id: String,
-) -> Result<Arc<FfiAccountSession>, CoreError> {
-    let password = credential(password)?;
-    let session = adapter_audiofonyx::AccountSession::open(
-        &endpoint(&address)?,
-        username.trim(),
-        &password,
-        totp_code.trim(),
-    )
-    .await
-    .map_err(public_error)?;
-    if session.user.id != expected_user_id {
-        session.close().await;
-        return Err(CoreError::WrongAccountScope);
-    }
-    Ok(Arc::new(FfiAccountSession(session)))
 }
 
 pub(super) async fn identify(
@@ -443,6 +420,13 @@ impl FfiAudiofonyxCatalog {
     pub fn identity(&self) -> Result<FfiAudiofonyxIdentity, CoreError> {
         self.require_scope()?;
         Ok(identity(&self.client))
+    }
+
+    /// The account as the saved token sees it, for what needs no password.
+    pub fn device_session(&self) -> Result<Arc<FfiAccountSession>, CoreError> {
+        self.require_scope()?;
+        let session = self.client.device_session().map_err(public_error)?;
+        Ok(Arc::new(FfiAccountSession(session)))
     }
 
     pub async fn tracks(&self, offset: u32, limit: u32) -> Result<Vec<FfiTrack>, CoreError> {

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_title">앱 정보</string>
+    <string name="about_version">버전 %1$s</string>
+    <string name="about_server">내 서버</string>
+    <string name="about_connected">연결됨 · 서버 %1$s</string>
+    <string name="about_offline">오프라인 · 마지막으로 확인한 버전 %1$s</string>
+    <string name="about_offline_unknown">오프라인</string>
+    <string name="about_project">프로젝트</string>
+    <string name="about_news">새로운 기능</string>
+    <string name="about_news_hint">버전마다 달라지는 점</string>
+    <string name="about_source">소스 코드</string>
+    <string name="about_report">문제 신고</string>
+    <string name="about_report_hint">브라우저에서 열립니다</string>
+    <string name="about_legal">법적 고지</string>
+    <string name="about_licence">라이선스</string>
+    <string name="about_third">타사 소프트웨어</string>
+    <string name="about_third_hint">구성 요소와 라이선스</string>
+    <string name="about_copy">기술 정보 복사</string>
+    <string name="about_copy_hint">버전, 서버, Android</string>
+    <string name="about_copied">복사됨</string>
+    <string name="about_privacy">광고와 추적이 없습니다. 앱은 내 서버와 통신하며, 카탈로그 표지는 Deezer에서 가져옵니다.</string>
+    <string name="about_close">닫기</string>
+</resources>

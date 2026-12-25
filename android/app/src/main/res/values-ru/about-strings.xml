@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_title">О приложении</string>
+    <string name="about_version">Версия %1$s</string>
+    <string name="about_server">Ваш сервер</string>
+    <string name="about_connected">Подключено · сервер %1$s</string>
+    <string name="about_offline">Нет связи · последняя известная версия %1$s</string>
+    <string name="about_offline_unknown">Нет связи</string>
+    <string name="about_project">Проект</string>
+    <string name="about_news">Что нового</string>
+    <string name="about_news_hint">Что меняется в каждой версии</string>
+    <string name="about_source">Исходный код</string>
+    <string name="about_report">Сообщить о проблеме</string>
+    <string name="about_report_hint">Откроется в браузере</string>
+    <string name="about_legal">Правовая информация</string>
+    <string name="about_licence">Лицензия</string>
+    <string name="about_third">Сторонние программы</string>
+    <string name="about_third_hint">Компоненты и их лицензии</string>
+    <string name="about_copy">Скопировать технические данные</string>
+    <string name="about_copy_hint">Версия, сервер и Android</string>
+    <string name="about_copied">Скопировано</string>
+    <string name="about_privacy">Без рекламы и слежки. Приложение общается с вашим сервером; обложки каталога берутся из Deezer.</string>
+    <string name="about_close">Закрыть</string>
+</resources>

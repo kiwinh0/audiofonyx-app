@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_title">Informacje</string>
+    <string name="about_version">Wersja %1$s</string>
+    <string name="about_server">Twój serwer</string>
+    <string name="about_connected">Połączono · serwer %1$s</string>
+    <string name="about_offline">Offline · ostatnia widziana wersja %1$s</string>
+    <string name="about_offline_unknown">Offline</string>
+    <string name="about_project">Projekt</string>
+    <string name="about_news">Co nowego</string>
+    <string name="about_news_hint">Co zmienia każda wersja</string>
+    <string name="about_source">Kod źródłowy</string>
+    <string name="about_report">Zgłoś problem</string>
+    <string name="about_report_hint">Otwiera się w przeglądarce</string>
+    <string name="about_legal">Informacje prawne</string>
+    <string name="about_licence">Licencja</string>
+    <string name="about_third">Oprogramowanie firm trzecich</string>
+    <string name="about_third_hint">Składniki i ich licencje</string>
+    <string name="about_copy">Kopiuj dane techniczne</string>
+    <string name="about_copy_hint">Wersja, serwer i Android</string>
+    <string name="about_copied">Skopiowano</string>
+    <string name="about_privacy">Bez reklam i śledzenia. Aplikacja łączy się z twoim serwerem; okładki z katalogu pochodzą z Deezera.</string>
+    <string name="about_close">Zamknij</string>
+</resources>

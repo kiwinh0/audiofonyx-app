@@ -142,30 +142,21 @@ class AudiofonyxApplication : Application() {
     private val listenSync = Mutex()
     private val listenScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
-    private val openSession = MutableStateFlow<ServerSession?>(null)
-
-    /** Open only after the password, for the account and administration pages. Never saved. */
-    internal val serverSession: StateFlow<ServerSession?> = openSession
-
-    internal suspend fun openServerSession(account: SavedAudioAccount, password: String, code: String) {
-        requirePrivateConsent(account.endpoint)
-        val secret = password.toByteArray(Charsets.UTF_8)
-        val link = try {
-            core.openAccountSession(account.endpoint, account.username, secret, code, account.userId)
-        } finally {
-            secret.fill(0)
-        }
-        val session = ServerSession(account, link) { lost -> openSession.compareAndSet(lost, null) }
-        if (state().account != account) {
-            session.end()
-            throw CancellationException()
-        }
-        openSession.getAndUpdate { session }?.let { previous -> listenScope.launch { runCatching { previous.end() } } }
+    /** Whether the server answers now, and its version: the last one seen when it does not. */
+    internal suspend fun serverVersion(account: SavedAudioAccount, offline: Boolean): Pair<Boolean, String> {
+        val key = "server-version:${account.accountId}"
+        val now = if (offline || !account.isAudioFonyx) null else runCatching {
+            requirePrivateConsent(account.endpoint)
+            core.discoverAudiofonyx(account.endpoint).version
+        }.getOrNull()
+        if (now != null) preferences.edit().putString(key, now).apply()
+        return (now != null) to (now ?: preferences.getString(key, null).orEmpty())
     }
 
-    internal fun closeServerSession(session: ServerSession? = openSession.value) {
-        if (session != null && openSession.compareAndSet(session, null)) listenScope.launch { runCatching { session.end() } }
-    }
+    /** The account with the saved token: no password, and only what the token may do. */
+    internal fun deviceSession(account: SavedAudioAccount): ServerSession? =
+        runCatching { ServerSession(account, audioFonyxCatalog(account).deviceSession()) }.getOrNull()
+
     private val episodeSync = Mutex()
 
     /** Finishes an account change even if the screen that asked for it is recreated. */
@@ -260,7 +251,6 @@ class AudiofonyxApplication : Application() {
         if (state.account != previous.account) {
             source.value = null
             downloadedIndex.clear()
-            closeServerSession()
         }
         stateRef.value = state
         if (!state.offlineOnly && (previous.offlineOnly || previous.account != state.account)) {
@@ -1489,6 +1479,10 @@ class AudiofonyxApplication : Application() {
                 val accounts = readAccounts()
                 val removed = accounts.firstOrNull { it.accountId == accountId } ?: return@withContext state()
                 val remaining = accounts.filterNot { it.accountId == accountId }
+                // Only the open account has a connection to tell the server through.
+                if (state().account?.accountId == accountId && !state().offlineOnly) {
+                    runCatching { activeAudiofonyxCatalog.get()?.deviceSession()?.signOutDevice() }
+                }
                 val update = writeAccounts(remaining)
                 if (preferredAccount(accounts)?.accountId == accountId) {
                     update.remove(ACTIVE_ACCOUNT_KEY)

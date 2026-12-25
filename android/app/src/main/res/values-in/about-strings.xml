@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_title">Tentang</string>
+    <string name="about_version">Versi %1$s</string>
+    <string name="about_server">Server Anda</string>
+    <string name="about_connected">Tersambung · server %1$s</string>
+    <string name="about_offline">Luring · versi terakhir terlihat %1$s</string>
+    <string name="about_offline_unknown">Luring</string>
+    <string name="about_project">Proyek</string>
+    <string name="about_news">Yang baru</string>
+    <string name="about_news_hint">Perubahan di setiap versi</string>
+    <string name="about_source">Kode sumber</string>
+    <string name="about_report">Laporkan masalah</string>
+    <string name="about_report_hint">Dibuka di peramban</string>
+    <string name="about_legal">Legal</string>
+    <string name="about_licence">Lisensi</string>
+    <string name="about_third">Perangkat lunak pihak ketiga</string>
+    <string name="about_third_hint">Komponen dan lisensinya</string>
+    <string name="about_copy">Salin data teknis</string>
+    <string name="about_copy_hint">Versi, server, dan Android</string>
+    <string name="about_copied">Disalin</string>
+    <string name="about_privacy">Tanpa iklan dan tanpa pelacakan. Aplikasi berbicara dengan server Anda; sampul katalog berasal dari Deezer.</string>
+    <string name="about_close">Tutup</string>
+</resources>

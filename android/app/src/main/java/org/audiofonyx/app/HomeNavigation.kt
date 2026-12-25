@@ -52,7 +52,8 @@ internal enum class HomeDestination(val label: Int, val icon: Int) {
     Search(R.string.nav_search, R.drawable.ic_search),
     Notifications(R.string.community_notifications, R.drawable.ic_bell),
     Accounts(R.string.nav_servers, R.drawable.ic_servers),
-    Profile(R.string.srv_account_profile, R.drawable.ic_person);
+    Profile(R.string.srv_account_profile, R.drawable.ic_person),
+    About(R.string.about_title, R.drawable.ic_info);
 
     val inBar: Boolean get() = ordinal <= Collection.ordinal
 }

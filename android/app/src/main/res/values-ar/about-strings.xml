@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_title">حول التطبيق</string>
+    <string name="about_version">الإصدار %1$s</string>
+    <string name="about_server">خادمك</string>
+    <string name="about_connected">متصل · الخادم %1$s</string>
+    <string name="about_offline">غير متصل · آخر إصدار معروف %1$s</string>
+    <string name="about_offline_unknown">غير متصل</string>
+    <string name="about_project">المشروع</string>
+    <string name="about_news">ما الجديد</string>
+    <string name="about_news_hint">ما يتغير في كل إصدار</string>
+    <string name="about_source">الشفرة المصدرية</string>
+    <string name="about_report">الإبلاغ عن مشكلة</string>
+    <string name="about_report_hint">يُفتح في المتصفح</string>
+    <string name="about_legal">قانوني</string>
+    <string name="about_licence">الترخيص</string>
+    <string name="about_third">برمجيات الأطراف الأخرى</string>
+    <string name="about_third_hint">المكونات وتراخيصها</string>
+    <string name="about_copy">نسخ البيانات التقنية</string>
+    <string name="about_copy_hint">الإصدار والخادم وأندرويد</string>
+    <string name="about_copied">تم النسخ</string>
+    <string name="about_privacy">بلا إعلانات ولا تتبع. يتصل التطبيق بخادمك، وتأتي أغلفة الفهرس من Deezer.</string>
+    <string name="about_close">إغلاق</string>
+</resources>

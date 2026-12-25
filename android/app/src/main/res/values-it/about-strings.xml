@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_title">Informazioni</string>
+    <string name="about_version">Versione %1$s</string>
+    <string name="about_server">Il tuo server</string>
+    <string name="about_connected">Connesso · server %1$s</string>
+    <string name="about_offline">Non in linea · ultima versione vista %1$s</string>
+    <string name="about_offline_unknown">Non in linea</string>
+    <string name="about_project">Il progetto</string>
+    <string name="about_news">Novità</string>
+    <string name="about_news_hint">Cosa cambia in ogni versione</string>
+    <string name="about_source">Codice sorgente</string>
+    <string name="about_report">Segnala un problema</string>
+    <string name="about_report_hint">Si apre nel browser</string>
+    <string name="about_legal">Note legali</string>
+    <string name="about_licence">Licenza</string>
+    <string name="about_third">Software di terze parti</string>
+    <string name="about_third_hint">Componenti e relative licenze</string>
+    <string name="about_copy">Copia i dati tecnici</string>
+    <string name="about_copy_hint">Versione, server e Android</string>
+    <string name="about_copied">Copiato</string>
+    <string name="about_privacy">Niente pubblicità né tracciamento. L’app parla con il tuo server; le copertine del catalogo arrivano da Deezer.</string>
+    <string name="about_close">Chiudi</string>
+</resources>

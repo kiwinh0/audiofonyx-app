@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_title">Over</string>
+    <string name="about_version">Versie %1$s</string>
+    <string name="about_server">Je server</string>
+    <string name="about_connected">Verbonden · server %1$s</string>
+    <string name="about_offline">Offline · laatst geziene versie %1$s</string>
+    <string name="about_offline_unknown">Offline</string>
+    <string name="about_project">Het project</string>
+    <string name="about_news">Wat is nieuw</string>
+    <string name="about_news_hint">Wat er per versie verandert</string>
+    <string name="about_source">Broncode</string>
+    <string name="about_report">Een probleem melden</string>
+    <string name="about_report_hint">Opent in de browser</string>
+    <string name="about_legal">Juridisch</string>
+    <string name="about_licence">Licentie</string>
+    <string name="about_third">Software van derden</string>
+    <string name="about_third_hint">Onderdelen en hun licenties</string>
+    <string name="about_copy">Technische gegevens kopiëren</string>
+    <string name="about_copy_hint">Versie, server en Android</string>
+    <string name="about_copied">Gekopieerd</string>
+    <string name="about_privacy">Geen reclame en geen tracking. De app praat met je server; hoezen uit de catalogus komen van Deezer.</string>
+    <string name="about_close">Sluiten</string>
+</resources>

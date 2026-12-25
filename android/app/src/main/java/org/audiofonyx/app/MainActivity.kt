@@ -1104,7 +1104,8 @@ private fun AudiofonyxHome(
                                     notificationAlbum = true
                                 },
                             )
-                            HomeDestination.Profile -> ServerGate(app, account) { ProfilePages(it) }
+                            HomeDestination.Profile -> ProfilePages(app, account)
+                            HomeDestination.About -> AboutPage(app, account, accountState.offlineOnly)
                             HomeDestination.Accounts -> AccountRows(
                                 accountState, onSelectAccount, reconnect, onRenameAccount, onRemoveAccount, addAccount)
                             HomeDestination.Search -> LibrarySearch(
@@ -1256,6 +1257,8 @@ private fun AudiofonyxHome(
                 servers = { showAccountMenu = false; destination = HomeDestination.Accounts },
                 sync = if (accountState.offlineOnly || accountState.selectedLibraryId == null) null
                     else ({ showAccountMenu = false; onRefresh() }),
+                about = { showAccountMenu = false; destination = HomeDestination.About },
+                signOut = { showAccountMenu = false; onRemoveAccount(account.accountId) },
                 close = { showAccountMenu = false },
             )
             if (settingsOpen) AppSettings(app, account) { settingsOpen = false }

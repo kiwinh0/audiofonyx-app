@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_title">ایپ کے بارے میں</string>
+    <string name="about_version">ورژن %1$s</string>
+    <string name="about_server">آپ کا سرور</string>
+    <string name="about_connected">منسلک · سرور %1$s</string>
+    <string name="about_offline">آف لائن · آخری دیکھا گیا ورژن %1$s</string>
+    <string name="about_offline_unknown">آف لائن</string>
+    <string name="about_project">منصوبہ</string>
+    <string name="about_news">نیا کیا ہے</string>
+    <string name="about_news_hint">ہر ورژن میں کیا بدلتا ہے</string>
+    <string name="about_source">سورس کوڈ</string>
+    <string name="about_report">مسئلہ بتائیں</string>
+    <string name="about_report_hint">براؤزر میں کھلتا ہے</string>
+    <string name="about_legal">قانونی</string>
+    <string name="about_licence">لائسنس</string>
+    <string name="about_third">تیسرے فریق کا سافٹ ویئر</string>
+    <string name="about_third_hint">اجزا اور ان کے لائسنس</string>
+    <string name="about_copy">تکنیکی معلومات کاپی کریں</string>
+    <string name="about_copy_hint">ورژن، سرور اور اینڈرائیڈ</string>
+    <string name="about_copied">کاپی ہو گیا</string>
+    <string name="about_privacy">نہ اشتہار، نہ ٹریکنگ۔ ایپ آپ کے سرور سے بات کرتی ہے؛ کیٹلاگ کے سرورق Deezer سے آتے ہیں۔</string>
+    <string name="about_close">بند کریں</string>
+</resources>

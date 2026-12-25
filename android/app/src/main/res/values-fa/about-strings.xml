@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_title">درباره</string>
+    <string name="about_version">نسخه %1$s</string>
+    <string name="about_server">سرور شما</string>
+    <string name="about_connected">متصل · سرور %1$s</string>
+    <string name="about_offline">آفلاین · آخرین نسخه دیده‌شده %1$s</string>
+    <string name="about_offline_unknown">آفلاین</string>
+    <string name="about_project">پروژه</string>
+    <string name="about_news">تازه‌ها</string>
+    <string name="about_news_hint">تغییرات هر نسخه</string>
+    <string name="about_source">کد منبع</string>
+    <string name="about_report">گزارش مشکل</string>
+    <string name="about_report_hint">در مرورگر باز می‌شود</string>
+    <string name="about_legal">حقوقی</string>
+    <string name="about_licence">مجوز</string>
+    <string name="about_third">نرم‌افزار دیگران</string>
+    <string name="about_third_hint">اجزا و مجوزهایشان</string>
+    <string name="about_copy">کپی اطلاعات فنی</string>
+    <string name="about_copy_hint">نسخه، سرور و اندروید</string>
+    <string name="about_copied">کپی شد</string>
+    <string name="about_privacy">بدون تبلیغ و ردیابی. برنامه با سرور شما ارتباط دارد؛ تصاویر جلد فهرست از Deezer می‌آیند.</string>
+    <string name="about_close">بستن</string>
+</resources>

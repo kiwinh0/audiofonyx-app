@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_title">アプリ情報</string>
+    <string name="about_version">バージョン %1$s</string>
+    <string name="about_server">あなたのサーバー</string>
+    <string name="about_connected">接続中 · サーバー %1$s</string>
+    <string name="about_offline">オフライン · 最後に確認したバージョン %1$s</string>
+    <string name="about_offline_unknown">オフライン</string>
+    <string name="about_project">プロジェクト</string>
+    <string name="about_news">新機能</string>
+    <string name="about_news_hint">各バージョンの変更点</string>
+    <string name="about_source">ソースコード</string>
+    <string name="about_report">問題を報告</string>
+    <string name="about_report_hint">ブラウザーで開きます</string>
+    <string name="about_legal">法的情報</string>
+    <string name="about_licence">ライセンス</string>
+    <string name="about_third">サードパーティのソフトウェア</string>
+    <string name="about_third_hint">構成要素とそのライセンス</string>
+    <string name="about_copy">技術情報をコピー</string>
+    <string name="about_copy_hint">バージョン、サーバー、Android</string>
+    <string name="about_copied">コピーしました</string>
+    <string name="about_privacy">広告も追跡もありません。アプリはあなたのサーバーと通信します。カタログのジャケット画像は Deezer から取得します。</string>
+    <string name="about_close">閉じる</string>
+</resources>

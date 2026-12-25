@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_title">जानकारी</string>
+    <string name="about_version">संस्करण %1$s</string>
+    <string name="about_server">आपका सर्वर</string>
+    <string name="about_connected">जुड़ा हुआ · सर्वर %1$s</string>
+    <string name="about_offline">ऑफ़लाइन · आख़िरी देखा गया संस्करण %1$s</string>
+    <string name="about_offline_unknown">ऑफ़लाइन</string>
+    <string name="about_project">परियोजना</string>
+    <string name="about_news">नया क्या है</string>
+    <string name="about_news_hint">हर संस्करण में क्या बदलता है</string>
+    <string name="about_source">सोर्स कोड</string>
+    <string name="about_report">समस्या बताएँ</string>
+    <string name="about_report_hint">ब्राउज़र में खुलता है</string>
+    <string name="about_legal">कानूनी</string>
+    <string name="about_licence">लाइसेंस</string>
+    <string name="about_third">तृतीय पक्ष सॉफ़्टवेयर</string>
+    <string name="about_third_hint">घटक और उनके लाइसेंस</string>
+    <string name="about_copy">तकनीकी विवरण कॉपी करें</string>
+    <string name="about_copy_hint">संस्करण, सर्वर और Android</string>
+    <string name="about_copied">कॉपी हो गया</string>
+    <string name="about_privacy">कोई विज्ञापन या ट्रैकिंग नहीं। ऐप आपके सर्वर से बात करता है; कैटलॉग के कवर Deezer से आते हैं।</string>
+    <string name="about_close">बंद करें</string>
+</resources>

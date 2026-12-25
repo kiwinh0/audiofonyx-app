@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_title">Πληροφορίες</string>
+    <string name="about_version">Έκδοση %1$s</string>
+    <string name="about_server">Ο διακομιστής σου</string>
+    <string name="about_connected">Συνδεδεμένο · διακομιστής %1$s</string>
+    <string name="about_offline">Εκτός σύνδεσης · τελευταία έκδοση που είδαμε %1$s</string>
+    <string name="about_offline_unknown">Εκτός σύνδεσης</string>
+    <string name="about_project">Το έργο</string>
+    <string name="about_news">Τι νέο υπάρχει</string>
+    <string name="about_news_hint">Τι αλλάζει σε κάθε έκδοση</string>
+    <string name="about_source">Πηγαίος κώδικας</string>
+    <string name="about_report">Αναφορά προβλήματος</string>
+    <string name="about_report_hint">Ανοίγει στο πρόγραμμα περιήγησης</string>
+    <string name="about_legal">Νομικά</string>
+    <string name="about_licence">Άδεια χρήσης</string>
+    <string name="about_third">Λογισμικό τρίτων</string>
+    <string name="about_third_hint">Στοιχεία και οι άδειές τους</string>
+    <string name="about_copy">Αντιγραφή τεχνικών στοιχείων</string>
+    <string name="about_copy_hint">Έκδοση, διακομιστής και Android</string>
+    <string name="about_copied">Αντιγράφηκε</string>
+    <string name="about_privacy">Χωρίς διαφημίσεις και παρακολούθηση. Η εφαρμογή μιλά με τον διακομιστή σου· τα εξώφυλλα του καταλόγου έρχονται από το Deezer.</string>
+    <string name="about_close">Κλείσιμο</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_title">Hakkında</string>
+    <string name="about_version">Sürüm %1$s</string>
+    <string name="about_server">Sunucunuz</string>
+    <string name="about_connected">Bağlı · sunucu %1$s</string>
+    <string name="about_offline">Çevrimdışı · son görülen sürüm %1$s</string>
+    <string name="about_offline_unknown">Çevrimdışı</string>
+    <string name="about_project">Proje</string>
+    <string name="about_news">Yenilikler</string>
+    <string name="about_news_hint">Her sürümde neler değişiyor</string>
+    <string name="about_source">Kaynak kodu</string>
+    <string name="about_report">Sorun bildir</string>
+    <string name="about_report_hint">Tarayıcıda açılır</string>
+    <string name="about_legal">Yasal</string>
+    <string name="about_licence">Lisans</string>
+    <string name="about_third">Üçüncü taraf yazılımlar</string>
+    <string name="about_third_hint">Bileşenler ve lisansları</string>
+    <string name="about_copy">Teknik bilgileri kopyala</string>
+    <string name="about_copy_hint">Sürüm, sunucu ve Android</string>
+    <string name="about_copied">Kopyalandı</string>
+    <string name="about_privacy">Reklam ve izleme yok. Uygulama sunucunuzla konuşur; katalog kapakları Deezer’dan gelir.</string>
+    <string name="about_close">Kapat</string>
+</resources>

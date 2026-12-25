@@ -1203,37 +1203,36 @@ mod tests {
         let (endpoint, worker) = fixture(vec![
             ("/music/api/v1/system/info", 200, INFO, false),
             (
-                "POST /music/api/v1/auth/login",
+                "/music/api/v1/auth/status",
                 200,
-                r#"{"user":{"id":"u1","username":"pilot","role":"admin"}}"#,
+                r#"{"authenticated":true,"setup_required":false,"user":{"id":"u1","username":"pilot","role":"admin"}}"#,
                 false,
             ),
-            ("/music/api/v1/users", 200, r#"{"users":[]}"#, false),
+            ("/music/api/v1/auth/avatar", 200, r#"{}"#, false),
             (
-                "DELETE /music/api/v1/users/u1",
-                400,
-                r#"{"error":{"code":"cannot_delete_self"}}"#,
+                "DELETE /music/api/v1/auth/avatar",
+                404,
+                r#"{"error":{"code":"not_found"}}"#,
                 false,
             ),
             ("POST /music/api/v1/auth/logout", 200, "{}", false),
         ]);
-        let password = SecretString::new("fixture-password".into());
-        let session = AccountSession::open(&endpoint, "pilot", &password, "")
-            .await
-            .unwrap();
+        let token = SecretString::new("afx_fixture".into());
+        let client = AudioFonyxClient::connect(endpoint, token).await.unwrap();
+        let session = client.device_session().unwrap();
         assert_eq!(session.user.role, "admin");
-        let users = session.call("GET", "users", "", Vec::new()).await.unwrap();
-        assert_eq!((users.status, users.code.as_str()), (200, ""));
-        assert_eq!(users.body, br#"{"users":[]}"#);
-        let refused = session
-            .call("DELETE", "users/u1", "", Vec::new())
+        let rows = session
+            .call("GET", "auth/avatar", "", Vec::new())
             .await
             .unwrap();
-        assert_eq!(
-            (refused.status, refused.code.as_str()),
-            (400, "cannot_delete_self")
-        );
-        session.close().await;
+        assert_eq!((rows.status, rows.code.as_str()), (200, ""));
+        assert_eq!(rows.body, br#"{}"#);
+        let refused = session
+            .call("DELETE", "auth/avatar", "", Vec::new())
+            .await
+            .unwrap();
+        assert_eq!((refused.status, refused.code.as_str()), (404, "not_found"));
+        session.sign_out_device().await.unwrap();
         worker.join().unwrap();
     }
 

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_title">অ্যাপ সম্পর্কে</string>
+    <string name="about_version">সংস্করণ %1$s</string>
+    <string name="about_server">আপনার সার্ভার</string>
+    <string name="about_connected">সংযুক্ত · সার্ভার %1$s</string>
+    <string name="about_offline">অফলাইন · শেষ দেখা সংস্করণ %1$s</string>
+    <string name="about_offline_unknown">অফলাইন</string>
+    <string name="about_project">প্রকল্প</string>
+    <string name="about_news">নতুন কী</string>
+    <string name="about_news_hint">প্রতিটি সংস্করণে কী বদলায়</string>
+    <string name="about_source">সোর্স কোড</string>
+    <string name="about_report">সমস্যা জানান</string>
+    <string name="about_report_hint">ব্রাউজারে খোলে</string>
+    <string name="about_legal">আইনি</string>
+    <string name="about_licence">লাইসেন্স</string>
+    <string name="about_third">তৃতীয় পক্ষের সফটওয়্যার</string>
+    <string name="about_third_hint">উপাদান ও সেগুলোর লাইসেন্স</string>
+    <string name="about_copy">প্রযুক্তিগত তথ্য কপি করুন</string>
+    <string name="about_copy_hint">সংস্করণ, সার্ভার ও অ্যান্ড্রয়েড</string>
+    <string name="about_copied">কপি হয়েছে</string>
+    <string name="about_privacy">কোনো বিজ্ঞাপন বা ট্র্যাকিং নেই। অ্যাপটি আপনার সার্ভারের সাথে যোগাযোগ করে; ক্যাটালগের কভার আসে Deezer থেকে।</string>
+    <string name="about_close">বন্ধ করুন</string>
+</resources>
