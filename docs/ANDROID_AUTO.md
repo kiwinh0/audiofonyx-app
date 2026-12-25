@@ -1,6 +1,6 @@
 # AudioFonyx on Android Auto
 
-Android Auto is a mode of the same Android app, not a separate APK. The manifest declares media support, and Media3's `MediaLibraryService` exposes the same playback session as the phone. The head unit renders browsing and playback controls; setup, account management and detailed administration stay on the phone or server.
+Android Auto is a mode of the same Android app, not a separate APK. The manifest declares media support, and Media3's `MediaLibraryService` exposes the same playback session as the phone. The head unit renders browsing and playback controls; setup, account management and the account stay on the phone; administration is done in the server's web interface.
 
 ## Validate the server-only experience
 

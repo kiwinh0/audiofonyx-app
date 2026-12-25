@@ -930,7 +930,7 @@ private fun AudiofonyxHome(
     LaunchedEffect(destination, showConnection, section, selectedAlbum, communityPage) { screenScroll.scrollTo(0) }
     LaunchedEffect(accountState.offlineOnly) {
         if (accountState.offlineOnly && destination in listOf(HomeDestination.Discover, HomeDestination.Podcasts,
-                HomeDestination.Notifications, HomeDestination.Profile, HomeDestination.Server)) destination = HomeDestination.Home
+                HomeDestination.Notifications, HomeDestination.Profile)) destination = HomeDestination.Home
     }
     val thumbnails = remember(accountState.account) { android.util.LruCache<String, androidx.compose.ui.graphics.ImageBitmap>(20) }
     val accountForArt = accountState.account
@@ -1105,7 +1105,6 @@ private fun AudiofonyxHome(
                                 },
                             )
                             HomeDestination.Profile -> ServerGate(app, account) { ProfilePages(it) }
-                            HomeDestination.Server -> ServerGate(app, account) { AdministrationPages(it) }
                             HomeDestination.Accounts -> AccountRows(
                                 accountState, onSelectAccount, reconnect, onRenameAccount, onRemoveAccount, addAccount)
                             HomeDestination.Search -> LibrarySearch(
@@ -1252,8 +1251,6 @@ private fun AudiofonyxHome(
             if (showAccountMenu) AccountSheet(
                 account, accountState.offlineOnly,
                 profile = { showAccountMenu = false; destination = HomeDestination.Profile },
-                server = if (accountState.offlineOnly || !remember(account) { app.administers(account) }) null
-                    else ({ showAccountMenu = false; destination = HomeDestination.Server }),
                 notifications = { showAccountMenu = false; destination = HomeDestination.Notifications },
                 settings = { showAccountMenu = false; settingsOpen = true },
                 servers = { showAccountMenu = false; destination = HomeDestination.Accounts },

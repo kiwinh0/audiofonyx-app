@@ -166,10 +166,6 @@ class AudiofonyxApplication : Application() {
     internal fun closeServerSession(session: ServerSession? = openSession.value) {
         if (session != null && openSession.compareAndSet(session, null)) listenScope.launch { runCatching { session.end() } }
     }
-
-    /** Whether the open account administers the server. The server decides again on every request. */
-    internal fun administers(account: SavedAudioAccount): Boolean =
-        runCatching { audioFonyxCatalog(account).identity().role == "admin" }.getOrDefault(false)
     private val episodeSync = Mutex()
 
     /** Finishes an account change even if the screen that asked for it is recreated. */

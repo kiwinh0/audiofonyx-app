@@ -120,7 +120,7 @@ internal fun Dock(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun AccountSheet(
-    account: SavedAudioAccount, offline: Boolean, profile: () -> Unit, server: (() -> Unit)?,
+    account: SavedAudioAccount, offline: Boolean, profile: () -> Unit,
     notifications: () -> Unit, settings: () -> Unit,
     servers: () -> Unit, sync: (() -> Unit)?, close: () -> Unit,
 ) {
@@ -138,7 +138,6 @@ internal fun AccountSheet(
             }
             if (!offline) RowGroup {
                 MenuRow(R.drawable.ic_person, stringResource(R.string.srv_account_profile), action = profile)
-                server?.let { MenuRow(R.drawable.ic_shield, stringResource(R.string.srv_nav_admin), action = it) }
             }
             RowGroup {
                 if (!offline) MenuRow(R.drawable.ic_bell, stringResource(R.string.community_notifications), action = notifications)
